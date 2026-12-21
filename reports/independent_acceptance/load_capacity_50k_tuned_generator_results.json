@@ -1,0 +1,212 @@
+{
+  "created_at": "2026-12-05T15:03:18.230Z",
+  "target": "POST /api/v1/recommendations using Docker PostgreSQL and Redis REST; same warm context; one request per offered client at each stage",
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "win32",
+    "cpu_count": 20,
+    "total_memory_bytes": 16890322944,
+    "free_memory_before_bytes": 5572624384,
+    "postgres": "Docker PostgreSQL 16",
+    "redis": "Docker Redis 7 via Serverless Redis HTTP proxy",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "docker_network": "recopilot-local-qa_default",
+    "docker_backlog_sysctl_tuned": true,
+    "k6_source_port_range": "1024-65535",
+    "server_port": 3151,
+    "http_listen_backlog": 65535,
+    "postgres_pool_max": 50,
+    "recommendation_max_in_flight": 50,
+    "recommendation_max_waiting": 50000,
+    "recommendation_queue_timeout_ms": 120000,
+    "request_logging": false,
+    "diagnostic_log_interception": true,
+    "rate_limit": "600 requests/minute per API key; rotated across test-only keys",
+    "free_memory_after_bytes": 1710784512
+  },
+  "load_model": {
+    "driver": "Docker k6",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "requested_concurrency_levels": [
+      50000
+    ],
+    "requests_per_level": "equal to requested concurrency; one request per offered client",
+    "client_socket_cap": null,
+    "client_socket_cap_reason": "k6 virtual users issue one request each; application is addressed directly on the shared Docker bridge network",
+    "stage_deadline_ms": 180000,
+    "generator_rss_abort_bytes": 838860800
+  },
+  "database": {
+    "name": "recopilot_load_1796482998230",
+    "seed": {
+      "store": "loadtest-store",
+      "products": "162",
+      "events": "198",
+      "profiles": "17",
+      "model_version": "uci-v1"
+    },
+    "rows_after_stages": [
+      {
+        "concurrency": 50000,
+        "recommendations": 43522
+      }
+    ],
+    "dropped_after_test": true
+  },
+  "warmup": {
+    "first_status": 200,
+    "first_cache_hit": false,
+    "second_status": 200,
+    "second_cache_hit": true
+  },
+  "stages": [
+    {
+      "requested_concurrency": 50000,
+      "requests_attempted": 50000,
+      "requests_completed": 41726,
+      "responses_2xx": 41726,
+      "responses_4xx": 0,
+      "responses_5xx": 0,
+      "admission_rejections": 0,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "NOT_TRIGGERED",
+      "accepted_request_percent": 83.45,
+      "http_status_counts": {
+        "200": 41726
+      },
+      "client_errors": 0,
+      "client_error_counts": {},
+      "cache_hits": null,
+      "elapsed_seconds": 93.167,
+      "throughput_rps": 447.86,
+      "successful_throughput_rps": 447.86,
+      "latency_ms": {
+        "p50": null,
+        "p95": 70942.07629475,
+        "p99": null,
+        "max": null
+      },
+      "successful_latency_ms": {
+        "p50": 45225.923481,
+        "p95": 70942.07629475,
+        "p99": 73088.188568,
+        "max": null
+      },
+      "peak_client_sockets": null,
+      "client_socket_cap": null,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": null,
+      "free_memory_after_bytes": 1362477056,
+      "cache_mode": "warm recommendation result with bounded server-side admission queue",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "FAIL",
+      "status": "FAIL",
+      "abort_reason": "Docker k6 exited 137",
+      "all_scheduled_calls_settled": false,
+      "k6_vus": 50000,
+      "k6_stderr_tail": "time=\"2026-12-05T15:03:28Z\" level=warning msg=\"Could not get a VU from the buffer for 400ms\" executor=per-vu-iterations scenario=recommendations\ntime=\"2026-12-05T15:03:41Z\" level=warning msg=\"Could not get a VU from the buffer for 400ms\" executor=per-vu-iterations scenario=recommendations\n",
+      "responses_200": 41726,
+      "other_http_responses": 0,
+      "http_200_percentage": 83.45
+    }
+  ],
+  "recovery_checks": [],
+  "server_log": "load_capacity_50k_tuned_generator_server.log",
+  "limitations": [
+    "Stopped higher stages after 50000 concurrency hit Docker k6 exited 137."
+  ],
+  "dependency_metrics": {
+    "postgres.pool_acquire.CONNECT": {
+      "count": 87035,
+      "total_ms": 161262.02,
+      "mean_ms": 1.853,
+      "p50_ms": 0.01,
+      "p95_ms": 0.03,
+      "p99_ms": 0.072,
+      "max_ms": 3954.884,
+      "max_pool_waiting": 1
+    },
+    "postgres.client_query.CREATE": {
+      "count": 1,
+      "total_ms": 2.41,
+      "mean_ms": 2.412,
+      "p50_ms": 2.412,
+      "p95_ms": 2.412,
+      "p99_ms": 2.412,
+      "max_ms": 2.412,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.SELECT": {
+      "count": 43544,
+      "total_ms": 272916.85,
+      "mean_ms": 6.268,
+      "p50_ms": 1.722,
+      "p95_ms": 13.637,
+      "p99_ms": 93.132,
+      "max_ms": 3202.018,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.INCR": {
+      "count": 43488,
+      "total_ms": 461456.46,
+      "mean_ms": 10.611,
+      "p50_ms": 3.37,
+      "p95_ms": 26.894,
+      "p99_ms": 192.742,
+      "max_ms": 1759.451,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.EXPIRE": {
+      "count": 252,
+      "total_ms": 26344.7,
+      "mean_ms": 104.542,
+      "p50_ms": 6.069,
+      "p95_ms": 319.869,
+      "p99_ms": 1707.304,
+      "max_ms": 3011.891,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.GET": {
+      "count": 4,
+      "total_ms": 25.18,
+      "mean_ms": 6.295,
+      "p50_ms": 4.215,
+      "p95_ms": 12.708,
+      "p99_ms": 12.708,
+      "max_ms": 12.708,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.SET": {
+      "count": 3,
+      "total_ms": 11.66,
+      "mean_ms": 3.886,
+      "p50_ms": 4.111,
+      "p95_ms": 4.114,
+      "p99_ms": 4.114,
+      "max_ms": 4.114,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.INSERT": {
+      "count": 43485,
+      "total_ms": 344126.88,
+      "mean_ms": 7.914,
+      "p50_ms": 2.501,
+      "p95_ms": 21.167,
+      "p99_ms": 149.012,
+      "max_ms": 3106.636,
+      "max_pool_waiting": 0
+    },
+    "http_server_sockets": {
+      "accepted": 43492,
+      "closed": 43490,
+      "open": 2,
+      "peak_open": 4432
+    },
+    "postgres_pool_waiters": {
+      "peak": 2,
+      "observations": 261105
+    }
+  },
+  "dependency_metrics_source": "last_periodic_snapshot",
+  "overall": "FAIL"
+}

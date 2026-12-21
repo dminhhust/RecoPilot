@@ -1,0 +1,29 @@
+next_basket selected original_hybrid
+method val_ndcg test_ndcg test_recall test_hit
+original_hybrid 0.31213 0.0 0.0 0.0
+popularity 0.12249 0.0 0.0 0.0
+unique_customer_pop 0.02208 0.0 0.0 0.0
+recent_pop 0.0 0.0 0.0 0.0
+coldstart_blend 0.0 0.0 0.0 0.0
+char_content 0.12226 0.0 0.0 0.0
+basket_cosine_shrunk 0.25997 0.0 0.0 0.0
+user_knn 0.18755 0.0 0.0 0.0
+adaptive_hybrid 0.31019 0.0 0.0 0.0
+context_hybrid 0.31125 0.0 0.0 0.0
+metadata_context 0.31125 0.0 0.0 0.0
+ceiling 0.3568075229879141 candidate recall 0.13636363636363635
+basket_context selected context_hybrid
+method val_ndcg test_ndcg test_recall test_hit
+original_hybrid 0.44956 0.0 0.0 0.0
+popularity 0.17328 0.0 0.0 0.0
+unique_customer_pop 0.03106 0.0 0.0 0.0
+recent_pop 0.0 0.0 0.0 0.0
+coldstart_blend 0.0 0.0 0.0 0.0
+char_content 0.17308 0.01007 0.01667 0.08333
+basket_cosine_shrunk 0.38995 0.0 0.0 0.0
+user_knn 0.28069 0.0 0.0 0.0
+adaptive_hybrid 0.46442 0.0 0.0 0.0
+context_hybrid 0.46579 0.0 0.0 0.0
+metadata_context 0.41493 0.00511 0.00417 0.0625
+ceiling 0.3440768730005423 candidate recall 0.13020833333333334
+elapsed 0.9778700839999885

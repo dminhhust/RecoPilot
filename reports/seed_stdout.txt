@@ -1,0 +1,1 @@
+{"store":"uci-demo-store","products":162,"events":198,"profiles":17}

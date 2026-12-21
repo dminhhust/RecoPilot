@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-12-05T16:08:30.745Z",
+  "database": "recopilot_replicas_1796486910745",
+  "replicas": 2,
+  "shared_services": [
+    "PostgreSQL 16",
+    "Redis 7 via Redis REST"
+  ],
+  "per_replica": {
+    "PG_POOL_MAX": 25,
+    "RECOMMENDATION_MAX_IN_FLIGHT": 25,
+    "RECOMMENDATION_MAX_WAITING": 2500
+  },
+  "total_pool_budget": 50,
+  "stages": [
+    {
+      "concurrency": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 187.27,
+      "p95_ms": 214.85,
+      "p99_ms": 215.31,
+      "throughput_rps": 442.93,
+      "elapsed_seconds": 0.226,
+      "recommendation_rows": 104,
+      "replica_health": [
+        true,
+        true
+      ],
+      "offered_sockets_per_replica": [
+        50,
+        50
+      ]
+    },
+    {
+      "concurrency": 1000,
+      "status_counts": {
+        "200": 1000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 765.83,
+      "p95_ms": 1119.34,
+      "p99_ms": 1140,
+      "throughput_rps": 850.06,
+      "elapsed_seconds": 1.176,
+      "recommendation_rows": 1104,
+      "replica_health": [
+        true,
+        true
+      ],
+      "offered_sockets_per_replica": [
+        500,
+        500
+      ]
+    },
+    {
+      "concurrency": 5000,
+      "status_counts": {
+        "200": 4535
+      },
+      "client_errors": {
+        "EADDRINUSE": 465
+      },
+      "http_200_percentage": 90.7,
+      "p50_ms": 6109.98,
+      "p95_ms": 8187.13,
+      "p99_ms": 8374.15,
+      "throughput_rps": 583.11,
+      "elapsed_seconds": 8.575,
+      "recommendation_rows": 5639,
+      "replica_health": [
+        true,
+        true
+      ],
+      "offered_sockets_per_replica": [
+        2500,
+        2500
+      ]
+    }
+  ],
+  "database_dropped": true,
+  "limitations": [
+    "Local two-replica run failed; inspect the saved error before treating horizontal API scaling as verified."
+  ],
+  "seed": "{\"store\":\"loadtest-store\",\"products\":\"162\",\"events\":\"198\",\"profiles\":\"17\",\"model_version\":\"uci-v1\"}",
+  "error": "Error: Replica stage failed: {\"concurrency\":5000,\"status_counts\":{\"200\":4535},\"client_errors\":{\"EADDRINUSE\":465},\"http_200_percentage\":90.7,\"p50_ms\":6109.98,\"p95_ms\":8187.13,\"p99_ms\":8374.15,\"throughput_rps\":583.11,\"elapsed_seconds\":8.575,\"recommendation_rows\":5639,\"replica_health\":[true,true],\"offered_sockets_per_replica\":[2500,2500]}\n    at file:///D:/sysdes/RecoPilot_quality_pipeline_v2/recopilot/reports/independent_acceptance/local_horizontal_api_test.mjs:108:129\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

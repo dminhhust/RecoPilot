@@ -1,0 +1,41 @@
+{
+  "source": "UCI Machine Learning Repository: Online Retail, dataset 352",
+  "source_page": "https://archive.ics.uci.edu/dataset/352/online-retail",
+  "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+  "citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33.",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "acquired_date": "2026-12-05",
+  "acquired_timezone": "Asia/Saigon",
+  "exact_acquisition_time": "not asserted; cached-file timestamp and pipeline run metadata differ",
+  "archive_path": "data/raw/online_retail.zip",
+  "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "archive_bytes": 23715478,
+  "zip_test": "passed",
+  "workbook_member": "Online Retail.xlsx",
+  "raw_rows": 541909,
+  "cleaning": {
+    "invalid_rows": 145572,
+    "duplicate_rows": 5187,
+    "ambiguous_order_rows": 1583,
+    "clean_rows": 389567,
+    "missing_raw_description": 1454,
+    "missing_raw_customer_id": 135080
+  },
+  "cleaned": {
+    "customers": 4332,
+    "products": 3658,
+    "orders": 18372,
+    "start": "2010-12-01 08:26:00",
+    "end": "2011-12-09 12:50:00"
+  },
+  "pipeline_snapshot": "reports/full-data-verification/f5385cbb54bbebf7/report.json",
+  "seed_json": "data/processed/full_uci_seed.json",
+  "seed_database": "data/full_uci_demo.sqlite",
+  "seed_event_count": 389567,
+  "seed_profile_consent_default": false,
+  "notes": [
+    "The original source provides purchase transactions, not views, carts, recommendation impressions, or attributed conversions.",
+    "Historical customer IDs are HMAC-pseudonymized in the demo store; no consent is inferred from purchase history.",
+    "The demo seed assigns stock=100, category=Uncategorized, and the last observed cleaned unit price per product as explicit demonstration defaults."
+  ]
+}

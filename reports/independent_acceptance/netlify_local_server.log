@@ -1,0 +1,78 @@
+⬥ Rewrote URL to /.netlify/functions/api/auth/login
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/auth/login
+Response with status 200 in 643 ms.
+⬥ Rewrote URL to /.netlify/functions/api/auth/me
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/auth/me
+Response with status 200 in 564 ms.
+⬥ Rewrote URL to /.netlify/functions/api/stores
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/stores
+Response with status 200 in 554 ms.
+⬥ Rewrote URL to /.netlify/functions/api/widgets
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/widgets
+Response with status 200 in 564 ms.
+⬥ Rewrote URL to /.netlify/functions/api/widgets
+⬥ Rewrote URL to /.netlify/functions/api/analytics
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/widgets
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/analytics
+Response with status 200 in 582 ms.
+⬥ Rewrote URL to /.netlify/functions/api/widgets
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/widgets
+Response with status 200 in 590 ms.
+⬥ Rewrote URL to /.netlify/functions/api/analytics
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/analytics
+Response with status 200 in 593 ms.
+Response with status 200 in 584 ms.
+⬥ Rewrote URL to /.netlify/functions/api/experiments
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/experiments
+Response with status 200 in 548 ms.
+⬥ Rewrote URL to /.netlify/functions/api/recommendations
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/recommendations
+Response with status 200 in 596 ms.
+⬥ Rewrote URL to /.netlify/functions/api/recommendations
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/recommendations
+Response with status 200 in 584 ms.
+⬥ Rewrote URL to /.netlify/functions/api/customers/consent
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/customers/consent
+Response with status 200 in 595 ms.
+⬥ Rewrote URL to /.netlify/functions/api/catalog?limit=50
+⬥ Rewrote URL to /.netlify/functions/api/recommendations
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/catalog?limit=50
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/recommendations
+Response with status 200 in 560 ms.
+Response with status 200 in 602 ms.
+⬥ Rewrote URL to /.netlify/functions/api/customers/consent
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/customers/consent
+Response with status 200 in 562 ms.
+⬥ Rewrote URL to /.netlify/functions/api/recommendations
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/recommendations
+⬥ Rewrote URL to /.netlify/functions/api/catalog?limit=50&search=heart
+Request from ::ffff:127.0.0.1: GET /.netlify/functions/api/catalog?limit=50&search=heart
+Response with status 200 in 618 ms.
+⬥ Rewrote URL to /.netlify/functions/api/events/batch
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events/batch
+Response with status 200 in 563 ms.
+⬥ Rewrote URL to /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Response with status 200 in 592 ms.
+Response with status 201 in 595 ms.
+⬥ Rewrote URL to /.netlify/functions/api/demo/checkout
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/demo/checkout
+⬥ Rewrote URL to /.netlify/functions/api/events
+⬥ Rewrote URL to /.netlify/functions/api/events
+⬥ Rewrote URL to /.netlify/functions/api/events
+⬥ Rewrote URL to /.netlify/functions/api/events
+⬥ Rewrote URL to /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Response with status 404 in 809 ms.
+⬥ Rewrote URL to /.netlify/functions/api/events
+Request from ::ffff:127.0.0.1: POST /.netlify/functions/api/events
+Response with status 201 in 811 ms.
+Response with status 201 in 821 ms.
+Response with status 201 in 818 ms.
+Response with status 201 in 821 ms.
+Response with status 201 in 828 ms.
+Response with status 201 in 597 ms.

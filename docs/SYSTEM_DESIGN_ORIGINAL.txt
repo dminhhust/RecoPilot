@@ -1,0 +1,1013 @@
+# BÁO CÁO THIẾT KẾ HỆ THỐNG REcoPilot
+## Hệ thống SaaS gợi ý sản phẩm cá nhân hóa cho thương mại điện tử
+
+---
+
+# CHƯƠNG 4. THIẾT KẾ HỆ THỐNG
+
+## 4.1. Tổng quan thiết kế hệ thống
+
+### 4.1.1. Mục tiêu thiết kế
+
+RecoPilot là hệ thống phần mềm theo mô hình Software as a Service (SaaS), cung cấp chức năng gợi ý sản phẩm cá nhân hóa cho các cửa hàng thương mại điện tử.
+
+Hệ thống cho phép nhiều nhà bán hàng đăng ký và quản lý cửa hàng trên cùng một nền tảng. Mỗi cửa hàng có thể đồng bộ danh mục sản phẩm, tích hợp JavaScript SDK để thu thập hành vi người dùng, cấu hình widget gợi ý và theo dõi hiệu quả hoạt động thông qua trang quản trị.
+
+Các mục tiêu thiết kế chính:
+
+- **Khả năng mở rộng:** Hỗ trợ nhiều nhà bán hàng, cửa hàng và danh mục sản phẩm với quy mô lớn.
+- **Tính đa thuê bao (Multi-tenancy):** Đảm bảo dữ liệu của mỗi nhà bán hàng được phân tách.
+- **Cá nhân hóa:** Cung cấp gợi ý dựa trên hành vi, đặc điểm sản phẩm và xu hướng phổ biến.
+- **Khả năng tích hợp:** Cung cấp REST API và JavaScript SDK để tích hợp vào website thương mại điện tử.
+- **Bảo mật:** Kiểm soát quyền truy cập, xác thực API, bảo vệ dữ liệu khách hàng và quyền riêng tư.
+- **Khả năng bảo trì:** Phân chia hệ thống thành các module có trách nhiệm rõ ràng, giảm sự phụ thuộc giữa các thành phần.
+
+### 4.1.2. Phạm vi thiết kế
+
+Hệ thống gồm các thành phần chính:
+
+1. Merchant Dashboard: giao diện quản trị dành cho nhà bán hàng.
+2. JavaScript SDK và Recommendation Widget: tích hợp vào website cửa hàng.
+3. REST API: tiếp nhận yêu cầu và cung cấp dữ liệu cho các thành phần.
+4. Product Catalog Service: quản lý và đồng bộ sản phẩm.
+5. Event Tracking Service: thu thập hành vi người dùng.
+6. Recommendation Engine: xử lý và xếp hạng sản phẩm gợi ý.
+7. Analytics Service: thống kê và phân tích hiệu quả gợi ý.
+8. Experiment Service: quản lý thử nghiệm A/B.
+9. Data Storage và Cache: lưu trữ dữ liệu và tối ưu truy xuất.
+10. Python Training Engine: huấn luyện và đánh giá mô hình gợi ý ngoại tuyến.
+
+---
+
+## 4.2. Thiết kế kiến trúc hệ thống
+
+### 4.2.1. Kiến trúc tổng thể
+
+RecoPilot được thiết kế theo kiến trúc phân lớp (Layered Architecture), kết hợp mô hình Modular Monolith cho backend ở giai đoạn đầu.
+
+Các module nghiệp vụ được tổ chức độc lập về trách nhiệm nhưng có thể triển khai trong cùng một ứng dụng backend. Cách tiếp cận này giúp giảm độ phức tạp vận hành so với microservices trong giai đoạn đầu, đồng thời vẫn cho phép tách các module thành dịch vụ độc lập khi cần mở rộng.
+
+Kiến trúc triển khai mục tiêu sử dụng:
+
+- Frontend: ứng dụng web tĩnh triển khai trên Netlify.
+- Backend: Netlify Functions sử dụng JavaScript/TypeScript.
+- Database: PostgreSQL thông qua Netlify Database hoặc PostgreSQL tương thích.
+- Cache: Redis hoặc dịch vụ Redis tương thích REST.
+- Background Processing: Netlify Background Functions cho các tác vụ xử lý bất đồng bộ phù hợp.
+- Machine Learning: Python và scikit-learn cho huấn luyện mô hình ngoại tuyến.
+
+### 4.2.2. Sơ đồ kiến trúc tổng thể
+
+```mermaid
+flowchart TB
+    Merchant["Merchant / Administrator"]
+    Customer["E-commerce Customer"]
+
+    subgraph Client["Client Layer"]
+        Dashboard["Merchant Dashboard"]
+        SDK["JavaScript SDK"]
+        Widget["Recommendation Widget"]
+    end
+
+    subgraph Backend["Application Layer - Netlify Functions"]
+        API["API Gateway / REST API"]
+        Auth["Authentication & Authorization"]
+        Catalog["Product Catalog Module"]
+        Tracking["Event Tracking Module"]
+        Reco["Recommendation Module"]
+        Analytics["Analytics Module"]
+        Experiment["A/B Testing Module"]
+    end
+
+    subgraph Data["Data Layer"]
+        DB[("PostgreSQL")]
+        Cache[("Redis Cache")]
+    end
+
+    subgraph ML["Machine Learning Pipeline"]
+        ETL["Data Preparation"]
+        Training["Python Model Training"]
+        Evaluation["Model Evaluation"]
+        Artifact["Model Artifacts"]
+    end
+
+    Merchant --> Dashboard
+    Customer --> Widget
+    Customer --> SDK
+    Dashboard --> API
+    SDK --> API
+    Widget --> API
+
+    API --> Auth
+    API --> Catalog
+    API --> Tracking
+    API --> Reco
+    API --> Analytics
+    API --> Experiment
+
+    Auth --> DB
+    Catalog --> DB
+    Tracking --> DB
+    Reco --> DB
+    Reco --> Cache
+    Analytics --> DB
+    Experiment --> DB
+
+    DB --> ETL
+    ETL --> Training
+    Training --> Evaluation
+    Evaluation --> Artifact
+    Artifact --> Reco
+```
+
+### 4.2.3. Mô tả các tầng kiến trúc
+
+**Tầng 1 – Presentation Layer**
+
+Chịu trách nhiệm giao tiếp với người dùng và các hệ thống bên ngoài.
+
+Thành phần:
+
+- Merchant Dashboard.
+- JavaScript SDK.
+- Recommendation Widget.
+
+Dashboard cho phép nhà bán hàng quản lý cửa hàng, sản phẩm, cấu hình gợi ý và xem báo cáo. SDK thu thập các sự kiện tương tác trên website. Widget hiển thị danh sách sản phẩm được đề xuất.
+
+**Tầng 2 – API Layer**
+
+Cung cấp giao diện REST API thống nhất cho Dashboard, SDK và các hệ thống tích hợp.
+
+Nhiệm vụ:
+
+- Tiếp nhận HTTP request.
+- Kiểm tra dữ liệu đầu vào.
+- Xác thực người dùng và API key.
+- Kiểm tra quyền truy cập.
+- Điều phối request đến module nghiệp vụ.
+- Chuẩn hóa response và xử lý lỗi.
+
+**Tầng 3 – Business Logic Layer**
+
+Chứa các quy tắc và xử lý nghiệp vụ chính:
+
+- Authentication và Authorization.
+- Quản lý cửa hàng và danh mục sản phẩm.
+- Theo dõi hành vi khách hàng.
+- Tạo và xếp hạng đề xuất sản phẩm.
+- Phân tích dữ liệu.
+- Quản lý thử nghiệm A/B.
+- Quản lý quyền riêng tư và dữ liệu khách hàng.
+
+**Tầng 4 – Data Access Layer**
+
+Chịu trách nhiệm truy cập và quản lý dữ liệu.
+
+Các thành phần:
+
+- Repository: cung cấp phương thức truy xuất dữ liệu.
+- Database Adapter: quản lý kết nối PostgreSQL.
+- Cache Adapter: giao tiếp với Redis.
+- Data Mapper: chuyển đổi dữ liệu giữa database và đối tượng nghiệp vụ.
+
+**Tầng 5 – Infrastructure Layer**
+
+Bao gồm các thành phần hỗ trợ triển khai và vận hành:
+
+- PostgreSQL.
+- Redis.
+- Netlify Functions.
+- Netlify Background Functions.
+- Logging và monitoring.
+- Python model training pipeline.
+
+Nguyên tắc phụ thuộc: các tầng phía trên chỉ sử dụng giao diện của tầng phía dưới. Tầng truy cập dữ liệu không được phụ thuộc ngược vào giao diện người dùng.
+
+---
+
+## 4.3. Thiết kế các module hệ thống
+
+### 4.3.1. Module Authentication và Authorization
+
+Chức năng:
+
+- Đăng ký tài khoản.
+- Đăng nhập và đăng xuất.
+- Xác thực JWT.
+- Quản lý vai trò và quyền truy cập.
+- Quản lý API key của cửa hàng.
+- Kiểm tra quyền truy cập theo tenant.
+
+Các vai trò chính:
+
+| Vai trò | Quyền hạn |
+|---|---|
+| Platform Admin | Quản lý nền tảng và các tenant |
+| Merchant Owner | Quản lý cửa hàng và người dùng thuộc tenant |
+| Merchant Staff | Thực hiện các thao tác được cấp quyền |
+| Store API Client | Gửi sự kiện và truy vấn API theo quyền của API key |
+
+### 4.3.2. Module Product Catalog
+
+Chức năng:
+
+- Tạo, cập nhật và xóa sản phẩm.
+- Quản lý danh mục.
+- Đồng bộ dữ liệu sản phẩm từ cửa hàng.
+- Quản lý trạng thái sản phẩm.
+- Quản lý giá, tồn kho và hình ảnh.
+- Lọc sản phẩm trước khi đưa vào danh sách gợi ý.
+
+Mỗi sản phẩm phải thuộc một cửa hàng cụ thể. Các truy vấn sản phẩm luôn được kiểm tra theo phạm vi tenant tương ứng.
+
+### 4.3.3. Module Event Tracking
+
+Module này thu thập hành vi của khách hàng trên website thương mại điện tử.
+
+Các loại sự kiện:
+
+| Event | Ý nghĩa |
+|---|---|
+| product_view | Khách hàng xem sản phẩm |
+| product_click | Khách hàng nhấp vào sản phẩm |
+| add_to_cart | Khách hàng thêm sản phẩm vào giỏ |
+| purchase | Khách hàng mua sản phẩm |
+| search | Khách hàng tìm kiếm sản phẩm |
+| recommendation_impression | Sản phẩm gợi ý được hiển thị |
+
+Thông tin sự kiện gồm:
+
+- Store ID.
+- Visitor ID hoặc Customer ID đã được xử lý phù hợp.
+- Product ID.
+- Event type.
+- Timestamp.
+- Session ID.
+- Metadata cần thiết.
+
+Các sự kiện được kiểm tra tính hợp lệ trước khi lưu trữ. Những sự kiện không cần xử lý đồng bộ có thể được chuyển sang quy trình xử lý nền.
+
+### 4.3.4. Module Recommendation Engine
+
+Đây là module cốt lõi của hệ thống.
+
+Recommendation Engine sử dụng phương pháp kết hợp nhiều chiến lược gợi ý để cải thiện mức độ phù hợp của sản phẩm.
+
+**A. Popularity-based Recommendation**
+
+Đề xuất sản phẩm phổ biến dựa trên số lượt xem, nhấp chuột, thêm giỏ hàng hoặc mua hàng.
+
+Phù hợp với:
+
+- Người dùng mới.
+- Người dùng chưa có lịch sử tương tác.
+- Trường hợp thiếu dữ liệu cá nhân hóa.
+
+**B. Content-based Recommendation**
+
+Đề xuất sản phẩm có nội dung hoặc thuộc tính tương tự sản phẩm mà khách hàng đã quan tâm.
+
+Các thuộc tính có thể sử dụng:
+
+- Tên sản phẩm.
+- Mô tả.
+- Danh mục.
+- Thương hiệu.
+- Từ khóa.
+
+Có thể sử dụng TF-IDF và cosine similarity để biểu diễn và so sánh nội dung sản phẩm.
+
+Công thức cosine similarity:
+
+\[
+Similarity(A,B)=
+\frac{A\cdot B}{\|A\|\|B\|}
+\]
+
+**C. Collaborative Filtering**
+
+Phân tích hành vi của nhiều khách hàng để tìm ra các sản phẩm có xu hướng được quan tâm bởi những nhóm khách hàng tương tự.
+
+Ví dụ: Nếu nhóm khách hàng có hành vi tương tự thường mua sản phẩm B sau khi xem sản phẩm A, hệ thống có thể đề xuất B cho người dùng đang quan tâm A.
+
+**D. Hybrid Recommendation**
+
+Kết hợp các chiến lược trên để tận dụng ưu điểm của từng phương pháp.
+
+Một công thức điểm tổng hợp có thể được biểu diễn:
+
+\[
+Score(u,i)=
+w_pP(i)+
+w_cC(u,i)+
+w_fF(u,i)
+\]
+
+Trong đó:
+
+- \(P(i)\): điểm phổ biến của sản phẩm.
+- \(C(u,i)\): điểm tương đồng nội dung đối với người dùng.
+- \(F(u,i)\): điểm cộng tác từ hành vi người dùng tương tự.
+- \(w_p,w_c,w_f\): trọng số của từng chiến lược.
+
+Các trọng số cần được điều chỉnh dựa trên dữ liệu đánh giá và mục tiêu kinh doanh.
+
+**E. Business Filtering**
+
+Trước khi trả kết quả, hệ thống áp dụng các điều kiện nghiệp vụ:
+
+- Sản phẩm phải thuộc đúng cửa hàng.
+- Sản phẩm phải đang hoạt động.
+- Sản phẩm phải còn khả năng bán theo chính sách tồn kho.
+- Không đề xuất sản phẩm bị ẩn hoặc bị vô hiệu hóa.
+- Loại bỏ sản phẩm không phù hợp với bộ lọc của widget.
+- Hạn chế đề xuất trùng lặp.
+
+**F. Cold-start Handling**
+
+Đối với người dùng mới, hệ thống chưa có đủ dữ liệu lịch sử để cá nhân hóa. Khi đó, hệ thống sử dụng đề xuất phổ biến hoặc đề xuất theo danh mục, xu hướng và ngữ cảnh hiện tại.
+
+### 4.3.5. Module Analytics
+
+Chức năng:
+
+- Thống kê số lượt hiển thị đề xuất.
+- Thống kê lượt nhấp.
+- Tính click-through rate (CTR).
+- Theo dõi chuyển đổi từ đề xuất.
+- Thống kê hiệu quả theo cửa hàng, widget và khoảng thời gian.
+
+Công thức CTR:
+
+\[
+CTR=\frac{Clicks}{Impressions}\times100\%
+\]
+
+Các chỉ số chuyển đổi được tính dựa trên dữ liệu attribution và chính sách ghi nhận giao dịch của hệ thống.
+
+### 4.3.6. Module A/B Testing
+
+Cho phép nhà bán hàng so sánh các cấu hình hoặc chiến lược đề xuất khác nhau.
+
+Ví dụ:
+
+- Nhóm A sử dụng Popularity-based.
+- Nhóm B sử dụng Hybrid Recommendation.
+
+Hệ thống ghi nhận lượt hiển thị, lượt nhấp và chuyển đổi của từng nhóm để hỗ trợ đánh giá hiệu quả.
+
+Việc phân nhóm cần ổn định theo visitor hoặc session để tránh một người dùng liên tục thay đổi nhóm thử nghiệm.
+
+---
+
+## 4.4. Thiết kế cơ sở dữ liệu
+
+### 4.4.1. Mô hình dữ liệu tổng quát
+
+Cơ sở dữ liệu sử dụng PostgreSQL theo mô hình quan hệ.
+
+Các bảng được tổ chức theo nhóm chức năng và có khóa liên kết để đảm bảo tính toàn vẹn dữ liệu.
+
+### 4.4.2. Các thực thể chính
+
+| Thực thể | Mô tả |
+|---|---|
+| User | Người dùng hệ thống |
+| Merchant | Nhà bán hàng |
+| Store | Cửa hàng thuộc nhà bán hàng |
+| StoreApiKey | API key tích hợp cửa hàng |
+| Product | Sản phẩm |
+| Category | Danh mục sản phẩm |
+| CustomerProfile | Hồ sơ hành vi khách hàng |
+| InteractionEvent | Sự kiện tương tác |
+| Widget | Cấu hình widget gợi ý |
+| Recommendation | Kết quả gợi ý |
+| Experiment | Thử nghiệm A/B |
+| ExperimentAssignment | Phân nhóm người dùng vào thử nghiệm |
+| Impression | Lượt hiển thị sản phẩm gợi ý |
+| Click | Lượt nhấp vào sản phẩm gợi ý |
+| OrderAttribution | Thông tin ghi nhận chuyển đổi |
+
+### 4.4.3. Sơ đồ Domain Class Diagram
+
+```mermaid
+classDiagram
+    class User {
+        email
+        passwordHash
+        status
+    }
+
+    class Merchant {
+        name
+        status
+    }
+
+    class Store {
+        name
+        domain
+        status
+    }
+
+    class StoreApiKey {
+        keyHash
+        status
+        createdAt
+    }
+
+    class Product {
+        name
+        description
+        price
+        stock
+        status
+    }
+
+    class Category {
+        name
+    }
+
+    class CustomerProfile {
+        visitorReference
+        consentStatus
+    }
+
+    class InteractionEvent {
+        eventType
+        occurredAt
+        metadata
+    }
+
+    class Widget {
+        name
+        configuration
+        status
+    }
+
+    class Recommendation {
+        strategy
+        generatedAt
+    }
+
+    class Experiment {
+        name
+        status
+    }
+
+    class Impression {
+        occurredAt
+    }
+
+    class Click {
+        occurredAt
+    }
+
+    class OrderAttribution {
+        orderReference
+        conversionValue
+        occurredAt
+    }
+
+    Merchant "1" --> "*" User
+    Merchant "1" --> "*" Store
+    Store "1" --> "*" StoreApiKey
+    Store "1" --> "*" Product
+    Category "1" --> "*" Product
+    Store "1" --> "*" CustomerProfile
+    CustomerProfile "1" --> "*" InteractionEvent
+    Product "1" --> "*" InteractionEvent
+    Store "1" --> "*" Widget
+    Widget "1" --> "*" Recommendation
+    Store "1" --> "*" Experiment
+    Experiment "1" --> "*" Impression
+    Recommendation "1" --> "*" Impression
+    Impression "1" --> "*" Click
+    Click "0..1" --> "0..1" OrderAttribution
+```
+
+*Lưu ý:* Đây là mô hình miền nghiệp vụ ở mức khái niệm. Các kiểu dữ liệu, khóa ngoại và chi tiết triển khai được xác định ở thiết kế cơ sở dữ liệu vật lý.
+
+### 4.4.4. Nguyên tắc thiết kế dữ liệu
+
+**Tenant isolation**
+
+Mỗi dữ liệu nghiệp vụ thuộc một tenant hoặc cửa hàng cụ thể. Các truy vấn phải kiểm tra tenant/store scope từ thông tin xác thực đã được xác minh, không tin tưởng giá trị tenant do client tự gửi.
+
+**Indexing**
+
+Các trường thường xuyên được truy vấn cần có chỉ mục, bao gồm:
+
+- store_id.
+- product_id.
+- visitor_id.
+- event_type.
+- occurred_at.
+- experiment_id.
+
+**Data retention**
+
+Dữ liệu sự kiện cần có chính sách lưu trữ và xóa phù hợp. Những dữ liệu nhận dạng khách hàng cần được giới hạn, mã hóa hoặc giả danh hóa theo mục đích sử dụng.
+
+**Data consistency**
+
+Sử dụng transaction cho các thao tác cần đảm bảo tính toàn vẹn, ví dụ cập nhật dữ liệu sản phẩm và trạng thái đồng bộ.
+
+---
+
+## 4.5. Thiết kế Use Case và phân tích ECB
+
+### 4.5.1. Các nhóm Use Case
+
+**Nhóm 1 – Account Management**
+
+- Register Account.
+- Login.
+- Logout.
+- Manage User Profile.
+
+**Nhóm 2 – Store Management**
+
+- Create Store.
+- Update Store.
+- Manage API Key.
+- Configure Store Integration.
+
+**Nhóm 3 – Product Management**
+
+- Create Product.
+- Update Product.
+- Delete Product.
+- Import Products.
+- Manage Categories.
+
+**Nhóm 4 – Recommendation Management**
+
+- Configure Recommendation Widget.
+- Generate Recommendations.
+- View Recommendation Results.
+- Configure Recommendation Strategy.
+
+**Nhóm 5 – Analytics and Experiment**
+
+- View Analytics.
+- Create A/B Experiment.
+- View Experiment Results.
+
+**Nhóm 6 – Customer Data Management**
+
+- Track Customer Events.
+- Manage Consent.
+- Delete Customer Data.
+
+### 4.5.2. Use Case Diagram tổng quát
+
+```mermaid
+flowchart LR
+    Merchant["Merchant"]
+    Customer["E-commerce Customer"]
+    Admin["Platform Admin"]
+    External["E-commerce Platform"]
+
+    subgraph System["RecoPilot"]
+        Account["Manage Account"]
+        Store["Manage Store"]
+        Product["Manage Products"]
+        Widget["Configure Recommendation Widget"]
+        Recommend["Get Recommendations"]
+        Track["Track Customer Events"]
+        Analytics["View Analytics"]
+        Experiment["Manage A/B Testing"]
+        Privacy["Manage Customer Privacy"]
+        AdminUse["Manage Platform"]
+    end
+
+    Merchant --> Account
+    Merchant --> Store
+    Merchant --> Product
+    Merchant --> Widget
+    Merchant --> Analytics
+    Merchant --> Experiment
+    Merchant --> Privacy
+
+    Customer --> Recommend
+    Customer --> Track
+
+    External --> Product
+    External --> Track
+    External --> Recommend
+
+    Admin --> AdminUse
+```
+
+### 4.5.3. Phân tích ECB cho Use Case Generate Recommendations
+
+Theo mô hình Entity-Control-Boundary:
+
+| Loại lớp | Lớp | Trách nhiệm |
+|---|---|---|
+| Boundary | Recommendation API | Tiếp nhận yêu cầu gợi ý |
+| Boundary | Recommendation Widget | Hiển thị sản phẩm |
+| Control | RecommendationController | Điều phối quy trình gợi ý |
+| Control | RecommendationService | Thực hiện logic gợi ý |
+| Control | RankingService | Xếp hạng sản phẩm |
+| Entity | Store | Lưu thông tin cửa hàng |
+| Entity | Product | Lưu thông tin sản phẩm |
+| Entity | InteractionEvent | Lưu hành vi khách hàng |
+| Entity | CustomerProfile | Lưu hồ sơ hành vi |
+| Entity | Widget | Lưu cấu hình gợi ý |
+| Entity | Recommendation | Lưu kết quả gợi ý |
+
+### 4.5.4. Sequence Diagram – Generate Recommendations
+
+```mermaid
+sequenceDiagram
+    actor Customer
+    participant Widget as Recommendation Widget
+    participant API as Recommendation API
+    participant Auth as Auth Service
+    participant Controller as Recommendation Controller
+    participant Service as Recommendation Service
+    participant DB as PostgreSQL
+    participant Cache as Redis
+
+    Customer->>Widget: Open product page
+    Widget->>API: Request recommendations
+    API->>Auth: Validate store key and request
+    Auth-->>API: Authentication result
+    API->>Controller: Generate recommendation request
+    Controller->>Service: Recommend(visitor, store, context)
+    Service->>Cache: Get cached recommendations
+
+    alt Cache hit
+        Cache-->>Service: Cached results
+    else Cache miss
+        Service->>DB: Get products and interactions
+        DB-->>Service: Candidate data
+        Service->>Service: Score and rank candidates
+        Service->>Service: Apply business filters
+        Service->>Cache: Store result
+    end
+
+    Service-->>Controller: Ranked products
+    Controller-->>API: Recommendation response
+    API-->>Widget: JSON response
+    Widget-->>Customer: Display products
+```
+
+### 4.5.5. Activity Diagram – Recommendation Workflow
+
+```mermaid
+flowchart TD
+    Start([Start])
+    Request["Receive recommendation request"]
+    Validate["Validate API key and parameters"]
+    Valid{"Request valid?"}
+    Context["Load visitor and store context"]
+    History{"Interaction history available?"}
+    Popularity["Generate popularity candidates"]
+    Personalized["Generate personalized candidates"]
+    Rank["Calculate recommendation scores"]
+    Filter["Apply stock, status and tenant filters"]
+    Cache["Cache recommendation result"]
+    Return["Return ranked products"]
+    End([End])
+
+    Start --> Request
+    Request --> Validate
+    Validate --> Valid
+    Valid -->|No| End
+    Valid -->|Yes| Context
+    Context --> History
+    History -->|No| Popularity
+    History -->|Yes| Personalized
+    Popularity --> Rank
+    Personalized --> Rank
+    Rank --> Filter
+    Filter --> Cache
+    Cache --> Return
+    Return --> End
+```
+
+---
+
+## 4.6. Thiết kế các mẫu thiết kế phần mềm
+
+### 4.6.1. Repository Pattern
+
+Repository Pattern tách biệt nghiệp vụ khỏi cách thức truy cập cơ sở dữ liệu.
+
+Ví dụ:
+
+- ProductRepository.
+- StoreRepository.
+- EventRepository.
+- RecommendationRepository.
+
+Lợi ích:
+
+- Giảm sự phụ thuộc giữa Business Logic và Database.
+- Dễ kiểm thử từng module.
+- Dễ thay đổi cách truy cập dữ liệu.
+
+### 4.6.2. Strategy Pattern
+
+Strategy Pattern được sử dụng trong Recommendation Engine.
+
+Mỗi chiến lược gợi ý được triển khai thành một thành phần độc lập:
+
+- PopularityStrategy.
+- ContentBasedStrategy.
+- CollaborativeStrategy.
+- HybridStrategy.
+
+Recommendation Service có thể lựa chọn chiến lược dựa trên cấu hình widget hoặc dữ liệu người dùng.
+
+### 4.6.3. Adapter Pattern
+
+Adapter Pattern giúp hệ thống tích hợp với các nền tảng thương mại điện tử hoặc nhà cung cấp bên ngoài thông qua một giao diện thống nhất.
+
+Ví dụ:
+
+- ShopeeAdapter.
+- AmazonCatalogAdapter.
+- GenericProductImportAdapter.
+
+Các adapter chịu trách nhiệm chuyển đổi dữ liệu nguồn thành cấu trúc sản phẩm nội bộ của RecoPilot.
+
+### 4.6.4. Factory Pattern
+
+Factory Pattern có thể được sử dụng để khởi tạo chiến lược gợi ý theo cấu hình của cửa hàng hoặc widget.
+
+Lợi ích là giảm sự phụ thuộc trực tiếp vào các lớp triển khai cụ thể.
+
+---
+
+## 4.7. Thiết kế triển khai hệ thống
+
+### 4.7.1. Môi trường triển khai
+
+Hệ thống hướng đến triển khai trên nền tảng Netlify.
+
+Các thành phần:
+
+| Thành phần | Công nghệ | Vai trò |
+|---|---|---|
+| Frontend | HTML, CSS, JavaScript/TypeScript | Giao diện quản trị |
+| Hosting | Netlify | Phân phối ứng dụng web |
+| Backend | Netlify Functions | Xử lý REST API |
+| Background | Netlify Background Functions | Tác vụ nền phù hợp |
+| Database | PostgreSQL | Lưu trữ dữ liệu nghiệp vụ |
+| Cache | Redis-compatible service | Tăng tốc truy xuất |
+| Training | Python, scikit-learn | Huấn luyện mô hình ngoại tuyến |
+| SDK | JavaScript | Thu thập sự kiện và tích hợp widget |
+
+Python training pipeline chịu trách nhiệm chuẩn bị dữ liệu, huấn luyện, đánh giá và xuất model artifacts. Backend trực tuyến sử dụng các thành phần runtime tương thích với môi trường Netlify. Việc sử dụng trực tiếp mô hình Python trong runtime backend cần một dịch vụ suy luận riêng nếu muốn triển khai mô hình đó trực tuyến.
+
+### 4.7.2. Deployment Diagram
+
+```mermaid
+flowchart TB
+    Browser["Merchant Browser"]
+    Ecommerce["E-commerce Website"]
+
+    subgraph Netlify["Netlify Platform"]
+        Static["Static Frontend"]
+        Functions["Netlify Functions"]
+        Background["Background Functions"]
+        Assets["SDK and Widget Assets"]
+    end
+
+    subgraph ManagedServices["Managed Services"]
+        PostgreSQL[("PostgreSQL Database")]
+        Redis[("Redis Cache")]
+    end
+
+    subgraph TrainingEnvironment["Offline Training Environment"]
+        Python["Python Training Pipeline"]
+        Model["Model Artifacts"]
+    end
+
+    Browser --> Static
+    Ecommerce --> Assets
+    Browser --> Functions
+    Ecommerce --> Functions
+
+    Functions --> PostgreSQL
+    Functions --> Redis
+    Functions --> Background
+    Background --> PostgreSQL
+
+    PostgreSQL --> Python
+    Python --> Model
+    Model -. "Published model/configuration" .-> Functions
+```
+
+### 4.7.3. Quy trình triển khai
+
+1. Nhà phát triển đưa mã nguồn lên Git repository.
+2. Netlify nhận mã nguồn và thực hiện build frontend.
+3. Netlify triển khai các Netlify Functions.
+4. Cấu hình biến môi trường và thông tin kết nối PostgreSQL.
+5. Cấu hình Redis nếu hệ thống sử dụng cache.
+6. Chạy database migrations.
+7. Khởi tạo dữ liệu cần thiết.
+8. Kiểm tra API và kết nối giữa các thành phần.
+9. Cấu hình tên miền và HTTPS.
+10. Theo dõi log và tình trạng hoạt động sau triển khai.
+
+---
+
+## 4.8. Thiết kế bảo mật
+
+### 4.8.1. Authentication
+
+Người dùng đăng nhập bằng tài khoản và mật khẩu. Hệ thống xác thực thông tin đăng nhập và cấp JWT để sử dụng cho các request tiếp theo.
+
+Mật khẩu phải được lưu dưới dạng hash bằng thuật toán phù hợp, không lưu mật khẩu dạng văn bản thuần.
+
+### 4.8.2. Authorization
+
+Sử dụng Role-Based Access Control (RBAC) để phân quyền.
+
+Mỗi request cần kiểm tra:
+
+- Người dùng đã xác thực hay chưa.
+- Vai trò có quyền thực hiện hành động hay không.
+- Tài nguyên có thuộc tenant hoặc cửa hàng được phép truy cập hay không.
+
+### 4.8.3. API Security
+
+- API key được cấp riêng cho từng cửa hàng.
+- Không lưu API key dạng văn bản thuần nếu chỉ cần xác minh.
+- Sử dụng HTTPS.
+- Kiểm tra và giới hạn request.
+- Kiểm tra dữ liệu đầu vào.
+- Hạn chế truy cập trái phép và request bất thường.
+
+### 4.8.4. Data Privacy
+
+- Thu thập dữ liệu theo mục đích đã công bố.
+- Tôn trọng trạng thái consent.
+- Hỗ trợ xóa dữ liệu khách hàng theo chính sách.
+- Giới hạn dữ liệu nhận dạng cá nhân.
+- Không sử dụng dữ liệu của tenant này cho tenant khác.
+- Có chính sách lưu trữ và xóa dữ liệu phù hợp.
+
+---
+
+## 4.9. Thiết kế hiệu năng và khả năng mở rộng
+
+### 4.9.1. Caching
+
+Redis được sử dụng để lưu các kết quả gợi ý thường xuyên được truy cập.
+
+Cache key cần bao gồm phạm vi cửa hàng và các yếu tố ảnh hưởng đến kết quả để tránh trả dữ liệu sai tenant.
+
+Ví dụ:
+
+`recommendations:{store_id}:{visitor_id}:{context_hash}`
+
+Cache cần có thời gian hết hạn và cơ chế làm mới khi dữ liệu sản phẩm hoặc cấu hình gợi ý thay đổi.
+
+### 4.9.2. Asynchronous Processing
+
+Các tác vụ không cần phản hồi ngay có thể được xử lý bất đồng bộ:
+
+- Tổng hợp sự kiện.
+- Tính toán thống kê.
+- Cập nhật điểm phổ biến.
+- Chuẩn bị dữ liệu huấn luyện.
+- Xử lý import sản phẩm số lượng lớn.
+
+Việc xử lý nền giúp giảm thời gian phản hồi của API trực tuyến.
+
+### 4.9.3. Database Optimization
+
+- Tạo index cho các trường truy vấn thường xuyên.
+- Phân trang dữ liệu lớn.
+- Tránh truy vấn lấy dữ liệu không cần thiết.
+- Sử dụng connection pooling phù hợp với môi trường serverless.
+- Xem xét partitioning bảng InteractionEvent khi dữ liệu tăng lớn.
+- Sử dụng read replica khi nhu cầu đọc tăng cao và nền tảng cơ sở dữ liệu hỗ trợ.
+
+### 4.9.4. Horizontal Scaling
+
+Các Netlify Functions có thể được mở rộng theo nhu cầu của nền tảng triển khai.
+
+Database và Redis cần được cấu hình phù hợp với số lượng request và dữ liệu tăng trưởng. Khi Recommendation Engine trở thành nút thắt hiệu năng, có thể tách thành dịch vụ suy luận độc lập.
+
+### 4.9.5. Các yêu cầu phi chức năng mục tiêu
+
+| Thuộc tính | Mục tiêu thiết kế |
+|---|---|
+| Performance | API gợi ý có mục tiêu phản hồi p95 dưới 500 ms trong điều kiện tải và cấu hình đã xác định |
+| Availability | Thiết kế hướng đến tính sẵn sàng cao nhờ dịch vụ quản lý và giám sát |
+| Scalability | Hỗ trợ mở rộng theo số lượng cửa hàng, sản phẩm và sự kiện |
+| Security | Xác thực, phân quyền, HTTPS và tenant isolation |
+| Maintainability | Module hóa nghiệp vụ, tách biệt trách nhiệm |
+| Reliability | Kiểm tra dữ liệu, xử lý lỗi và hỗ trợ retry cho tác vụ phù hợp |
+| Privacy | Hỗ trợ consent, giới hạn thu thập và xóa dữ liệu |
+
+Các con số hiệu năng là mục tiêu thiết kế cần được xác nhận bằng kiểm thử tải trong môi trường triển khai thực tế, không phải cam kết hiệu năng đã được chứng minh.
+
+---
+
+## 4.10. Thiết kế theo mô hình 4+1 Views
+
+### 4.10.1. Logical View
+
+Mô tả cấu trúc logic của hệ thống:
+
+- Authentication Module.
+- Store Management Module.
+- Product Catalog Module.
+- Event Tracking Module.
+- Recommendation Module.
+- Analytics Module.
+- Experiment Module.
+
+Các module phối hợp để thực hiện chức năng nghiệp vụ nhưng được phân chia trách nhiệm rõ ràng.
+
+### 4.10.2. Development View
+
+Mô tả cách tổ chức mã nguồn theo module:
+
+```text
+recopilot/
+├── frontend/
+│   ├── dashboard/
+│   ├── components/
+│   └── assets/
+├── netlify/
+│   └── functions/
+│       ├── auth/
+│       ├── stores/
+│       ├── products/
+│       ├── events/
+│       ├── recommendations/
+│       ├── analytics/
+│       └── experiments/
+├── src/
+│   ├── domain/
+│   ├── services/
+│   ├── repositories/
+│   ├── middleware/
+│   └── infrastructure/
+├── sdk/
+│   ├── tracking/
+│   └── widget/
+├── python_engine/
+│   ├── recommender.py
+│   ├── train.py
+│   ├── evaluate_model.py
+│   └── artifacts/
+├── migrations/
+├── scripts/
+├── docs/
+└── netlify.toml
+```
+
+### 4.10.3. Process View
+
+Mô tả các luồng xử lý chính:
+
+- Xác thực người dùng.
+- Đồng bộ sản phẩm.
+- Thu thập sự kiện.
+- Tạo gợi ý sản phẩm.
+- Ghi nhận impression và click.
+- Tổng hợp dữ liệu phân tích.
+- Huấn luyện mô hình ngoại tuyến.
+
+Các tác vụ cần thời gian xử lý dài được tách khỏi luồng request-response khi phù hợp.
+
+### 4.10.4. Physical View
+
+Hệ thống triển khai trên Netlify, kết nối với PostgreSQL và Redis thông qua các kết nối được cấu hình an toàn.
+
+Python training pipeline chạy trong môi trường huấn luyện riêng và xuất model artifacts để quản lý, đánh giá và phát hành.
+
+### 4.10.5. Use-case View
+
+Use-case View thể hiện các chức năng quan trọng mà hệ thống cung cấp:
+
+- Nhà bán hàng quản lý cửa hàng.
+- Nhà bán hàng quản lý sản phẩm.
+- Nhà bán hàng cấu hình widget.
+- Khách hàng nhận đề xuất sản phẩm.
+- SDK gửi sự kiện tương tác.
+- Nhà bán hàng xem báo cáo.
+- Nhà bán hàng quản lý thử nghiệm A/B.
+- Người dùng thực hiện các quyền riêng tư liên quan đến dữ liệu.
+
+---
+
+## 4.11. Kết luận chương
+
+Chương này đã trình bày thiết kế hệ thống RecoPilot theo kiến trúc phân lớp và mô hình Modular Monolith, phù hợp với định hướng triển khai SaaS trên Netlify.
+
+Thiết kế bao gồm kiến trúc tổng thể, phân chia module nghiệp vụ, mô hình dữ liệu, mô hình tương tác ECB, các sơ đồ Use Case, Sequence Diagram, Activity Diagram, các mẫu thiết kế phần mềm và mô hình triển khai theo 4+1 Views.
+
+Recommendation Engine là thành phần trọng tâm, kết hợp các chiến lược Popularity-based, Content-based, Collaborative Filtering và Hybrid Recommendation. Hệ thống đồng thời áp dụng các cơ chế bảo mật, phân tách tenant, cache, xử lý bất đồng bộ và tối ưu cơ sở dữ liệu nhằm đáp ứng nhu cầu mở rộng.
+
+Kiến trúc được thiết kế theo hướng module hóa để có thể phát triển và bảo trì độc lập từng chức năng, đồng thời tạo điều kiện tách các thành phần có nhu cầu mở rộng riêng thành dịch vụ độc lập trong tương lai.

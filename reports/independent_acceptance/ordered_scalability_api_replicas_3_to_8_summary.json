@@ -1,0 +1,596 @@
+{
+  "created_at": "2026-12-05T18:08:01.826Z",
+  "runs": [
+    {
+      "replicas": 3,
+      "exit_code": 0,
+      "total_pool_budget": 50,
+      "pool_distribution": [
+        17,
+        17,
+        16
+      ],
+      "stage_results": [
+        {
+          "concurrency": 100,
+          "http_200_percentage": 100,
+          "p95_ms": 369.62,
+          "p99_ms": 380.51,
+          "throughput_rps": 246.25,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 1000,
+          "http_200_percentage": 100,
+          "p95_ms": 1320.18,
+          "p99_ms": 1344.89,
+          "throughput_rps": 636.44,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 5000,
+          "http_200_percentage": 100,
+          "p95_ms": 4064.49,
+          "p99_ms": 4186.4,
+          "throughput_rps": 1070.69,
+          "client_errors": {}
+        }
+      ],
+      "shared_rate_limit": {
+        "attempted": 601,
+        "status_counts": {
+          "200": 600,
+          "429": 1
+        },
+        "client_errors": {},
+        "passed": true
+      },
+      "ramp": {
+        "http_200": 6000,
+        "planned": 6000,
+        "p95_ms": 22.44,
+        "throughput_rps": 299.91
+      },
+      "soak": {
+        "http_200": 30000,
+        "planned": 30000,
+        "p95_ms": 7.35,
+        "p99_ms": 17.38,
+        "throughput_rps": 499.95
+      },
+      "database_dropped": true,
+      "error": null,
+      "resource_peaks": {
+        "recopilot-local-qa-redis-rest-1": {
+          "max_cpu_percent": 236.84,
+          "max_memory_mib": 93.95
+        },
+        "recopilot-local-qa-postgres-1": {
+          "max_cpu_percent": 149.85,
+          "max_memory_mib": 231
+        },
+        "recopilot-local-qa-redis-1": {
+          "max_cpu_percent": 15.54,
+          "max_memory_mib": 6.504
+        },
+        "recopilot-horizontal-31276-0": {
+          "max_cpu_percent": 131.9,
+          "max_memory_mib": 222.2
+        },
+        "recopilot-horizontal-31276-1": {
+          "max_cpu_percent": 122.96,
+          "max_memory_mib": 154.5
+        },
+        "recopilot-horizontal-31276-2": {
+          "max_cpu_percent": 123.56,
+          "max_memory_mib": 163.4
+        }
+      }
+    },
+    {
+      "replicas": 4,
+      "exit_code": 0,
+      "total_pool_budget": 50,
+      "pool_distribution": [
+        13,
+        13,
+        12,
+        12
+      ],
+      "stage_results": [
+        {
+          "concurrency": 100,
+          "http_200_percentage": 100,
+          "p95_ms": 235.59,
+          "p99_ms": 238.51,
+          "throughput_rps": 388.09,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 1000,
+          "http_200_percentage": 100,
+          "p95_ms": 858.32,
+          "p99_ms": 875.78,
+          "throughput_rps": 1029.54,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 5000,
+          "http_200_percentage": 100,
+          "p95_ms": 2961.3,
+          "p99_ms": 3084.78,
+          "throughput_rps": 1439.21,
+          "client_errors": {}
+        }
+      ],
+      "shared_rate_limit": {
+        "attempted": 601,
+        "status_counts": {
+          "200": 600,
+          "429": 1
+        },
+        "client_errors": {},
+        "passed": true
+      },
+      "ramp": {
+        "http_200": 6000,
+        "planned": 6000,
+        "p95_ms": 6.24,
+        "throughput_rps": 299.91
+      },
+      "soak": {
+        "http_200": 30000,
+        "planned": 30000,
+        "p95_ms": 6.22,
+        "p99_ms": 12.7,
+        "throughput_rps": 499.94
+      },
+      "database_dropped": true,
+      "error": null,
+      "resource_peaks": {
+        "recopilot-local-qa-redis-rest-1": {
+          "max_cpu_percent": 127.47,
+          "max_memory_mib": 94.23
+        },
+        "recopilot-local-qa-postgres-1": {
+          "max_cpu_percent": 51.83,
+          "max_memory_mib": 233
+        },
+        "recopilot-local-qa-redis-1": {
+          "max_cpu_percent": 5.52,
+          "max_memory_mib": 5.852
+        },
+        "recopilot-horizontal-20952-0": {
+          "max_cpu_percent": 37.59,
+          "max_memory_mib": 145.1
+        },
+        "recopilot-horizontal-20952-1": {
+          "max_cpu_percent": 37.5,
+          "max_memory_mib": 144.6
+        },
+        "recopilot-horizontal-20952-2": {
+          "max_cpu_percent": 35.21,
+          "max_memory_mib": 134.2
+        },
+        "recopilot-horizontal-20952-3": {
+          "max_cpu_percent": 37.69,
+          "max_memory_mib": 145.2
+        }
+      }
+    },
+    {
+      "replicas": 5,
+      "exit_code": 0,
+      "total_pool_budget": 50,
+      "pool_distribution": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "stage_results": [
+        {
+          "concurrency": 100,
+          "http_200_percentage": 100,
+          "p95_ms": 172.36,
+          "p99_ms": 173.04,
+          "throughput_rps": 460.92,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 1000,
+          "http_200_percentage": 100,
+          "p95_ms": 784.36,
+          "p99_ms": 795.79,
+          "throughput_rps": 1118.07,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 5000,
+          "http_200_percentage": 100,
+          "p95_ms": 3042.43,
+          "p99_ms": 3146.8,
+          "throughput_rps": 1399.7,
+          "client_errors": {}
+        }
+      ],
+      "shared_rate_limit": {
+        "attempted": 601,
+        "status_counts": {
+          "200": 600,
+          "429": 1
+        },
+        "client_errors": {},
+        "passed": true
+      },
+      "ramp": {
+        "http_200": 6000,
+        "planned": 6000,
+        "p95_ms": 6.52,
+        "throughput_rps": 299.91
+      },
+      "soak": {
+        "http_200": 30000,
+        "planned": 30000,
+        "p95_ms": 9.87,
+        "p99_ms": 17.07,
+        "throughput_rps": 499.9
+      },
+      "database_dropped": true,
+      "error": null,
+      "resource_peaks": {
+        "recopilot-local-qa-redis-rest-1": {
+          "max_cpu_percent": 283.58,
+          "max_memory_mib": 94.57
+        },
+        "recopilot-local-qa-postgres-1": {
+          "max_cpu_percent": 194.68,
+          "max_memory_mib": 234
+        },
+        "recopilot-local-qa-redis-1": {
+          "max_cpu_percent": 21.57,
+          "max_memory_mib": 6.332
+        },
+        "recopilot-horizontal-18540-0": {
+          "max_cpu_percent": 129.98,
+          "max_memory_mib": 118.4
+        },
+        "recopilot-horizontal-18540-1": {
+          "max_cpu_percent": 127.58,
+          "max_memory_mib": 104.9
+        },
+        "recopilot-horizontal-18540-2": {
+          "max_cpu_percent": 125.01,
+          "max_memory_mib": 117.1
+        },
+        "recopilot-horizontal-18540-3": {
+          "max_cpu_percent": 129.58,
+          "max_memory_mib": 134
+        },
+        "recopilot-horizontal-18540-4": {
+          "max_cpu_percent": 129.09,
+          "max_memory_mib": 97.7
+        }
+      }
+    },
+    {
+      "replicas": 6,
+      "exit_code": 0,
+      "total_pool_budget": 50,
+      "pool_distribution": [
+        9,
+        9,
+        8,
+        8,
+        8,
+        8
+      ],
+      "stage_results": [
+        {
+          "concurrency": 100,
+          "http_200_percentage": 100,
+          "p95_ms": 187.91,
+          "p99_ms": 191.37,
+          "throughput_rps": 472.34,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 1000,
+          "http_200_percentage": 100,
+          "p95_ms": 787.22,
+          "p99_ms": 803.46,
+          "throughput_rps": 1078.48,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 5000,
+          "http_200_percentage": 100,
+          "p95_ms": 2760.6,
+          "p99_ms": 2861.37,
+          "throughput_rps": 1528,
+          "client_errors": {}
+        }
+      ],
+      "shared_rate_limit": {
+        "attempted": 601,
+        "status_counts": {
+          "200": 600,
+          "429": 1
+        },
+        "client_errors": {},
+        "passed": true
+      },
+      "ramp": {
+        "http_200": 6000,
+        "planned": 6000,
+        "p95_ms": 11.97,
+        "throughput_rps": 299.89
+      },
+      "soak": {
+        "http_200": 30000,
+        "planned": 30000,
+        "p95_ms": 8.91,
+        "p99_ms": 15.79,
+        "throughput_rps": 499.94
+      },
+      "database_dropped": true,
+      "error": null,
+      "resource_peaks": {
+        "recopilot-local-qa-redis-rest-1": {
+          "max_cpu_percent": 309.46,
+          "max_memory_mib": 94.66
+        },
+        "recopilot-local-qa-postgres-1": {
+          "max_cpu_percent": 214.06,
+          "max_memory_mib": 233.8
+        },
+        "recopilot-local-qa-redis-1": {
+          "max_cpu_percent": 21.69,
+          "max_memory_mib": 5.367
+        },
+        "recopilot-horizontal-51104-0": {
+          "max_cpu_percent": 132.78,
+          "max_memory_mib": 121.2
+        },
+        "recopilot-horizontal-51104-1": {
+          "max_cpu_percent": 128.48,
+          "max_memory_mib": 98.29
+        },
+        "recopilot-horizontal-51104-2": {
+          "max_cpu_percent": 129.57,
+          "max_memory_mib": 106.2
+        },
+        "recopilot-horizontal-51104-3": {
+          "max_cpu_percent": 128.84,
+          "max_memory_mib": 103.8
+        },
+        "recopilot-horizontal-51104-4": {
+          "max_cpu_percent": 128.19,
+          "max_memory_mib": 108.5
+        },
+        "recopilot-horizontal-51104-5": {
+          "max_cpu_percent": 129.11,
+          "max_memory_mib": 108
+        }
+      }
+    },
+    {
+      "replicas": 7,
+      "exit_code": 0,
+      "total_pool_budget": 50,
+      "pool_distribution": [
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "stage_results": [
+        {
+          "concurrency": 100,
+          "http_200_percentage": 100,
+          "p95_ms": 172.1,
+          "p99_ms": 174.45,
+          "throughput_rps": 519.67,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 1000,
+          "http_200_percentage": 100,
+          "p95_ms": 782.54,
+          "p99_ms": 798.71,
+          "throughput_rps": 1114.5,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 5000,
+          "http_200_percentage": 100,
+          "p95_ms": 3039.17,
+          "p99_ms": 3105.84,
+          "throughput_rps": 1425.43,
+          "client_errors": {}
+        }
+      ],
+      "shared_rate_limit": {
+        "attempted": 601,
+        "status_counts": {
+          "200": 600,
+          "429": 1
+        },
+        "client_errors": {},
+        "passed": true
+      },
+      "ramp": {
+        "http_200": 6000,
+        "planned": 6000,
+        "p95_ms": 8.37,
+        "throughput_rps": 299.88
+      },
+      "soak": {
+        "http_200": 30000,
+        "planned": 30000,
+        "p95_ms": 8.57,
+        "p99_ms": 13.02,
+        "throughput_rps": 499.91
+      },
+      "database_dropped": true,
+      "error": null,
+      "resource_peaks": {
+        "recopilot-local-qa-redis-rest-1": {
+          "max_cpu_percent": 163.56,
+          "max_memory_mib": 95.04
+        },
+        "recopilot-local-qa-postgres-1": {
+          "max_cpu_percent": 72.28,
+          "max_memory_mib": 234.6
+        },
+        "recopilot-local-qa-redis-1": {
+          "max_cpu_percent": 7.29,
+          "max_memory_mib": 5.598
+        },
+        "recopilot-horizontal-6800-0": {
+          "max_cpu_percent": 39.39,
+          "max_memory_mib": 83.19
+        },
+        "recopilot-horizontal-6800-1": {
+          "max_cpu_percent": 41.07,
+          "max_memory_mib": 83.8
+        },
+        "recopilot-horizontal-6800-2": {
+          "max_cpu_percent": 42.8,
+          "max_memory_mib": 94.65
+        },
+        "recopilot-horizontal-6800-3": {
+          "max_cpu_percent": 39.93,
+          "max_memory_mib": 83.77
+        },
+        "recopilot-horizontal-6800-4": {
+          "max_cpu_percent": 38.45,
+          "max_memory_mib": 84.09
+        },
+        "recopilot-horizontal-6800-5": {
+          "max_cpu_percent": 36.2,
+          "max_memory_mib": 81.56
+        },
+        "recopilot-horizontal-6800-6": {
+          "max_cpu_percent": 37.52,
+          "max_memory_mib": 89.37
+        }
+      }
+    },
+    {
+      "replicas": 8,
+      "exit_code": 0,
+      "total_pool_budget": 50,
+      "pool_distribution": [
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "stage_results": [
+        {
+          "concurrency": 100,
+          "http_200_percentage": 100,
+          "p95_ms": 158.34,
+          "p99_ms": 161.29,
+          "throughput_rps": 548.9,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 1000,
+          "http_200_percentage": 100,
+          "p95_ms": 762.07,
+          "p99_ms": 778.43,
+          "throughput_rps": 1135.01,
+          "client_errors": {}
+        },
+        {
+          "concurrency": 5000,
+          "http_200_percentage": 100,
+          "p95_ms": 2844.25,
+          "p99_ms": 2948.25,
+          "throughput_rps": 1491.75,
+          "client_errors": {}
+        }
+      ],
+      "shared_rate_limit": {
+        "attempted": 601,
+        "status_counts": {
+          "200": 600,
+          "429": 1
+        },
+        "client_errors": {},
+        "passed": true
+      },
+      "ramp": {
+        "http_200": 6000,
+        "planned": 6000,
+        "p95_ms": 11.5,
+        "throughput_rps": 299.87
+      },
+      "soak": {
+        "http_200": 30000,
+        "planned": 30000,
+        "p95_ms": 8.87,
+        "p99_ms": 12.97,
+        "throughput_rps": 499.94
+      },
+      "database_dropped": true,
+      "error": null,
+      "resource_peaks": {
+        "recopilot-local-qa-redis-rest-1": {
+          "max_cpu_percent": 406.78,
+          "max_memory_mib": 94.52
+        },
+        "recopilot-local-qa-postgres-1": {
+          "max_cpu_percent": 218.41,
+          "max_memory_mib": 235
+        },
+        "recopilot-local-qa-redis-1": {
+          "max_cpu_percent": 20.49,
+          "max_memory_mib": 5.621
+        },
+        "recopilot-horizontal-37760-0": {
+          "max_cpu_percent": 111.65,
+          "max_memory_mib": 78.65
+        },
+        "recopilot-horizontal-37760-1": {
+          "max_cpu_percent": 113.21,
+          "max_memory_mib": 78.72
+        },
+        "recopilot-horizontal-37760-2": {
+          "max_cpu_percent": 110.92,
+          "max_memory_mib": 85.64
+        },
+        "recopilot-horizontal-37760-3": {
+          "max_cpu_percent": 113.2,
+          "max_memory_mib": 77.65
+        },
+        "recopilot-horizontal-37760-4": {
+          "max_cpu_percent": 109.28,
+          "max_memory_mib": 97.36
+        },
+        "recopilot-horizontal-37760-5": {
+          "max_cpu_percent": 113.51,
+          "max_memory_mib": 87.48
+        },
+        "recopilot-horizontal-37760-6": {
+          "max_cpu_percent": 107.52,
+          "max_memory_mib": 78.61
+        },
+        "recopilot-horizontal-37760-7": {
+          "max_cpu_percent": 112.41,
+          "max_memory_mib": 93.77
+        }
+      }
+    }
+  ]
+}

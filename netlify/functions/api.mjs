@@ -1,0 +1,1 @@
+import {connect} from '../../src/infrastructure/db.mjs';import {createApi} from '../../src/api.mjs';let api;export default async function(request){if(!process.env.DATABASE_URL) return new Response('DATABASE_URL required',{status:503});api??=createApi(await connect());return api(request)}

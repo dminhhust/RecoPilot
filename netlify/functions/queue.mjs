@@ -1,0 +1,1 @@
+import {connect} from '../../src/infrastructure/db.mjs';import {runJobs} from '../../src/services/jobs.mjs';export default async function(){const db=await connect();try{await runJobs(db);return new Response('OK')}finally{await db.close()}}export const config={schedule:'*/5 * * * *'};

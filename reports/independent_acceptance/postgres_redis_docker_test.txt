@@ -1,0 +1,22 @@
+Local Docker integration environment
+- Docker Desktop 4.99.0, Engine 29.9.3, Compose 5.7.0.
+- PostgreSQL 16 container is PostgreSQL 16.16; host port 55432 because local host port 5432 was already occupied.
+- Redis 7 Alpine container; Serverless Redis HTTP (SRH) REST-compatible proxy on host port 18080; Redis TCP host port 56379.
+- Compose project: recopilot-local-qa; isolated named volume: recopilot-local-qa_local_pgdata.
+
+PostgreSQL checks
+- `node scripts/migrate.mjs`: PASS (run twice; second migration was idempotent).
+- `node scripts/seed.mjs`: PASS; 162 products, 198 events, 17 profiles, model `uci-v1`.
+- Repeated seed: same counts.
+- `npm test` with DATABASE_URL=recopilot_test_final and REDIS_REST_URL set: 17 passed, 0 failed.
+- Browser smoke with DATABASE_URL=recopilot_browser2, REDIS_REST_URL set and DEMO_MODE=true: 9 scenario groups passed.
+- PostgreSQL integrity query found 25 FK constraints and zero orphan event customers, orphan event products, orphan recommendation widgets, and orphan order clicks in seed, Node integration, and browser databases.
+
+Redis REST checks
+- REST `PING`: PONG.
+- Cache adapter `SET` then `GET` round trip passed across two Cache instances.
+- `INCR`/`EXPIRE` rate bucket was shared across two Cache instances; first two calls allowed, third rejected.
+- Direct REST read returned counter 3 and TTL 65 seconds at check time; the PostgreSQL integration and browser suites also ran with REDIS_REST_URL set.
+
+Configuration note
+- A first PostgreSQL browser attempt returned “Demo checkout is disabled” because the app intentionally does not default DEMO_MODE to true when DATABASE_URL is set. Recreating a fresh database and explicitly setting DEMO_MODE=true made the same browser workflow pass. No application code change was needed for this configuration result.

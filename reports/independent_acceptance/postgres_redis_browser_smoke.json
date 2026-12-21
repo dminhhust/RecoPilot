@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "database": "PostgreSQL 16 Docker, database recopilot_browser2",
+    "cache": "Redis 7 Docker through Serverless Redis HTTP REST proxy at localhost:18080",
+    "demo_mode": "true, test-only"
+  },
+  "result": "PASS",
+  "scenarios": {
+    "merchant onboarding and store setup": {
+      "status": "PASS",
+      "details": "Registration request in browser page context; sign-in, store creation and API key screen through dashboard UI."
+    },
+    "catalog create and search": {
+      "status": "PASS",
+      "evidence": "catalog.png"
+    },
+    "widget setup and recommendations": {
+      "status": "PASS",
+      "widget_id": "046f48af-b476-488e-b368-606adb388cbc",
+      "recommendation_count": 1
+    },
+    "experiment lifecycle and stable assignment": {
+      "status": "PASS",
+      "variant": "B",
+      "same_variant_on_repeat": true
+    },
+    "tenant isolation": {
+      "status": "PASS",
+      "result": {
+        "own": 200,
+        "foreign": 403
+      }
+    },
+    "storefront search, details, click, cart and simulated checkout": {
+      "status": "PASS",
+      "evidence": "product-detail.png, simulated-checkout.png"
+    },
+    "persisted analytics and dashboard": {
+      "status": "PASS",
+      "analytics": {
+        "impressions": 6,
+        "clicks": 1,
+        "orders": 1,
+        "revenue": 1.25,
+        "ctr": 0.16666666666666666,
+        "conversion_rate": 1
+      },
+      "evidence": "analytics.png"
+    },
+    "consent withdrawal and customer deletion": {
+      "status": "PASS",
+      "result": {
+        "customer_present": false,
+        "orders": 0
+      }
+    },
+    "failure and recovery": {
+      "status": "PASS",
+      "result": "Catalog no-match state recovered after clearing the search."
+    }
+  },
+  "page_errors": [],
+  "failed_requests": [],
+  "http_errors": [],
+  "expected_rejections": [
+    {
+      "url": "http://127.0.0.1:3099/api/v1/products",
+      "status": 403
+    }
+  ]
+}

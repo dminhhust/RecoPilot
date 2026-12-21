@@ -1,0 +1,427 @@
+{
+  "status": "EXPLORATORY_ONLY",
+  "reason": "Failed data quality gates; previously observed validation; no held-out test evaluated",
+  "validation_audit": {
+    "orders": 3,
+    "users": 3,
+    "warm_orders": 1,
+    "cold_orders": 2,
+    "candidate_recall": 0.6,
+    "oracle_ndcg@10": 0.3333333333333333,
+    "zero_candidate_orders": 2,
+    "catalog_items": 133,
+    "eligible_targets": 15,
+    "targets": 25
+  },
+  "validation": {
+    "popularity": {
+      "ndcg@10": 0.066435411196706,
+      "recall@10": 0.0625,
+      "precision@10": 0.09999999999999999,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.041666666666666664,
+      "repeat_recall": 0.2,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.199306233590118
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.199306233590118,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "content": {
+      "ndcg@10": 0.12111376241985729,
+      "recall@10": 0.08333333333333333,
+      "precision@10": 0.13333333333333333,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.1111111111111111,
+      "repeat_recall": 0.26666666666666666,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.3633412872595719
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.3633412872595719,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "collaborative": {
+      "ndcg@10": 0.25996941123397327,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.16666666666666666,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.7799082337019198
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.7799082337019198,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "basket": {
+      "ndcg@10": 0.28704585204214844,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.8611375561264454
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.8611375561264454,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "repeat": {
+      "ndcg@10": 0.1769999688931084,
+      "recall@10": 0.14583333333333334,
+      "precision@10": 0.2333333333333333,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.08333333333333333,
+      "repeat_recall": 0.4666666666666667,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.5309999066793252
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.5309999066793252,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "cf_content_hybrid": {
+      "ndcg@10": 0.3121264039336827,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.9363792118010481
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.9363792118010481,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "hybrid_balanced": {
+      "ndcg@10": 0.3101895926877409,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.9305687780632227
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.9305687780632227,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "hybrid_repeat": {
+      "ndcg@10": 0.3101895926877409,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.9305687780632227
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.9305687780632227,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "hybrid_discovery": {
+      "ndcg@10": 0.3101895926877409,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.9305687780632227
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.9305687780632227,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "hybrid_behavior": {
+      "ndcg@10": 0.30173721187681635,
+      "recall@10": 0.1875,
+      "precision@10": 0.3,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.6,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.905211635630449
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.905211635630449,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "hybrid_content": {
+      "ndcg@10": 0.28573495198795423,
+      "recall@10": 0.16666666666666666,
+      "precision@10": 0.26666666666666666,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.3333333333333333,
+      "repeat_recall": 0.5333333333333333,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.8572048559638626
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.8572048559638626,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    },
+    "random": {
+      "ndcg@10": 0.04759838134537911,
+      "recall@10": 0.041666666666666664,
+      "precision@10": 0.06666666666666667,
+      "hit@10": 0.3333333333333333,
+      "mrr@10": 0.047619047619047616,
+      "repeat_recall": 0.13333333333333333,
+      "novel_recall": 0.0,
+      "orders": 3,
+      "segments": {
+        "warm": {
+          "orders": 1,
+          "ndcg@10": 0.14279514403613733
+        },
+        "cold": {
+          "orders": 2,
+          "ndcg@10": 0.0
+        }
+      },
+      "user_scores": {
+        "299db417958c61bd5ca5dde2": {
+          "sum": 0.0,
+          "count": 1
+        },
+        "b84013c24eada887460ea7c8": {
+          "sum": 0.14279514403613733,
+          "count": 1
+        },
+        "fb5a7b1b3232c53838026c7b": {
+          "sum": 0.0,
+          "count": 1
+        }
+      }
+    }
+  },
+  "seconds": 0.024146319999999832
+}

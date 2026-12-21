@@ -1,0 +1,1813 @@
+{
+  "replicas": 4,
+  "started_at": "2026-12-05T17:58:40.734Z",
+  "finished_at": "2026-12-05T18:00:27.220Z",
+  "sample_interval_ms": 1000,
+  "samples": [
+    {
+      "at": "2026-12-05T17:58:40.734Z",
+      "containers": [
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 0.08,
+          "memory_mib": 90.95
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 5.39,
+          "memory_mib": 125.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.41,
+          "memory_mib": 4.594
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:58:43.747Z",
+      "containers": [
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 0.1,
+          "memory_mib": 90.95
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 0.01,
+          "memory_mib": 129.7
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.38,
+          "memory_mib": 4.586
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 4.25,
+          "memory_mib": 17
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:58:45.763Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 0.44,
+          "memory_mib": 20.13
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 0.06,
+          "memory_mib": 90.95
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 0.01,
+          "memory_mib": 131
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.38,
+          "memory_mib": 4.586
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 5.8,
+          "memory_mib": 17.27
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:58:48.785Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 0.5,
+          "memory_mib": 20.02
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 1.02,
+          "memory_mib": 20.17
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 0.61,
+          "memory_mib": 19.99
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 0.12,
+          "memory_mib": 90.95
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 5.66,
+          "memory_mib": 135.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.38,
+          "memory_mib": 4.594
+        },
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 23.78,
+          "memory_mib": 26
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:58:52.815Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 6.3,
+          "memory_mib": 62.68
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 5.57,
+          "memory_mib": 57.16
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 6.01,
+          "memory_mib": 56.66
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 7.39,
+          "memory_mib": 61.32
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 0.13,
+          "memory_mib": 90.88
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 6.18,
+          "memory_mib": 230.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.39,
+          "memory_mib": 4.355
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:58:56.842Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.3,
+          "memory_mib": 104.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 27.19,
+          "memory_mib": 114.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 29.46,
+          "memory_mib": 106.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 32.55,
+          "memory_mib": 110.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 109.8,
+          "memory_mib": 91.52
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 51.83,
+          "memory_mib": 231.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 5.47,
+          "memory_mib": 4.59
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:58:59.865Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 8.62,
+          "memory_mib": 106.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 9.17,
+          "memory_mib": 119.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 8.32,
+          "memory_mib": 110.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 8.48,
+          "memory_mib": 113.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 127.47,
+          "memory_mib": 92.88
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 17.13,
+          "memory_mib": 231.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 2.24,
+          "memory_mib": 4.605
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:01.871Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 12.15,
+          "memory_mib": 106.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 11.52,
+          "memory_mib": 120.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 11.44,
+          "memory_mib": 111.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 11.74,
+          "memory_mib": 115.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 71.57,
+          "memory_mib": 91.83
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 19.35,
+          "memory_mib": 231.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 2.44,
+          "memory_mib": 4.797
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:03.880Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 14.53,
+          "memory_mib": 105.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 14.03,
+          "memory_mib": 123.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 14.16,
+          "memory_mib": 115.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 13.51,
+          "memory_mib": 117.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 19.62,
+          "memory_mib": 91.08
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 23.03,
+          "memory_mib": 232.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 2.94,
+          "memory_mib": 5.043
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:05.894Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 16.53,
+          "memory_mib": 107
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 19.72,
+          "memory_mib": 129.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 15.83,
+          "memory_mib": 118.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 15.99,
+          "memory_mib": 122.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 22.23,
+          "memory_mib": 91.11
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 24.64,
+          "memory_mib": 233
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 3.11,
+          "memory_mib": 4.625
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:07.921Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 20.18,
+          "memory_mib": 107
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 20.28,
+          "memory_mib": 129.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 20.58,
+          "memory_mib": 123.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 20.11,
+          "memory_mib": 127.7
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 17.74,
+          "memory_mib": 92.01
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 44.56,
+          "memory_mib": 140.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 3.33,
+          "memory_mib": 5.117
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:09.947Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 21.02,
+          "memory_mib": 107.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 20.24,
+          "memory_mib": 129.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 20.21,
+          "memory_mib": 128.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 20.07,
+          "memory_mib": 132.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 18.76,
+          "memory_mib": 92.29
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 28.86,
+          "memory_mib": 140.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 3.6,
+          "memory_mib": 5.852
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:11.965Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 21.52,
+          "memory_mib": 109.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 22.7,
+          "memory_mib": 130.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 22.9,
+          "memory_mib": 136.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 25.47,
+          "memory_mib": 138.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 20.87,
+          "memory_mib": 91.79
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 31.83,
+          "memory_mib": 139.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 3.96,
+          "memory_mib": 4.379
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:13.978Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 25.41,
+          "memory_mib": 112.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 26.11,
+          "memory_mib": 132.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 24.59,
+          "memory_mib": 140
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 25.37,
+          "memory_mib": 138.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 23.22,
+          "memory_mib": 91.45
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 33.98,
+          "memory_mib": 141.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.43,
+          "memory_mib": 4.867
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:16.004Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 27.54,
+          "memory_mib": 122.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 27.17,
+          "memory_mib": 133.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 29.06,
+          "memory_mib": 140.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 30.85,
+          "memory_mib": 140.6
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 24.48,
+          "memory_mib": 91.09
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 35.55,
+          "memory_mib": 143.5
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.64,
+          "memory_mib": 4.621
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:18.012Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 34.46,
+          "memory_mib": 132
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 33.08,
+          "memory_mib": 132.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 34.42,
+          "memory_mib": 141
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 35.63,
+          "memory_mib": 141.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 27.74,
+          "memory_mib": 91.51
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 41.45,
+          "memory_mib": 146.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 5.13,
+          "memory_mib": 4.617
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:20.027Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.84,
+          "memory_mib": 137.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 28.11,
+          "memory_mib": 131.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 28.09,
+          "memory_mib": 141.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.98,
+          "memory_mib": 142.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.69,
+          "memory_mib": 91.62
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 39.25,
+          "memory_mib": 148.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.71,
+          "memory_mib": 5.105
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:22.055Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 28.51,
+          "memory_mib": 141.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 31.8,
+          "memory_mib": 130.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 30.69,
+          "memory_mib": 142.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 28.89,
+          "memory_mib": 143.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 26.98,
+          "memory_mib": 92
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 41.11,
+          "memory_mib": 148
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.93,
+          "memory_mib": 5.359
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:24.075Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 37.69,
+          "memory_mib": 142.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 35.21,
+          "memory_mib": 132.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 37.5,
+          "memory_mib": 142.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 37.59,
+          "memory_mib": 143.5
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 30.17,
+          "memory_mib": 92.25
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 41.92,
+          "memory_mib": 148
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.99,
+          "memory_mib": 5.094
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:26.095Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 28.77,
+          "memory_mib": 142.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 26.8,
+          "memory_mib": 132.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 26.94,
+          "memory_mib": 142.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 30.67,
+          "memory_mib": 143.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 26.61,
+          "memory_mib": 92.11
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 41.01,
+          "memory_mib": 148.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 5.04,
+          "memory_mib": 5.57
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:28.117Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.78,
+          "memory_mib": 142.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 30.29,
+          "memory_mib": 132.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 26.79,
+          "memory_mib": 142.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 30.8,
+          "memory_mib": 143.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 28.09,
+          "memory_mib": 91.21
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 42.82,
+          "memory_mib": 148.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 5.36,
+          "memory_mib": 5.57
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:30.128Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 32.43,
+          "memory_mib": 143.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 30.12,
+          "memory_mib": 133.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 30.56,
+          "memory_mib": 142.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 29.46,
+          "memory_mib": 144.6
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 29.24,
+          "memory_mib": 92.22
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 40.54,
+          "memory_mib": 147.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.83,
+          "memory_mib": 5.332
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:32.156Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 24.57,
+          "memory_mib": 143.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 27.08,
+          "memory_mib": 133.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 30.22,
+          "memory_mib": 143.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 24.76,
+          "memory_mib": 143.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.32,
+          "memory_mib": 92.67
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 37.07,
+          "memory_mib": 153.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.57,
+          "memory_mib": 5.102
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:34.183Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 28.65,
+          "memory_mib": 142.5
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 28.88,
+          "memory_mib": 132.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 31,
+          "memory_mib": 143.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 29.85,
+          "memory_mib": 143.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 29.18,
+          "memory_mib": 93.17
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 38.93,
+          "memory_mib": 145.5
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 5.52,
+          "memory_mib": 5.578
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:36.199Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 27.54,
+          "memory_mib": 142.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 24.93,
+          "memory_mib": 133
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 27.42,
+          "memory_mib": 143.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 27.12,
+          "memory_mib": 144.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.67,
+          "memory_mib": 93.22
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 33.87,
+          "memory_mib": 144.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.79,
+          "memory_mib": 4.617
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:38.222Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.84,
+          "memory_mib": 142.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 25.66,
+          "memory_mib": 133.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 25.5,
+          "memory_mib": 143.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 28.39,
+          "memory_mib": 143.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.71,
+          "memory_mib": 93.51
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 33.85,
+          "memory_mib": 145.5
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.64,
+          "memory_mib": 5.102
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:40.239Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 27.83,
+          "memory_mib": 142.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 25.43,
+          "memory_mib": 132.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 26.9,
+          "memory_mib": 143.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 27.67,
+          "memory_mib": 144.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 29.94,
+          "memory_mib": 93.61
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 35.04,
+          "memory_mib": 144.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.86,
+          "memory_mib": 5.828
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:42.268Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.63,
+          "memory_mib": 143.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 23.27,
+          "memory_mib": 133.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 26.21,
+          "memory_mib": 143.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.39,
+          "memory_mib": 144.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 24.42,
+          "memory_mib": 93.66
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 32.96,
+          "memory_mib": 147.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.42,
+          "memory_mib": 5.344
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:44.285Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 24.63,
+          "memory_mib": 144.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 26.02,
+          "memory_mib": 132.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 24.54,
+          "memory_mib": 143.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.95,
+          "memory_mib": 144.6
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.11,
+          "memory_mib": 93.75
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 47.52,
+          "memory_mib": 158.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.64,
+          "memory_mib": 5.094
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:46.293Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.15,
+          "memory_mib": 145.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 27.57,
+          "memory_mib": 133.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 27.49,
+          "memory_mib": 144
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.31,
+          "memory_mib": 144.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.51,
+          "memory_mib": 93.43
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 34.66,
+          "memory_mib": 148.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.61,
+          "memory_mib": 4.613
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:48.321Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 23.29,
+          "memory_mib": 144.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 25.61,
+          "memory_mib": 133
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 25.58,
+          "memory_mib": 143.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.79,
+          "memory_mib": 143.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 24.19,
+          "memory_mib": 93.24
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 32.78,
+          "memory_mib": 152
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.39,
+          "memory_mib": 5.098
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:50.334Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 28.55,
+          "memory_mib": 144.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 25.38,
+          "memory_mib": 133.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 25.96,
+          "memory_mib": 143.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 29.91,
+          "memory_mib": 144
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.75,
+          "memory_mib": 93.3
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 35.46,
+          "memory_mib": 154.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.6,
+          "memory_mib": 5.848
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:52.355Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 27.66,
+          "memory_mib": 143.7
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 25.18,
+          "memory_mib": 132.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 25.79,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 27.84,
+          "memory_mib": 144.7
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 26.26,
+          "memory_mib": 91.94
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 34.23,
+          "memory_mib": 154.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.77,
+          "memory_mib": 4.629
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:54.378Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 24.9,
+          "memory_mib": 144.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 26.29,
+          "memory_mib": 133.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 23.89,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 28.35,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 24.44,
+          "memory_mib": 93.14
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 32.73,
+          "memory_mib": 154.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.31,
+          "memory_mib": 5.109
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:56.393Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 29.76,
+          "memory_mib": 143.5
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 30.25,
+          "memory_mib": 132.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 29.94,
+          "memory_mib": 144
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 28.18,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 27.32,
+          "memory_mib": 91.96
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 37.64,
+          "memory_mib": 151.6
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.94,
+          "memory_mib": 4.383
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:59:58.412Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 31.74,
+          "memory_mib": 144.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 32.04,
+          "memory_mib": 133.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 29.22,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 30.39,
+          "memory_mib": 143.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 27.23,
+          "memory_mib": 93.73
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 37.28,
+          "memory_mib": 154
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 5.05,
+          "memory_mib": 4.871
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:00.422Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 24.73,
+          "memory_mib": 144
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 24.93,
+          "memory_mib": 134
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 27.84,
+          "memory_mib": 144.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.8,
+          "memory_mib": 144.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 24.26,
+          "memory_mib": 93.34
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 33.57,
+          "memory_mib": 153.8
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.35,
+          "memory_mib": 5.109
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:02.442Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 28.15,
+          "memory_mib": 140.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 28.89,
+          "memory_mib": 133.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 31.51,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 28.53,
+          "memory_mib": 144
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.31,
+          "memory_mib": 94.23
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 36.6,
+          "memory_mib": 154.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.93,
+          "memory_mib": 4.871
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:04.459Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 28.66,
+          "memory_mib": 140.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 27.51,
+          "memory_mib": 133.5
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 29.74,
+          "memory_mib": 144.6
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 30.25,
+          "memory_mib": 144.3
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 26.28,
+          "memory_mib": 93.3
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 36.45,
+          "memory_mib": 153.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.81,
+          "memory_mib": 5.109
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:06.479Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 27.74,
+          "memory_mib": 141.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 29.85,
+          "memory_mib": 134.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 24.27,
+          "memory_mib": 144.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 27.12,
+          "memory_mib": 144.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 24.3,
+          "memory_mib": 92.07
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 34.04,
+          "memory_mib": 154.6
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.4,
+          "memory_mib": 4.617
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:08.490Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 30.99,
+          "memory_mib": 141.1
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 26.61,
+          "memory_mib": 133.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 27.25,
+          "memory_mib": 144.5
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.5,
+          "memory_mib": 144.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 26.07,
+          "memory_mib": 92.39
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 35.82,
+          "memory_mib": 154.5
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.66,
+          "memory_mib": 5.352
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:11.515Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 26.43,
+          "memory_mib": 140.5
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 25.92,
+          "memory_mib": 133.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 29.22,
+          "memory_mib": 144.2
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 29.26,
+          "memory_mib": 143.7
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 26.37,
+          "memory_mib": 91.87
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 42.63,
+          "memory_mib": 154.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.77,
+          "memory_mib": 5.105
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:14.539Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 27.77,
+          "memory_mib": 142
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 28.96,
+          "memory_mib": 133.3
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 26.31,
+          "memory_mib": 143.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 26.83,
+          "memory_mib": 144.7
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 25.43,
+          "memory_mib": 92.33
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 35.45,
+          "memory_mib": 154.4
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.75,
+          "memory_mib": 5.113
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:17.557Z",
+      "containers": [
+        {
+          "name": "recopilot-horizontal-20952-3",
+          "cpu_percent": 29.58,
+          "memory_mib": 142.4
+        },
+        {
+          "name": "recopilot-horizontal-20952-2",
+          "cpu_percent": 27.09,
+          "memory_mib": 133.8
+        },
+        {
+          "name": "recopilot-horizontal-20952-1",
+          "cpu_percent": 28.45,
+          "memory_mib": 143.9
+        },
+        {
+          "name": "recopilot-horizontal-20952-0",
+          "cpu_percent": 28.24,
+          "memory_mib": 145.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 30.13,
+          "memory_mib": 93.09
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 43.55,
+          "memory_mib": 154.9
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 4.89,
+          "memory_mib": 4.863
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:20.591Z",
+      "containers": [
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 9.2,
+          "memory_mib": 90.07
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 6.62,
+          "memory_mib": 128.1
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.48,
+          "memory_mib": 4.371
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:22.601Z",
+      "containers": [
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 34.2,
+          "memory_mib": 90.25
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 5.66,
+          "memory_mib": 127.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.46,
+          "memory_mib": 4.371
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T18:00:24.627Z",
+      "containers": [
+        {
+          "name": "recopilot-local-qa-redis-rest-1",
+          "cpu_percent": 0.06,
+          "memory_mib": 90.64
+        },
+        {
+          "name": "recopilot-local-qa-postgres-1",
+          "cpu_percent": 5.58,
+          "memory_mib": 127.2
+        },
+        {
+          "name": "recopilot-local-qa-redis-1",
+          "cpu_percent": 0.42,
+          "memory_mib": 4.371
+        }
+      ]
+    }
+  ],
+  "peaks_by_container": {
+    "recopilot-local-qa-redis-rest-1": {
+      "max_cpu_percent": 127.47,
+      "max_memory_mib": 94.23
+    },
+    "recopilot-local-qa-postgres-1": {
+      "max_cpu_percent": 51.83,
+      "max_memory_mib": 233
+    },
+    "recopilot-local-qa-redis-1": {
+      "max_cpu_percent": 5.52,
+      "max_memory_mib": 5.852
+    },
+    "recopilot-horizontal-20952-0": {
+      "max_cpu_percent": 37.59,
+      "max_memory_mib": 145.1
+    },
+    "recopilot-horizontal-20952-1": {
+      "max_cpu_percent": 37.5,
+      "max_memory_mib": 144.6
+    },
+    "recopilot-horizontal-20952-2": {
+      "max_cpu_percent": 35.21,
+      "max_memory_mib": 134.2
+    },
+    "recopilot-horizontal-20952-3": {
+      "max_cpu_percent": 37.69,
+      "max_memory_mib": 145.2
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "classification": "descriptive extension of an already-consumed reserved holdout",
+  "fresh_confirmation": false,
+  "used_for_model_selection": false,
+  "registered_or_promoted_artifact": false,
+  "source_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "cleaning": {
+    "raw_rows": 541909,
+    "invalid_rows": 145572,
+    "duplicate_rows": 5187,
+    "ambiguous_order_rows": 1583,
+    "clean_rows": 389567,
+    "missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 1454,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 135080
+    }
+  },
+  "test_period": {
+    "start": "2011-11-11 12:20:00",
+    "end": "2011-12-09 12:50:00",
+    "rows": 58454,
+    "orders": 2501,
+    "users": 1553
+  },
+  "fit_period_end": "2011-11-11 12:18:00",
+  "catalog_mode": "historical purchase proxy; no independent as-of catalog snapshot",
+  "candidate_audit": {
+    "orders": 2501,
+    "users": 1553,
+    "warm_orders": 2210,
+    "cold_orders": 291,
+    "candidate_recall": 0.9917752243914365,
+    "oracle_ndcg@10": 0.9927212789025067,
+    "zero_candidate_orders": 10,
+    "catalog_items": 3623,
+    "eligible_targets": 56795,
+    "targets": 57266
+  },
+  "evaluation_seconds": 24.609968800039496,
+  "metrics": {
+    "random": {
+      "precision@5": 0.006397441023590564,
+      "recall@5": 0.001312856330847746,
+      "ndcg@5": 0.0063817309224636215,
+      "hit@5": 0.031187524990004,
+      "mrr@5": 0.014247634279621484,
+      "precision@10": 0.006597361055577769,
+      "recall@10": 0.0031714749831349633,
+      "ndcg@10": 0.006797859169094043,
+      "hit@10": 0.06397441023590564,
+      "mrr@10": 0.018539568299664258,
+      "precision@20": 0.006397441023590564,
+      "recall@20": 0.006703789473142604,
+      "ndcg@20": 0.010524659967132638,
+      "hit@20": 0.11635345861655338,
+      "mrr@20": 0.022133691156407145,
+      "repeat_recall": 0.0073276163729601275,
+      "novel_recall": 0.006607967371937158,
+      "orders": 2501,
+      "catalog_coverage@10": 0.9994479712945074,
+      "segments": {
+        "warm": {
+          "orders": 2210,
+          "ndcg@10": 0.006699726970662562
+        },
+        "cold": {
+          "orders": 291,
+          "ndcg@10": 0.007543124318693946
+        },
+        "repeat_orders": {
+          "orders": 2056,
+          "ndcg@10": 0.007136975909482644
+        },
+        "novel_orders": {
+          "orders": 2113,
+          "ndcg@10": 0.007408223317040027
+        },
+        "orders_with_known_items": {
+          "orders": 2491,
+          "ndcg@10": 0.006825148848616701
+        },
+        "orders_with_new_items": {
+          "orders": 264,
+          "ndcg@10": 0.009316657971051334
+        }
+      }
+    },
+    "popularity": {
+      "precision@5": 0.08268692522990803,
+      "recall@5": 0.027830341298505847,
+      "ndcg@5": 0.08240128251568275,
+      "hit@5": 0.33826469412235105,
+      "mrr@5": 0.1599360255897641,
+      "precision@10": 0.06129548180727709,
+      "recall@10": 0.03759905503988447,
+      "ndcg@10": 0.07111857032295808,
+      "hit@10": 0.40903638544582166,
+      "mrr@10": 0.16917550440141405,
+      "precision@20": 0.05631747301079568,
+      "recall@20": 0.06241873908380959,
+      "ndcg@20": 0.1006031741535168,
+      "hit@20": 0.5581767293082767,
+      "mrr@20": 0.17965518679316753,
+      "repeat_recall": 0.0960987314897788,
+      "novel_recall": 0.03257515807219334,
+      "orders": 2501,
+      "catalog_coverage@10": 0.002760143527463428,
+      "segments": {
+        "warm": {
+          "orders": 2210,
+          "ndcg@10": 0.07206845479000089
+        },
+        "cold": {
+          "orders": 291,
+          "ndcg@10": 0.06390467110589751
+        },
+        "repeat_orders": {
+          "orders": 2056,
+          "ndcg@10": 0.07628721559872755
+        },
+        "novel_orders": {
+          "orders": 2113,
+          "ndcg@10": 0.07572545001900015
+        },
+        "orders_with_known_items": {
+          "orders": 2491,
+          "ndcg@10": 0.07140407241176963
+        },
+        "orders_with_new_items": {
+          "orders": 264,
+          "ndcg@10": 0.0861393369487185
+        }
+      }
+    },
+    "content": {
+      "precision@5": 0.07900839664134346,
+      "recall@5": 0.02695656484277096,
+      "ndcg@5": 0.08288690234059912,
+      "hit@5": 0.25709716113554576,
+      "mrr@5": 0.14528188724510196,
+      "precision@10": 0.07225109956017593,
+      "recall@10": 0.04835995909485175,
+      "ndcg@10": 0.08188709204477909,
+      "hit@10": 0.3598560575769692,
+      "mrr@10": 0.15881472807702315,
+      "precision@20": 0.06337465013994402,
+      "recall@20": 0.07995490097126275,
+      "ndcg@20": 0.11371266584426333,
+      "hit@20": 0.48660535785685727,
+      "mrr@20": 0.16747753162501505,
+      "repeat_recall": 0.10935666266393368,
+      "novel_recall": 0.05500641782854243,
+      "orders": 2501,
+      "catalog_coverage@10": 0.4223019597019045,
+      "segments": {
+        "warm": {
+          "orders": 2210,
+          "ndcg@10": 0.0841583760362234
+        },
+        "cold": {
+          "orders": 291,
+          "ndcg@10": 0.06463782186920546
+        },
+        "repeat_orders": {
+          "orders": 2056,
+          "ndcg@10": 0.09036617230668068
+        },
+        "novel_orders": {
+          "orders": 2113,
+          "ndcg@10": 0.08443050429467157
+        },
+        "orders_with_known_items": {
+          "orders": 2491,
+          "ndcg@10": 0.08221582384744781
+        },
+        "orders_with_new_items": {
+          "orders": 264,
+          "ndcg@10": 0.08352762368993466
+        }
+      }
+    },
+    "collaborative": {
+      "precision@5": 0.10307876849260296,
+      "recall@5": 0.03541320189600884,
+      "ndcg@5": 0.1097561176629036,
+      "hit@5": 0.3286685325869652,
+      "mrr@5": 0.19466213514594163,
+      "precision@10": 0.09108356657337066,
+      "recall@10": 0.06079672407619945,
+      "ndcg@10": 0.10604073751328517,
+      "hit@10": 0.44302279088364654,
+      "mrr@10": 0.2097846575655452,
+      "precision@20": 0.07800879648140745,
+      "recall@20": 0.10049573130459129,
+      "ndcg@20": 0.1443200919836985,
+      "hit@20": 0.583766493402639,
+      "mrr@20": 0.2193914262418749,
+      "repeat_recall": 0.1613889921983032,
+      "novel_recall": 0.03857031089401036,
+      "orders": 2501,
+      "catalog_coverage@10": 0.1476676787192934,
+      "segments": {
+        "warm": {
+          "orders": 2210,
+          "ndcg@10": 0.11068650728722254
+        },
+        "cold": {
+          "orders": 291,
+          "ndcg@10": 0.07075843098269553
+        },
+        "repeat_orders": {
+          "orders": 2056,
+          "ndcg@10": 0.11958931915988504
+        },
+        "novel_orders": {
+          "orders": 2113,
+          "ndcg@10": 0.10667649592427411
+        },
+        "orders_with_known_items": {
+          "orders": 2491,
+          "ndcg@10": 0.10646643296697159
+        },
+        "orders_with_new_items": {
+          "orders": 264,
+          "ndcg@10": 0.10068945415819101
+        }
+      }
+    },
+    "hybrid_balanced": {
+      "precision@5": 0.1580967612954818,
+      "recall@5": 0.060988507931480695,
+      "ndcg@5": 0.16836477955212586,
+      "hit@5": 0.43542582966813276,
+      "mrr@5": 0.2723443955751033,
+      "precision@10": 0.14042383046781287,
+      "recall@10": 0.10401306050841697,
+      "ndcg@10": 0.16549002045606603,
+      "hit@10": 0.554578168732507,
+      "mrr@10": 0.2881356981017117,
+      "precision@20": 0.1168332666933227,
+      "recall@20": 0.1649400070260134,
+      "ndcg@20": 0.22127632973088046,
+      "hit@20": 0.6805277888844462,
+      "mrr@20": 0.29691960141316,
+      "repeat_recall": 0.2968716132800954,
+      "novel_recall": 0.040442621429362606,
+      "orders": 2501,
+      "catalog_coverage@10": 0.2611095776980403,
+      "segments": {
+        "warm": {
+          "orders": 2210,
+          "ndcg@10": 0.17575940411708846
+        },
+        "cold": {
+          "orders": 291,
+          "ndcg@10": 0.087499168597442
+        },
+        "repeat_orders": {
+          "orders": 2056,
+          "ndcg@10": 0.19237294126400595
+        },
+        "novel_orders": {
+          "orders": 2113,
+          "ndcg@10": 0.15915353195918872
+        },
+        "orders_with_known_items": {
+          "orders": 2491,
+          "ndcg@10": 0.16615437220418353
+        },
+        "orders_with_new_items": {
+          "orders": 264,
+          "ndcg@10": 0.15562202468349745
+        }
+      }
+    },
+    "repeat": {
+      "precision@5": 0.2289484206317473,
+      "recall@5": 0.11317143078386534,
+      "ndcg@5": 0.2630153791855645,
+      "hit@5": 0.5969612155137944,
+      "mrr@5": 0.40638411302145805,
+      "precision@10": 0.19840063974410238,
+      "recall@10": 0.17263925345919975,
+      "ndcg@10": 0.2575935682213361,
+      "hit@10": 0.7133146741303479,
+      "mrr@10": 0.4221808102155963,
+      "precision@20": 0.16387445021991204,
+      "recall@20": 0.2501790361240311,
+      "ndcg@20": 0.3335558568224461,
+      "hit@20": 0.8048780487804879,
+      "mrr@20": 0.42871973246560247,
+      "repeat_recall": 0.5248867577334375,
+      "novel_recall": 0.008137506639889611,
+      "orders": 2501,
+      "catalog_coverage@10": 0.42589014628760696,
+      "segments": {
+        "warm": {
+          "orders": 2210,
+          "ndcg@10": 0.2765586230195762
+        },
+        "cold": {
+          "orders": 291,
+          "ndcg@10": 0.11356342697009744
+        },
+        "repeat_orders": {
+          "orders": 2056,
+          "ndcg@10": 0.30522566381024063
+        },
+        "novel_orders": {
+          "orders": 2113,
+          "ndcg@10": 0.22751540766634393
+        },
+        "orders_with_known_items": {
+          "orders": 2491,
+          "ndcg@10": 0.2586276652435012
+        },
+        "orders_with_new_items": {
+          "orders": 264,
+          "ndcg@10": 0.24539282539929103
+        }
+      }
+    }
+  },
+  "limitations": [
+    "The test period was already scored once for the selected model and its development baseline.",
+    "These fixed, predeclared models are reported descriptively; no parameters or model choices were changed from these results.",
+    "This dataset contains purchases only, so context-aware view/cart/search performance is unavailable.",
+    "Model/runtime score parity was not evaluated."
+  ]
+}

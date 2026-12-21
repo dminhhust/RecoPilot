@@ -1,0 +1,13 @@
+{
+  "source_under_test": "sdk/tracking/recopilot.js",
+  "procedure": "Grant consent, return a simulated 503 on the first withdrawal request, then retry withdrawal.",
+  "observed_before_fix": {
+    "visitor_id_after_failure": null,
+    "local_storage_after_failure": null,
+    "consent_after_failure": false,
+    "withdrawal_requests_after_failure": 1,
+    "withdrawal_requests_after_retry": 1,
+    "retry_reached_server": false
+  },
+  "root_cause": "The finally block cleared visitor identifiers after a failed withdrawal, and the rejected ready promise prevented later setConsent calls from running."
+}

@@ -1,0 +1,82 @@
+
+> recopilot@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# (node:1465) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registration, login, profiles, stores and tenant separation
+ok 1 - registration, login, profiles, stores and tenant separation
+  ---
+  duration_ms: 253.178628
+  type: 'test'
+  ...
+# Subtest: keys, public/server scopes, product and category CRUD
+ok 2 - keys, public/server scopes, product and category CRUD
+  ---
+  duration_ms: 9.112308
+  type: 'test'
+  ...
+# Subtest: staff read-only, platform admin and session revocation
+ok 3 - staff read-only, platform admin and session revocation
+  ---
+  duration_ms: 150.172162
+  type: 'test'
+  ...
+# Subtest: async import and retry-safe upsert
+ok 4 - async import and retry-safe upsert
+  ---
+  duration_ms: 3.480985
+  type: 'test'
+  ...
+# Subtest: consent, event validation, all event types, idempotency
+ok 5 - consent, event validation, all event types, idempotency
+  ---
+  duration_ms: 4.38408
+  type: 'test'
+  ...
+# Subtest: strategies, ranking filters, widget configuration, cache and stable experiment
+ok 6 - strategies, ranking filters, widget configuration, cache and stable experiment
+  ---
+  duration_ms: 16.904495
+  type: 'test'
+  ...
+# Subtest: impression, click, trusted purchase attribution and analytics
+ok 7 - impression, click, trusted purchase attribution and analytics
+  ---
+  duration_ms: 5.806392
+  type: 'test'
+  ...
+# Subtest: withdraw consent and delete customer data
+ok 8 - withdraw consent and delete customer data
+  ---
+  duration_ms: 3.344503
+  type: 'test'
+  ...
+# Subtest: revoked key denied; malformed JSON and invalid JWT rejected
+ok 9 - revoked key denied; malformed JSON and invalid JWT rejected
+  ---
+  duration_ms: 2.209546
+  type: 'test'
+  ...
+# Subtest: model artifact loads and produces model-derived content and collaborative scores
+ok 10 - model artifact loads and produces model-derived content and collaborative scores
+  ---
+  duration_ms: 18.388253
+  type: 'test'
+  ...
+# Subtest: CSV handles quotes, numeric fields and bad rows; marketplace adapters map documented fixtures
+ok 11 - CSV handles quotes, numeric fields and bad rows; marketplace adapters map documented fixtures
+  ---
+  duration_ms: 1.651621
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 534.179911

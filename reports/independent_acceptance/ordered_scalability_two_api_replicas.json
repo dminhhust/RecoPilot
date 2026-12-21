@@ -1,0 +1,98 @@
+{
+  "created_at": "2026-12-05T16:04:40.982Z",
+  "database": "recopilot_replicas_1796486680982",
+  "replicas": 2,
+  "shared_services": [
+    "PostgreSQL 16",
+    "Redis 7 via Redis REST"
+  ],
+  "per_replica": {
+    "PG_POOL_MAX": 25,
+    "RECOMMENDATION_MAX_IN_FLIGHT": 25
+  },
+  "total_pool_budget": 50,
+  "stages": [
+    {
+      "concurrency": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 210.58,
+      "p95_ms": 240.55,
+      "p99_ms": 241.42,
+      "throughput_rps": 400.17,
+      "elapsed_seconds": 0.25,
+      "recommendation_rows": 104,
+      "replica_health": [
+        true,
+        true
+      ],
+      "client_peak_sockets_per_replica": [
+        50,
+        50
+      ]
+    },
+    {
+      "concurrency": 1000,
+      "status_counts": {
+        "200": 1000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 698.36,
+      "p95_ms": 1042.64,
+      "p99_ms": 1054.25,
+      "throughput_rps": 915.35,
+      "elapsed_seconds": 1.092,
+      "recommendation_rows": 1104,
+      "replica_health": [
+        true,
+        true
+      ],
+      "client_peak_sockets_per_replica": [
+        500,
+        500
+      ]
+    },
+    {
+      "concurrency": 5000,
+      "status_counts": {
+        "200": 5000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 4947.85,
+      "p95_ms": 6949.13,
+      "p99_ms": 7127.01,
+      "throughput_rps": 683.31,
+      "elapsed_seconds": 7.317,
+      "recommendation_rows": 6104,
+      "replica_health": [
+        true,
+        true
+      ],
+      "client_peak_sockets_per_replica": [
+        2500,
+        2500
+      ]
+    }
+  ],
+  "database_dropped": true,
+  "limitations": [],
+  "seed": "{\"store\":\"loadtest-store\",\"products\":\"162\",\"events\":\"198\",\"profiles\":\"17\",\"model_version\":\"uci-v1\"}",
+  "jobs": [],
+  "replica_diagnostics": [
+    {
+      "replica": 0,
+      "port": 3217,
+      "metrics": null
+    },
+    {
+      "replica": 1,
+      "port": 3218,
+      "metrics": null
+    }
+  ]
+}

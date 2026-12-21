@@ -1,0 +1,29 @@
+
+> recopilot@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ registration, login, profiles, stores and tenant separation (462.581ms)
+✔ keys, public/server scopes, product and category CRUD (108.209ms)
+✔ staff read-only, platform admin and session revocation (190.9607ms)
+✔ async import and retry-safe upsert (42.6208ms)
+✔ consent, event validation, all event types, idempotency (56.424ms)
+✔ strategies, ranking filters, widget configuration, cache and stable experiment (256.6306ms)
+✔ impression, click, trusted purchase attribution and analytics (66.2466ms)
+✔ withdraw consent and delete customer data (33.0352ms)
+✔ local demo checkout trusts server-calculated totals and records click attribution (62.4466ms)
+✔ Redis rate-limit outage falls back to a bounded local bucket (5.0568ms)
+✔ revoked key denied; malformed JSON and invalid JWT rejected (14.8583ms)
+✔ consent withdrawal failure preserves visitor ID and retries after recovery (7.8303ms)
+✔ model artifact loads and produces model-derived content and collaborative scores (15.9506ms)
+✔ CSV handles quotes, numeric fields and bad rows; marketplace adapters map documented fixtures (1.6659ms)
+✔ merchant product URLs accept HTTP(S) and reject executable schemes (0.4368ms)
+✔ precomputed interactions preserve popularity and sparse collaborative cosine scores (0.2841ms)
+✔ precomputed catalog token sets preserve content similarity scores (0.365ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1464.6998

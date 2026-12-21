@@ -1,0 +1,37 @@
+{
+  "database": "recopilot_worker_qa_1796486300632",
+  "created_at": "2026-12-05T15:58:20.632Z",
+  "database_dropped": true,
+  "migration": "pass",
+  "concurrent_workers": {
+    "claimed": [
+      1,
+      0
+    ],
+    "job": {
+      "status": "complete",
+      "attempts": 1,
+      "lease_owner": null,
+      "lease_until": null
+    }
+  },
+  "expired_lease": {
+    "claimed": 1,
+    "job": {
+      "status": "complete",
+      "attempts": 2,
+      "lease_owner": null,
+      "lease_until": null
+    }
+  },
+  "exhausted_lease": {
+    "claimed": 0,
+    "job": {
+      "status": "failed",
+      "attempts": 3,
+      "error": "Worker lease expired after maximum attempts",
+      "lease_owner": null,
+      "lease_until": null
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "path": "uci_web_extract.txt",
+  "sha256": "be5f05c5aa9006c1647c80689a7a4d1e636689390262da371d5e13fd958e7cd7",
+  "source_page": "https://archive.ics.uci.edu/dataset/352/online-retail",
+  "source_url": "https://raw.githubusercontent.com/rkharwar-nv/dataset_analysis/main/samples/uci-online-retail-sample.csv",
+  "citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33 (CC BY 4.0).",
+  "acquisition_time": null,
+  "target_ndcg@10": 0.8,
+  "policy": {
+    "min_days": 30,
+    "min_orders": 500,
+    "min_warm_orders": 100,
+    "min_users": 100,
+    "min_shared_fraction": 0.2,
+    "min_candidate_recall": 0.9
+  },
+  "catalog_mode": "historical_purchase_proxy",
+  "status": "DATA_GATE_FAILED",
+  "catalog_sha256": null,
+  "cleaning": {
+    "raw_rows": 199,
+    "invalid_rows": 1,
+    "duplicate_rows": 0,
+    "ambiguous_order_rows": 0,
+    "clean_rows": 198,
+    "missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 0,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 0
+    }
+  },
+  "dataset_extent": {
+    "rows": 198,
+    "start": "2010-12-01 08:26:00",
+    "end": "2010-12-01 11:45:00"
+  },
+  "acquisition_note": "Previously collected non-contiguous web extract; not newly downloaded",
+  "eda": {
+    "rows": 175,
+    "users": 15,
+    "items": 143,
+    "orders": 22,
+    "start": "2010-12-01 08:26:00",
+    "end": "2010-12-01 11:33:00",
+    "days": 0.12986111111111112,
+    "unique_pairs": 149,
+    "density": 0.06946386946386947,
+    "shared_fraction": 0.04195804195804196,
+    "repeat_user_fraction": 0.13333333333333333,
+    "basket_sizes": {
+      "count": 22.0,
+      "mean": 7.954545454545454,
+      "std": 8.056214830961087,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 6.0,
+      "75%": 11.5,
+      "max": 34.0
+    },
+    "price": {
+      "count": 175.0,
+      "mean": 4.280399999999999,
+      "std": 12.743989674650019,
+      "min": 0.42,
+      "25%": 1.45,
+      "50%": 2.55,
+      "75%": 4.1,
+      "max": 165.0
+    },
+    "quantity": {
+      "count": 175.0,
+      "mean": 13.971428571428572,
+      "std": 21.79882643984193,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 6.0,
+      "75%": 12.0,
+      "max": 128.0
+    }
+  },
+  "eda_scope": "development only; final test labels not inspected before model selection",
+  "splits": {
+    "train": {
+      "rows": 150,
+      "users": 13,
+      "items": 133,
+      "orders": 19,
+      "start": "2010-12-01 08:26:00",
+      "end": "2010-12-01 11:21:00",
+      "days": 0.12152777777777778,
+      "unique_pairs": 139,
+      "density": 0.0803932909196067,
+      "shared_fraction": 0.045112781954887216,
+      "repeat_user_fraction": 0.15384615384615385,
+      "basket_sizes": {
+        "count": 19.0,
+        "mean": 7.894736842105263,
+        "std": 8.332631549397327,
+        "min": 1.0,
+        "25%": 2.0,
+        "50%": 5.0,
+        "75%": 11.0,
+        "max": 34.0
+      },
+      "price": {
+        "count": 150.0,
+        "mean": 4.354066666666667,
+        "std": 13.487604306488668,
+        "min": 0.42,
+        "25%": 1.65,
+        "50%": 2.55,
+        "75%": 4.25,
+        "max": 165.0
+      },
+      "quantity": {
+        "count": 150.0,
+        "mean": 13.846666666666666,
+        "std": 21.357216427060536,
+        "min": 1.0,
+        "25%": 2.25,
+        "50%": 6.0,
+        "75%": 12.0,
+        "max": 100.0
+      }
+    },
+    "validation": {
+      "rows": 25,
+      "users": 3,
+      "items": 25,
+      "orders": 3,
+      "start": "2010-12-01 11:29:00",
+      "end": "2010-12-01 11:33:00",
+      "days": 0.002777777777777778,
+      "unique_pairs": 25,
+      "density": 0.3333333333333333,
+      "shared_fraction": 0.0,
+      "repeat_user_fraction": 0.0,
+      "basket_sizes": {
+        "count": 3.0,
+        "mean": 8.333333333333334,
+        "std": 7.505553499465135,
+        "min": 1.0,
+        "25%": 4.5,
+        "50%": 8.0,
+        "75%": 12.0,
+        "max": 16.0
+      },
+      "price": {
+        "count": 25.0,
+        "mean": 3.8383999999999996,
+        "std": 6.916496993902814,
+        "min": 0.55,
+        "25%": 1.06,
+        "50%": 2.1,
+        "75%": 3.39,
+        "max": 35.75
+      },
+      "quantity": {
+        "count": 25.0,
+        "mean": 14.72,
+        "std": 24.75129626235092,
+        "min": 2.0,
+        "25%": 6.0,
+        "50%": 6.0,
+        "75%": 10.0,
+        "max": 128.0
+      }
+    },
+    "test": {
+      "rows": 23,
+      "start": "2010-12-01 11:41:00",
+      "end": "2010-12-01 11:45:00"
+    }
+  },
+  "validation_audit": {
+    "orders": 3,
+    "users": 3,
+    "warm_orders": 1,
+    "cold_orders": 2,
+    "candidate_recall": 0.6,
+    "oracle_ndcg@10": 0.3333333333333333,
+    "zero_candidate_orders": 2,
+    "catalog_items": 133,
+    "eligible_targets": 15,
+    "targets": 25
+  },
+  "data_gate_failures": [
+    "duration_days: 0.129861 < 30",
+    "shared_buyer_fraction: 0.0451128 < 0.2",
+    "orders: 3 < 500",
+    "warm_orders: 1 < 100",
+    "distinct_evaluation_users: 3 < 100",
+    "candidate_recall: 0.6 < 0.9",
+    "Oracle NDCG@10 0.333333 <= target 0.8",
+    "Previously inspected test period; not independent evidence"
+  ],
+  "previously_inspected_test_audit": {
+    "orders": 2,
+    "users": 2,
+    "warm_orders": 0,
+    "cold_orders": 2,
+    "candidate_recall": 0.13636363636363635,
+    "oracle_ndcg@10": 0.3568075229879142,
+    "zero_candidate_orders": 0,
+    "catalog_items": 143,
+    "eligible_targets": 3,
+    "targets": 22
+  },
+  "diagnostic_full_eda": {
+    "rows": 198,
+    "users": 17,
+    "items": 162,
+    "orders": 24,
+    "start": "2010-12-01 08:26:00",
+    "end": "2010-12-01 11:45:00",
+    "days": 0.13819444444444445,
+    "unique_pairs": 171,
+    "density": 0.06209150326797386,
+    "shared_fraction": 0.05555555555555555,
+    "repeat_user_fraction": 0.11764705882352941,
+    "basket_sizes": {
+      "count": 24.0,
+      "mean": 8.208333333333334,
+      "std": 7.884928753595391,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 6.5,
+      "75%": 12.25,
+      "max": 34.0
+    },
+    "price": {
+      "count": 198.0,
+      "mean": 4.129141414141414,
+      "std": 12.001444615676453,
+      "min": 0.42,
+      "25%": 1.5,
+      "50%": 2.55,
+      "75%": 3.75,
+      "max": 165.0
+    },
+    "quantity": {
+      "count": 198.0,
+      "mean": 12.878787878787879,
+      "std": 20.87807133052991,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 6.0,
+      "75%": 12.0,
+      "max": 128.0
+    }
+  }
+}

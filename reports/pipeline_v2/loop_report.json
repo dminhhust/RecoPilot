@@ -1,0 +1,55 @@
+{
+  "status": "TARGET_NOT_MET",
+  "target": 0.8,
+  "strict_comparison": ">",
+  "attempts": [
+    {
+      "source": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+      "started": "2026-12-05T07:28:50.153539+00:00",
+      "status": "DEVELOPMENT_TARGET_NOT_MET",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+    }
+  ],
+  "snapshots": [
+    {
+      "path": "online_retail.zip",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "status": "DEVELOPMENT_TARGET_NOT_MET",
+      "data_gate_failures": [],
+      "development_ndcg": {
+        "popularity": 0.08293790772080237,
+        "content": 0.10188296180960082,
+        "collaborative": 0.13112928326120152,
+        "basket": 0.14968325121231035,
+        "repeat": 0.24508441027864575,
+        "cf_content_hybrid": 0.14435017336247277,
+        "hybrid_balanced": 0.18039191202814847,
+        "hybrid_repeat": 0.22642092221132024,
+        "hybrid_discovery": 0.14789944956486029,
+        "hybrid_behavior": 0.17436210340157285,
+        "hybrid_content": 0.14406371475675053,
+        "hybrid_repeat_60": 0.2356321323311291,
+        "hybrid_repeat_70": 0.2388999807914474,
+        "hybrid_repeat_80": 0.2402058702486945,
+        "hybrid_repeat_90": 0.24156918746390899,
+        "hybrid_repeat_cf": 0.22384236427091686,
+        "hybrid_repeat_basket": 0.2241123447776904,
+        "repeat_recent": 0.24047055630013497,
+        "hybrid_recent_70": 0.2390299410599112,
+        "hybrid_repeat_recent": 0.23899731153745102,
+        "user_knn": 0.15127271259825928,
+        "hybrid_user_knn": 0.22095525950264183,
+        "recent_context": 0.15433027478270536,
+        "hybrid_recent_context": 0.21238716465769522,
+        "hybrid_context_repeat": 0.21837957222003984,
+        "adaptive_repeat_3": 0.24361793108022525,
+        "adaptive_repeat_7": 0.24272267030992206,
+        "random": 0.005923705832352548
+      },
+      "test_metrics": null,
+      "target_met": null
+    }
+  ],
+  "production_model_changed": false,
+  "finished": "2026-12-05T07:34:31.114942+00:00"
+}

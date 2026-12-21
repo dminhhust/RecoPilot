@@ -1,0 +1,36 @@
+​
+Netlify Build                                                 
+────────────────────────────────────────────────────────────────
+​
+> Version
+  @netlify/build 37.10.2
+​
+> Flags
+  dry: false
+  offline: true
+​
+> Current directory
+  D:\sysdes\RecoPilot_quality_pipeline_v2\recopilot
+​
+> Config file
+  D:\sysdes\RecoPilot_quality_pipeline_v2\recopilot\netlify.toml
+​
+> Context
+  production
+​
+Functions bundling                                            
+────────────────────────────────────────────────────────────────
+​
+Packaging Functions from netlify\functions directory:
+ - api.mjs
+ - maintenance.mjs
+ - queue.mjs
+ - worker-background.mjs
+​
+​
+(Functions bundling completed in 446ms)
+​
+Netlify Build Complete                                        
+────────────────────────────────────────────────────────────────
+​
+(Netlify Build completed in 834ms)

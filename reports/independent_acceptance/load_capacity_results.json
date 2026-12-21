@@ -1,0 +1,156 @@
+{
+  "created_at": "2026-12-05T14:56:47.263Z",
+  "target": "POST /api/v1/recommendations using Docker PostgreSQL and Redis REST; same warm context; one request per offered client at each stage",
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "win32",
+    "cpu_count": 20,
+    "total_memory_bytes": 16890322944,
+    "free_memory_before_bytes": 5975588864,
+    "postgres": "Docker PostgreSQL 16",
+    "redis": "Docker Redis 7 via Serverless Redis HTTP proxy",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "docker_network": "recopilot-local-qa_default",
+    "docker_backlog_sysctl_tuned": true,
+    "server_port": 3149,
+    "http_listen_backlog": 65535,
+    "postgres_pool_max": 50,
+    "recommendation_max_in_flight": 50,
+    "recommendation_max_waiting": 50000,
+    "recommendation_queue_timeout_ms": 120000,
+    "request_logging": false,
+    "rate_limit": "600 requests/minute per API key; rotated across test-only keys",
+    "free_memory_after_bytes": 5835644928
+  },
+  "load_model": {
+    "driver": "Docker k6",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "requested_concurrency_levels": [
+      50000
+    ],
+    "requests_per_level": "equal to requested concurrency; one request per offered client",
+    "client_socket_cap": null,
+    "client_socket_cap_reason": "k6 virtual users issue one request each; application is addressed directly on the shared Docker bridge network",
+    "stage_deadline_ms": 180000,
+    "generator_rss_abort_bytes": 838860800
+  },
+  "database": {
+    "name": "recopilot_load_1796482607263",
+    "seed": {
+      "store": "loadtest-store",
+      "products": "162",
+      "events": "198",
+      "profiles": "17",
+      "model_version": "uci-v1"
+    },
+    "rows_after_stages": [],
+    "dropped_after_test": true
+  },
+  "warmup": {
+    "first_status": 200,
+    "first_cache_hit": false,
+    "second_status": 200,
+    "second_cache_hit": true
+  },
+  "stages": [],
+  "recovery_checks": [],
+  "server_log": "load_capacity_server.log",
+  "limitations": [
+    "Load harness setup or execution raised an error; inspect the error and server log before treating later stages as tested."
+  ],
+  "error": "Error: spawn EPERM\n    at ChildProcess.spawn (node:internal/child_process:421:11)\n    at spawn (node:child_process:796:9)\n    at file:///D:/sysdes/RecoPilot_quality_pipeline_v2/recopilot/reports/independent_acceptance/load_capacity_test.mjs:139:17\n    at new Promise (<anonymous>)\n    at runDockerK6Stage (file:///D:/sysdes/RecoPilot_quality_pipeline_v2/recopilot/reports/independent_acceptance/load_capacity_test.mjs:138:10)\n    at runStage (file:///D:/sysdes/RecoPilot_quality_pipeline_v2/recopilot/reports/independent_acceptance/load_capacity_test.mjs:169:51)\n    at file:///D:/sysdes/RecoPilot_quality_pipeline_v2/recopilot/reports/independent_acceptance/load_capacity_test.mjs:221:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "dependency_metrics": {
+    "postgres.pool_acquire.CONNECT": {
+      "count": 10,
+      "total_ms": 30.25,
+      "mean_ms": 3.025,
+      "p50_ms": 0.095,
+      "p95_ms": 18.815,
+      "p99_ms": 18.815,
+      "max_ms": 18.815,
+      "max_pool_waiting": 1
+    },
+    "postgres.client_query.CREATE": {
+      "count": 1,
+      "total_ms": 1.98,
+      "mean_ms": 1.982,
+      "p50_ms": 1.982,
+      "p95_ms": 1.982,
+      "p99_ms": 1.982,
+      "max_ms": 1.982,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.SELECT": {
+      "count": 7,
+      "total_ms": 11.75,
+      "mean_ms": 1.679,
+      "p50_ms": 1.313,
+      "p95_ms": 2.861,
+      "p99_ms": 2.861,
+      "max_ms": 2.861,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.INCR": {
+      "count": 2,
+      "total_ms": 16.43,
+      "mean_ms": 8.213,
+      "p50_ms": 3.167,
+      "p95_ms": 13.259,
+      "p99_ms": 13.259,
+      "max_ms": 13.259,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.EXPIRE": {
+      "count": 1,
+      "total_ms": 3.65,
+      "mean_ms": 3.646,
+      "p50_ms": 3.646,
+      "p95_ms": 3.646,
+      "p99_ms": 3.646,
+      "max_ms": 3.646,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.GET": {
+      "count": 1,
+      "total_ms": 2.32,
+      "mean_ms": 2.321,
+      "p50_ms": 2.321,
+      "p95_ms": 2.321,
+      "p99_ms": 2.321,
+      "max_ms": 2.321,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.SET": {
+      "count": 1,
+      "total_ms": 3.36,
+      "mean_ms": 3.358,
+      "p50_ms": 3.358,
+      "p95_ms": 3.358,
+      "p99_ms": 3.358,
+      "max_ms": 3.358,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.INSERT": {
+      "count": 2,
+      "total_ms": 4.2,
+      "mean_ms": 2.098,
+      "p50_ms": 1.734,
+      "p95_ms": 2.461,
+      "p99_ms": 2.461,
+      "max_ms": 2.461,
+      "max_pool_waiting": 0
+    },
+    "http_server_sockets": {
+      "accepted": 2,
+      "closed": 0,
+      "open": 2,
+      "peak_open": 2
+    },
+    "postgres_pool_waiters": {
+      "peak": 2,
+      "observations": 30
+    }
+  },
+  "dependency_metrics_source": "last_periodic_snapshot",
+  "overall": "FAIL"
+}

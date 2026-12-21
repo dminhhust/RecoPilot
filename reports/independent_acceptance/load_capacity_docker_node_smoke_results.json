@@ -1,0 +1,217 @@
+{
+  "created_at": "2026-12-05T15:08:37.256Z",
+  "target": "POST /api/v1/recommendations using Docker PostgreSQL and Redis REST; same warm context; one request per offered client at each stage",
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "win32",
+    "cpu_count": 20,
+    "total_memory_bytes": 16890322944,
+    "free_memory_before_bytes": 5173850112,
+    "postgres": "Docker PostgreSQL 16",
+    "redis": "Docker Redis 7 via Serverless Redis HTTP proxy",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "docker_network": "recopilot-local-qa_default",
+    "docker_backlog_sysctl_tuned": false,
+    "k6_source_port_range": null,
+    "server_port": 3152,
+    "http_listen_backlog": 8192,
+    "postgres_pool_max": 50,
+    "recommendation_max_in_flight": 50,
+    "recommendation_max_waiting": 5000,
+    "recommendation_queue_timeout_ms": 30000,
+    "request_logging": false,
+    "diagnostic_log_interception": true,
+    "rate_limit": "600 requests/minute per API key; rotated across test-only keys",
+    "free_memory_after_bytes": 4967718912
+  },
+  "load_model": {
+    "driver": "Docker Node HTTP",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "requested_concurrency_levels": [
+      100
+    ],
+    "requests_per_level": "equal to requested concurrency; one request per offered client",
+    "client_socket_cap": 10000,
+    "client_socket_cap_reason": "Configured load-generator maxSockets=10000; levels above this are queued in the client and are not simultaneous server sockets",
+    "stage_deadline_ms": 180000,
+    "generator_rss_abort_bytes": 838860800
+  },
+  "database": {
+    "name": "recopilot_load_1796483317255",
+    "seed": {
+      "store": "loadtest-store",
+      "products": "162",
+      "events": "198",
+      "profiles": "17",
+      "model_version": "uci-v1"
+    },
+    "rows_after_stages": [
+      {
+        "concurrency": 100,
+        "recommendations": 102
+      }
+    ],
+    "dropped_after_test": true
+  },
+  "warmup": {
+    "first_status": 200,
+    "first_cache_hit": false,
+    "second_status": 200,
+    "second_cache_hit": true
+  },
+  "stages": [
+    {
+      "requested_concurrency": 100,
+      "requests_attempted": 100,
+      "requests_completed": 100,
+      "responses_2xx": 100,
+      "responses_4xx": 0,
+      "responses_5xx": 0,
+      "admission_rejections": 0,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "NOT_TRIGGERED",
+      "accepted_request_percent": 100,
+      "http_status_counts": {
+        "200": 100
+      },
+      "client_errors": 0,
+      "client_error_counts": {},
+      "cache_hits": null,
+      "elapsed_seconds": 1.115,
+      "throughput_rps": 89.71,
+      "successful_throughput_rps": 89.71,
+      "latency_ms": {
+        "p50": 451.6,
+        "p95": 484.88,
+        "p99": 486.74,
+        "max": 495.12
+      },
+      "successful_latency_ms": {
+        "p50": 451.6,
+        "p95": 484.88,
+        "p99": 486.74,
+        "max": 495.12
+      },
+      "peak_client_sockets": 100,
+      "client_socket_cap": null,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 67387392,
+      "free_memory_after_bytes": 4978339840,
+      "cache_mode": "warm recommendation result with bounded server-side admission queue",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "PASS",
+      "status": "PASS",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true,
+      "generator_shards": 1,
+      "generator_vus_per_shard": [
+        100
+      ],
+      "responses_200": 100,
+      "other_http_responses": 0,
+      "http_200_percentage": 100
+    }
+  ],
+  "recovery_checks": [
+    {
+      "after_concurrency": 100,
+      "api_health": true
+    }
+  ],
+  "server_log": "load_capacity_docker_node_smoke_server.log",
+  "limitations": [],
+  "dependency_metrics": {
+    "postgres.pool_acquire.CONNECT": {
+      "count": 210,
+      "total_ms": 8715.36,
+      "mean_ms": 41.502,
+      "p50_ms": 0.044,
+      "p95_ms": 187.251,
+      "p99_ms": 189.498,
+      "max_ms": 251.144,
+      "max_pool_waiting": 1
+    },
+    "postgres.client_query.CREATE": {
+      "count": 1,
+      "total_ms": 2.24,
+      "mean_ms": 2.237,
+      "p50_ms": 2.237,
+      "p95_ms": 2.237,
+      "p99_ms": 2.237,
+      "max_ms": 2.237,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.SELECT": {
+      "count": 107,
+      "total_ms": 2700.41,
+      "mean_ms": 25.237,
+      "p50_ms": 24.429,
+      "p95_ms": 45.158,
+      "p99_ms": 65.49,
+      "max_ms": 84.351,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.INCR": {
+      "count": 102,
+      "total_ms": 5985.22,
+      "mean_ms": 58.679,
+      "p50_ms": 60.583,
+      "p95_ms": 109.914,
+      "p99_ms": 110.08,
+      "max_ms": 110.099,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.EXPIRE": {
+      "count": 2,
+      "total_ms": 39.5,
+      "mean_ms": 19.748,
+      "p50_ms": 4.31,
+      "p95_ms": 35.185,
+      "p99_ms": 35.185,
+      "max_ms": 35.185,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.GET": {
+      "count": 1,
+      "total_ms": 2.93,
+      "mean_ms": 2.934,
+      "p50_ms": 2.934,
+      "p95_ms": 2.934,
+      "p99_ms": 2.934,
+      "max_ms": 2.934,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.SET": {
+      "count": 1,
+      "total_ms": 3.62,
+      "mean_ms": 3.62,
+      "p50_ms": 3.62,
+      "p95_ms": 3.62,
+      "p99_ms": 3.62,
+      "max_ms": 3.62,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.INSERT": {
+      "count": 102,
+      "total_ms": 2285.63,
+      "mean_ms": 22.408,
+      "p50_ms": 18.95,
+      "p95_ms": 46.554,
+      "p99_ms": 48.14,
+      "max_ms": 64.345,
+      "max_pool_waiting": 0
+    },
+    "http_server_sockets": {
+      "accepted": 102,
+      "closed": 100,
+      "open": 2,
+      "peak_open": 102
+    },
+    "postgres_pool_waiters": {
+      "peak": 2,
+      "observations": 630
+    }
+  },
+  "dependency_metrics_source": "last_periodic_snapshot",
+  "overall": "PASS"
+}

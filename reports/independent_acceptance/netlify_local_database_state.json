@@ -1,0 +1,25 @@
+{
+  "database": "recopilot_netlify",
+  "engine": "PostgreSQL 16.16 in Docker",
+  "snapshot_date": "2026-12-05",
+  "cumulative_after_repeated_local_browser_smokes": true,
+  "row_counts": {
+    "products": 162,
+    "interaction_events": 295,
+    "customer_profiles": 41,
+    "recommendations": 51
+  },
+  "customer_profiles_by_consent": {
+    "false": 17,
+    "true": 24
+  },
+  "foreign_keys": {
+    "declared": 25,
+    "validated": 25
+  },
+  "notes": [
+    "Counts include rows from repeated browser smoke reruns; they are not per-run deltas.",
+    "No raw visitor identifiers or authentication secrets are included.",
+    "The 25/25 constraint validation count is not a separate orphan-row scan."
+  ]
+}

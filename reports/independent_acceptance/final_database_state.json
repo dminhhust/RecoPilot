@@ -1,0 +1,41 @@
+{
+  "sqlite_path": "reports\\independent_acceptance\\audit_current.sqlite",
+  "foreign_key_check": [],
+  "counts": {
+    "merchants": 2,
+    "users": 2,
+    "stores": 3,
+    "products": 166,
+    "categories": 2,
+    "api_keys": 3,
+    "widgets": 2,
+    "experiments": 1,
+    "customer_profiles": 21,
+    "interaction_events": 208,
+    "recommendations": 37,
+    "impressions": 6,
+    "clicks": 0,
+    "order_attributions": 0,
+    "analytics_daily": 0,
+    "jobs": 0
+  },
+  "event_types": [
+    [
+      "add_to_cart",
+      1
+    ],
+    [
+      "purchase",
+      200
+    ],
+    [
+      "recommendation_impression",
+      6
+    ],
+    [
+      "search",
+      1
+    ]
+  ],
+  "integrity_check": "ok"
+}

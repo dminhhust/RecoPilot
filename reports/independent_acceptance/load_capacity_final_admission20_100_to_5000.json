@@ -1,0 +1,221 @@
+{
+  "created_at": "2026-12-05T14:05:43.400Z",
+  "target": "POST /api/v1/recommendations using Docker PostgreSQL and Redis REST; same warm context; one request per offered client at each stage",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "win32",
+    "cpu_count": 20,
+    "total_memory_bytes": 16890322944,
+    "free_memory_before_bytes": 2231689216,
+    "postgres": "Docker PostgreSQL 16",
+    "redis": "Docker Redis 7 via Serverless Redis HTTP proxy",
+    "server_port": 3137,
+    "http_listen_backlog": 8192,
+    "postgres_pool_max": 5,
+    "recommendation_max_in_flight": 20,
+    "request_logging": true,
+    "rate_limit": "600 requests/minute per API key; rotated across test-only keys",
+    "free_memory_after_bytes": 2067058688
+  },
+  "load_model": {
+    "requested_concurrency_levels": [
+      100,
+      1000,
+      5000
+    ],
+    "requests_per_level": "equal to requested concurrency; one request per offered client",
+    "client_socket_cap": 10000,
+    "client_socket_cap_reason": "Windows single-source TCP capacity and host memory protection; levels above 10,000 are offered/queued load, not 50,000 or 100,000 simultaneous server sockets",
+    "stage_deadline_ms": 60000,
+    "generator_rss_abort_bytes": 838860800
+  },
+  "database": {
+    "name": "recopilot_load_1796479543400",
+    "seed": {
+      "store": "loadtest-store",
+      "products": "162",
+      "events": "198",
+      "profiles": "17",
+      "model_version": "uci-v1"
+    },
+    "rows_after_stages": [
+      {
+        "concurrency": 100,
+        "recommendations": 22
+      },
+      {
+        "concurrency": 1000,
+        "recommendations": 62
+      },
+      {
+        "concurrency": 5000,
+        "recommendations": 122
+      }
+    ],
+    "dropped_after_test": true
+  },
+  "warmup": {
+    "first_status": 200,
+    "first_cache_hit": false,
+    "second_status": 200,
+    "second_cache_hit": true
+  },
+  "stages": [
+    {
+      "requested_concurrency": 100,
+      "requests_attempted": 100,
+      "requests_completed": 100,
+      "responses_2xx": 20,
+      "responses_4xx": 0,
+      "responses_5xx": 80,
+      "admission_rejections": 80,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "PASS_WITH_SHEDDING",
+      "accepted_request_percent": 20,
+      "http_status_counts": {
+        "200": 20,
+        "503": 80
+      },
+      "client_errors": 0,
+      "client_error_counts": {},
+      "cache_hits": 20,
+      "elapsed_seconds": 0.173,
+      "throughput_rps": 578.04,
+      "successful_throughput_rps": 115.61,
+      "latency_ms": {
+        "p50": 59.02,
+        "p95": 164.04,
+        "p99": 168.92,
+        "max": 170.31
+      },
+      "successful_latency_ms": {
+        "p50": 160.43,
+        "p95": 168.92,
+        "p99": 170.31,
+        "max": 170.31
+      },
+      "peak_client_sockets": 100,
+      "client_socket_cap": 100,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 67846144,
+      "free_memory_after_bytes": 2149171200,
+      "cache_mode": "warm recommendation result; each successful response also persists a recommendation row",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "PASS",
+      "status": "PASS",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true
+    },
+    {
+      "requested_concurrency": 1000,
+      "requests_attempted": 1000,
+      "requests_completed": 1000,
+      "responses_2xx": 40,
+      "responses_4xx": 0,
+      "responses_5xx": 889,
+      "admission_rejections": 889,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "PASS_WITH_SHEDDING",
+      "accepted_request_percent": 4,
+      "http_status_counts": {
+        "200": 40,
+        "503": 889
+      },
+      "client_errors": 71,
+      "client_error_counts": {
+        "ECONNREFUSED": 71
+      },
+      "cache_hits": 40,
+      "elapsed_seconds": 0.45,
+      "throughput_rps": 2224.43,
+      "successful_throughput_rps": 88.98,
+      "latency_ms": {
+        "p50": 309.17,
+        "p95": 372.29,
+        "p99": 440.62,
+        "max": 445.13
+      },
+      "successful_latency_ms": {
+        "p50": 271,
+        "p95": 443.94,
+        "p99": 445.13,
+        "max": 445.13
+      },
+      "peak_client_sockets": 1000,
+      "client_socket_cap": 1000,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 79896576,
+      "free_memory_after_bytes": 2095075328,
+      "cache_mode": "warm recommendation result; each successful response also persists a recommendation row",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "FAIL",
+      "status": "FAIL",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true
+    },
+    {
+      "requested_concurrency": 5000,
+      "requests_attempted": 5000,
+      "requests_completed": 5000,
+      "responses_2xx": 60,
+      "responses_4xx": 0,
+      "responses_5xx": 4273,
+      "admission_rejections": 4273,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "PASS_WITH_SHEDDING",
+      "accepted_request_percent": 1.2,
+      "http_status_counts": {
+        "200": 60,
+        "503": 4273
+      },
+      "client_errors": 667,
+      "client_error_counts": {
+        "ECONNREFUSED": 667
+      },
+      "cache_hits": 60,
+      "elapsed_seconds": 1.577,
+      "throughput_rps": 3170.26,
+      "successful_throughput_rps": 38.04,
+      "latency_ms": {
+        "p50": 1295.76,
+        "p95": 1386.73,
+        "p99": 1398.43,
+        "max": 1525.64
+      },
+      "successful_latency_ms": {
+        "p50": 1332.13,
+        "p95": 1524.6,
+        "p99": 1525.64,
+        "max": 1525.64
+      },
+      "peak_client_sockets": 5000,
+      "client_socket_cap": 5000,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 151592960,
+      "free_memory_after_bytes": 1942192128,
+      "cache_mode": "warm recommendation result; each successful response also persists a recommendation row",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "FAIL",
+      "status": "FAIL",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true
+    }
+  ],
+  "recovery_checks": [
+    {
+      "after_concurrency": 100,
+      "api_health": true
+    },
+    {
+      "after_concurrency": 1000,
+      "api_health": true
+    },
+    {
+      "after_concurrency": 5000,
+      "api_health": true
+    }
+  ],
+  "server_log": "load_capacity_server.log",
+  "limitations": [],
+  "overall": "FAIL"
+}

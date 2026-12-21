@@ -1,0 +1,42 @@
+{
+  "app": "isolated local RecoPilot prototype",
+  "database": "audit_prefx.sqlite",
+  "findings": [
+    {
+      "issue": "Merchant owner can set visitor consent",
+      "request": "POST /api/v1/customers/consent as owner, consent=true",
+      "observed_status": 200,
+      "observed_body": {"consent": true},
+      "database_effect": "A consented profile was created without a client consent action."
+    },
+    {
+      "issue": "Public key can record purchase without click attribution or server trust",
+      "request": "POST /api/v1/events as public key, event_type=purchase, no click_id",
+      "observed_status": 201,
+      "observed_body": {"accepted": true, "click_id": null},
+      "database_effect": "A purchase interaction row with order_reference=forged-order was persisted.",
+      "database_row": [
+        "8d0d378a5359a1b6ef8186e7f4c29d8e0b998a7792f7045b56c8219bbef22964",
+        "uci-demo-store",
+        "0a579b69-194b-4b5a-b586-f2cf3d824de2",
+        "abccd4d7-d0fd-4ef8-8ed9-87c6102ec062",
+        "purchase",
+        "{\"order_reference\":\"forged-order\",\"conversion_value\":12.5}"
+      ]
+    },
+    {
+      "issue": "Consent withdrawal copy claims previous activity withdrawal",
+      "observed_status_text": "Tracking disabled and prior visitor activity withdrawal submitted.",
+      "event_rows_before": 209,
+      "event_rows_after": 209
+    },
+    {
+      "issue": "Redis outage breaks authenticated API requests",
+      "request": "GET /api/v1/catalog with REDIS_REST_URL=http://127.0.0.1:1",
+      "observed_status": 500,
+      "observed_body": {"error": {"message": "Internal error", "status": 500}},
+      "server_log": "fetch failed"
+    }
+  ],
+  "database_foreign_key_check": []
+}

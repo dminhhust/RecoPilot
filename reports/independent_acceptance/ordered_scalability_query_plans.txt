@@ -1,0 +1,52 @@
+Read-only PostgreSQL query plans captured after additive migration, 2026-12-05
+--- Authentication lookup by API key hash ---
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.44..16.68 rows=1 width=128) (actual time=0.047..0.048 rows=0 loops=1)
+   Buffers: shared hit=1
+   ->  Nested Loop  (cost=0.29..16.38 rows=1 width=128) (actual time=0.046..0.047 rows=0 loops=1)
+         Buffers: shared hit=1
+         ->  Index Scan using api_keys_key_hash_key on api_keys k  (cost=0.15..8.17 rows=1 width=64) (actual time=0.046..0.046 rows=0 loops=1)
+               Index Cond: (key_hash = 'qa-nonexistent-hash'::text)
+               Filter: (status = 'active'::text)
+               Buffers: shared hit=1
+         ->  Index Scan using stores_pkey on stores s  (cost=0.15..8.17 rows=1 width=96) (never executed)
+               Index Cond: (id = k.store_id)
+   ->  Index Only Scan using merchants_pkey on merchants m  (cost=0.15..0.30 rows=1 width=32) (never executed)
+         Index Cond: (id = s.merchant_id)
+         Heap Fetches: 0
+ Planning:
+   Buffers: shared hit=261
+ Planning Time: 1.123 ms
+ Execution Time: 0.129 ms
+(17 rows)
+
+--- Eligible catalog lookup ---
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_product_store on products  (cost=0.14..5.92 rows=1 width=195) (actual time=0.066..0.067 rows=0 loops=1)
+   Index Cond: ((store_id = 'loadtest-store'::text) AND (status = 'active'::text) AND (stock > 0))
+   Filter: (hidden = 0)
+   Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=194 dirtied=1
+ Planning Time: 1.009 ms
+ Execution Time: 0.105 ms
+(8 rows)
+
+--- Relevant index definitions ---
+    tablename    |             indexname             |                                                   indexdef                                                   
+-----------------+-----------------------------------+--------------------------------------------------------------------------------------------------------------
+ api_keys        | api_keys_key_hash_key             | CREATE UNIQUE INDEX api_keys_key_hash_key ON public.api_keys USING btree (key_hash)
+ api_keys        | api_keys_pkey                     | CREATE UNIQUE INDEX api_keys_pkey ON public.api_keys USING btree (id)
+ jobs            | idx_jobs_claim                    | CREATE INDEX idx_jobs_claim ON public.jobs USING btree (status, created_at)
+ jobs            | jobs_pkey                         | CREATE UNIQUE INDEX jobs_pkey ON public.jobs USING btree (id)
+ products        | idx_product_store                 | CREATE INDEX idx_product_store ON public.products USING btree (store_id, status, stock)
+ products        | products_pkey                     | CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)
+ products        | products_store_id_external_id_key | CREATE UNIQUE INDEX products_store_id_external_id_key ON public.products USING btree (store_id, external_id)
+ products        | products_store_id_id_key          | CREATE UNIQUE INDEX products_store_id_id_key ON public.products USING btree (store_id, id)
+ recommendations | idx_rec_experiment                | CREATE INDEX idx_rec_experiment ON public.recommendations USING btree (store_id, experiment_id, variant)
+ recommendations | recommendations_pkey              | CREATE UNIQUE INDEX recommendations_pkey ON public.recommendations USING btree (id)
+ recommendations | recommendations_store_id_id_key   | CREATE UNIQUE INDEX recommendations_store_id_id_key ON public.recommendations USING btree (store_id, id)
+(11 rows)
+

@@ -1,0 +1,12 @@
+{
+  "open": true,
+  "display": "block",
+  "visibility": "visible",
+  "rect": {
+    "x": 420,
+    "y": 45,
+    "width": 600,
+    "height": 810
+  },
+  "html": "<dialog id=\"dialog\" open=\"\"><form id=\"editForm\"><h2 id=\"dialogTitle\">Create product</h2><div id=\"fields\"><label>external_id<input name=\"external_id\" type=\"text\" required=\"\"></label><label>name<input name=\"name\" type=\"text\" required=\"\"></label><label>description<textarea name=\"description\"></textarea></label><label>category_id<select name=\"category_id\"><option value=\"\">None</option><option value=\"uci-uncategorized\">Uncategorized (source omitted category)</option></select></label><label>brand<input name=\"brand\" type=\"text\"></label><label>price<input name=\"price\" type=\"text\" required=\"\"></label><label>stock<input name=\"stock\" type=\"text\" required=\"\"></label><label>currency<input name=\"currency\" type=\"text\" required=\"\"></label><label>status<select name=\"status\" required=\"\"><option value=\"active\">active</option><option value=\"inactive\">inactive</option></select></label><label>hidden<select name=\"hidden\" required=\"\"><option value=\"0\">0</option><option value=\"1\">1</option></select></label><label>image_url<input name=\"image_url\" type=\"text\"></label><label>product_url<input name=\"product_url\" type=\"text\"></label></div><div class=\"actions\"><button type=\"button\" class=\"secondary\" id=\"cancel\">Cancel</button><button type=\"submit\">Save</button></div></form></dialog>"
+}

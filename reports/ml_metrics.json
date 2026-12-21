@@ -1,0 +1,85 @@
+{
+  "status": "FULL_UCI_RESERVED_TEST_COMPLETED_BASELINE_RETAINED",
+  "source": {
+    "citation": "Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33",
+    "source_page": "https://archive.ics.uci.edu/dataset/352/online-retail",
+    "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "license": "CC BY 4.0",
+    "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+  },
+  "cleaning": {
+    "raw_rows": 541909,
+    "invalid_rows": 145572,
+    "duplicate_rows": 5187,
+    "ambiguous_order_rows": 1583,
+    "clean_rows": 389567,
+    "missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 1454,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 135080
+    }
+  },
+  "selection": {
+    "selected": "repeat",
+    "development_ndcg10": 0.24508441027864575,
+    "baseline": "repeat",
+    "candidate_registered": false,
+    "production_model_changed": false
+  },
+  "reserved_test": {
+    "classification": "consumed reserved period; not fresh confirmation",
+    "period": {
+      "start": "2011-11-11 12:20:00",
+      "end": "2011-12-09 12:50:00",
+      "rows": 58454,
+      "orders": 2501,
+      "users": 1553
+    },
+    "metrics": {
+      "precision@5": 0.2289484206317473,
+      "recall@5": 0.11317143078386534,
+      "ndcg@5": 0.2630153791855645,
+      "hit@5": 0.5969612155137944,
+      "mrr@5": 0.40638411302145805,
+      "precision@10": 0.19840063974410238,
+      "recall@10": 0.17263925345919975,
+      "ndcg@10": 0.2575935682213361,
+      "hit@10": 0.7133146741303479,
+      "mrr@10": 0.4221808102155963,
+      "precision@20": 0.16387445021991204,
+      "recall@20": 0.2501790361240311,
+      "ndcg@20": 0.3335558568224461,
+      "hit@20": 0.8048780487804879,
+      "mrr@20": 0.42871973246560247,
+      "repeat_recall": 0.5248867577334375,
+      "novel_recall": 0.008137506639889611,
+      "orders": 2501,
+      "catalog_coverage@10": 0.42589014628760696
+    },
+    "delta_ndcg10_vs_baseline": 0.0,
+    "diagnostic_fresh_confirmation": false
+  },
+  "post_consumption_fixed_model_diagnostic": {
+    "classification": "descriptive extension of an already-consumed reserved holdout",
+    "fresh_confirmation": false,
+    "used_for_model_selection": false,
+    "ndcg10": {
+      "random": 0.006797859169094043,
+      "popularity": 0.07111857032295808,
+      "content": 0.08188709204477909,
+      "collaborative": 0.10604073751328517,
+      "hybrid_balanced": 0.16549002045606603,
+      "repeat": 0.2575935682213361
+    }
+  },
+  "limitations": [
+    "The test period was already scored once for the selected model and its development baseline.",
+    "These fixed, predeclared models are reported descriptively; no parameters or model choices were changed from these results.",
+    "This dataset contains purchases only, so context-aware view/cart/search performance is unavailable.",
+    "Model/runtime score parity was not evaluated."
+  ]
+}

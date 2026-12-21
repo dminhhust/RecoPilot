@@ -1,0 +1,37 @@
+{"concurrency":100,"status":"PASS","completed":100,"successes":100,"admission_rejections":0,"client_errors":0,"http_status_counts":{"200":100},"successful_p95_ms":356.92,"all_attempt_p95_ms":356.92,"success_rps":272.53,"attempts_rps":272.53,"peak_sockets":100,"peak_rss_mb":64.7,"abort_reason":null}
+{"concurrency":1000,"status":"BLOCKED_LOCAL_SOCKET_CAP","completed":1000,"successes":1000,"admission_rejections":0,"client_errors":0,"http_status_counts":{"200":1000},"successful_p95_ms":1494.88,"all_attempt_p95_ms":1494.88,"success_rps":655.21,"attempts_rps":655.21,"peak_sockets":200,"peak_rss_mb":74.5,"abort_reason":null}
+{"concurrency":5000,"status":"BLOCKED_LOCAL_SOCKET_CAP","completed":5000,"successes":5000,"admission_rejections":0,"client_errors":0,"http_status_counts":{"200":5000},"successful_p95_ms":9635.09,"all_attempt_p95_ms":9635.09,"success_rps":490.34,"attempts_rps":490.34,"peak_sockets":200,"peak_rss_mb":124.1,"abort_reason":null}
+{
+  "overall": "FAIL",
+  "results": "D:\\sysdes\\RecoPilot_quality_pipeline_v2\\recopilot\\reports\\independent_acceptance\\load_capacity_results.json",
+  "report": "D:\\sysdes\\RecoPilot_quality_pipeline_v2\\recopilot\\reports\\independent_acceptance\\LOAD_CAPACITY_REPORT.md",
+  "stages": [
+    {
+      "concurrency": 100,
+      "status": "PASS",
+      "successes": 100,
+      "client_errors": 0,
+      "p95_ms": 356.92,
+      "throughput_rps": 272.53,
+      "peak_sockets": 100
+    },
+    {
+      "concurrency": 1000,
+      "status": "BLOCKED_LOCAL_SOCKET_CAP",
+      "successes": 1000,
+      "client_errors": 0,
+      "p95_ms": 1494.88,
+      "throughput_rps": 655.21,
+      "peak_sockets": 200
+    },
+    {
+      "concurrency": 5000,
+      "status": "BLOCKED_LOCAL_SOCKET_CAP",
+      "successes": 5000,
+      "client_errors": 0,
+      "p95_ms": 9635.09,
+      "throughput_rps": 490.34,
+      "peak_sockets": 200
+    }
+  ]
+}

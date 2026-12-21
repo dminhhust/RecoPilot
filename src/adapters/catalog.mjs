@@ -1,0 +1,7 @@
+import {text,num,integer,requireThat} from '../domain/core.mjs';
+const url=v=>{if(!v)return null;let u;try{u=new URL(v)}catch{}requireThat(u&&['https:','http:'].includes(u.protocol),'Invalid URL');return u.href};
+export function productFields(b){return {external_id:text(b.external_id),name:text(b.name,500),description:String(b.description||'').slice(0,4000),category_id:b.category_id||null,brand:String(b.brand||'').slice(0,200),price:num(b.price),currency:text(b.currency||'GBP',3).toUpperCase(),stock:integer(b.stock??0),status:b.status==='inactive'?'inactive':'active',hidden:b.hidden?1:0,image_url:url(b.image_url),product_url:url(b.product_url)}}
+export class GenericProductImportAdapter{map(r){return productFields(r)}}
+export class ShopeeAdapter extends GenericProductImportAdapter{map(r){return super.map({external_id:String(r.item_id),name:r.item_name,description:r.description,price:Number(r.price),stock:Number(r.stock),currency:r.currency||'VND',image_url:r.image_url,product_url:r.product_url})}}
+export class AmazonCatalogAdapter extends GenericProductImportAdapter{map(r){return super.map({external_id:r.asin,name:r.title,description:r.description,price:Number(r.price),stock:Number(r.quantity),currency:r.currency||'USD',brand:r.brand,image_url:r.image_url,product_url:r.product_url})}}
+export function adapter(kind){return new ({generic:GenericProductImportAdapter,shopee:ShopeeAdapter,amazon:AmazonCatalogAdapter}[kind]||GenericProductImportAdapter)()}

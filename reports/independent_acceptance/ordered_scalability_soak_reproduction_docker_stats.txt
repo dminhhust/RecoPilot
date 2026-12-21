@@ -1,0 +1,1173 @@
+[Hrecopilot-local-qa-redis-rest-1,5.22%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.46%,127.3MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.72%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,5.22%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.46%,127.3MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.72%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,127.3MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.47%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,127.3MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.47%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.44%,127.3MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.50%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.44%,127.3MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.50%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.02%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.46%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.02%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.46%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,6.22%,127MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.46%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,6.22%,127MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.46%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,127MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.45%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,127MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.45%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.22%,127.7MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.22%,127.7MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.46%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.46%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.45%,128.1MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.45%,128.1MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,128MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.45%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.00%,128MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.45%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.17%,127.9MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.17%,127.9MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.41%,127.9MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.41%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.41%,127.9MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.41%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.33%,127.7MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.43%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.33%,127.7MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.43%,4.387MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,19.68%,130.9MiB / 11.68GiB,1.09%[K
+recopilot-local-qa-redis-1,0.40%,4.387MiB / 11.68GiB,0.04%[K
+--,0.00%,0B / 0B,0.00%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,19.68%,130.9MiB / 11.68GiB,1.09%[K
+recopilot-local-qa-redis-1,0.40%,4.387MiB / 11.68GiB,0.04%[K
+--,0.00%,0B / 0B,0.00%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.56%,131MiB / 11.68GiB,1.10%[K
+recopilot-local-qa-redis-1,0.37%,4.387MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,0.00%,16.5MiB / 11.68GiB,0.14%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.56%,131MiB / 11.68GiB,1.10%[K
+recopilot-local-qa-redis-1,0.37%,4.387MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,0.00%,16.5MiB / 11.68GiB,0.14%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,131MiB / 11.68GiB,1.10%[K
+recopilot-local-qa-redis-1,0.46%,4.387MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,4.34%,17.24MiB / 11.68GiB,0.14%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.01%,91.03MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,131MiB / 11.68GiB,1.10%[K
+recopilot-local-qa-redis-1,0.46%,4.387MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,4.34%,17.24MiB / 11.68GiB,0.14%[K
+--,0.00%,0B / 0B,0.00%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.02%,91.02MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,7.13%,133.5MiB / 11.68GiB,1.12%[K
+recopilot-local-qa-redis-1,0.41%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,5.05%,20.46MiB / 11.68GiB,0.17%[K
+recopilot-horizontal-37724-1,0.00%,16.48MiB / 11.68GiB,0.14%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.02%,91.02MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,7.13%,133.5MiB / 11.68GiB,1.12%[K
+recopilot-local-qa-redis-1,0.41%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,5.05%,20.46MiB / 11.68GiB,0.17%[K
+recopilot-horizontal-37724-1,0.00%,16.48MiB / 11.68GiB,0.14%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,1.68%,92.02MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,1.76%,137.4MiB / 11.68GiB,1.15%[K
+recopilot-local-qa-redis-1,0.50%,4.875MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,11.41%,37.24MiB / 11.68GiB,0.31%[K
+recopilot-horizontal-37724-1,12.34%,21.12MiB / 11.68GiB,0.18%[K
+--,0.00%,0B / 0B,0.00%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,1.68%,92.02MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,1.76%,137.4MiB / 11.68GiB,1.15%[K
+recopilot-local-qa-redis-1,0.50%,4.875MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,11.41%,37.24MiB / 11.68GiB,0.31%[K
+recopilot-horizontal-37724-1,12.34%,21.12MiB / 11.68GiB,0.18%[K
+--,0.00%,0B / 0B,0.00%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,43.97%,92.67MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,38.46%,171.4MiB / 11.68GiB,1.43%[K
+recopilot-local-qa-redis-1,3.63%,4.883MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,53.77%,40.73MiB / 11.68GiB,0.34%[K
+recopilot-horizontal-37724-1,59.09%,38.3MiB / 11.68GiB,0.32%[K
+pensive_haibt,0.00%,21.17MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,43.97%,92.67MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,38.46%,171.4MiB / 11.68GiB,1.43%[K
+recopilot-local-qa-redis-1,3.63%,4.883MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,53.77%,40.73MiB / 11.68GiB,0.34%[K
+recopilot-horizontal-37724-1,59.09%,38.3MiB / 11.68GiB,0.32%[K
+pensive_haibt,0.00%,21.17MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,42.60%,92.49MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.64%,171.4MiB / 11.68GiB,1.43%[K
+recopilot-local-qa-redis-1,5.40%,5.129MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,79.50%,60.44MiB / 11.68GiB,0.51%[K
+recopilot-horizontal-37724-1,79.76%,62.48MiB / 11.68GiB,0.52%[K
+pensive_haibt,23.36%,21.71MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,42.60%,92.49MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.64%,171.4MiB / 11.68GiB,1.43%[K
+recopilot-local-qa-redis-1,5.40%,5.129MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,79.50%,60.44MiB / 11.68GiB,0.51%[K
+recopilot-horizontal-37724-1,79.76%,62.48MiB / 11.68GiB,0.52%[K
+pensive_haibt,23.36%,21.71MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.85%,91.64MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.67%,171.8MiB / 11.68GiB,1.44%[K
+recopilot-local-qa-redis-1,5.48%,5.125MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,69.39%,68.62MiB / 11.68GiB,0.57%[K
+recopilot-horizontal-37724-1,70.18%,73.64MiB / 11.68GiB,0.62%[K
+pensive_haibt,21.34%,21.57MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.85%,91.64MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.67%,171.8MiB / 11.68GiB,1.44%[K
+recopilot-local-qa-redis-1,5.48%,5.125MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,69.39%,68.62MiB / 11.68GiB,0.57%[K
+recopilot-horizontal-37724-1,70.18%,73.64MiB / 11.68GiB,0.62%[K
+pensive_haibt,21.34%,21.57MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.56%,92.06MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,35.14%,171.7MiB / 11.68GiB,1.44%[K
+recopilot-local-qa-redis-1,5.49%,5.121MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,73.59%,78.1MiB / 11.68GiB,0.65%[K
+recopilot-horizontal-37724-1,72.46%,81.9MiB / 11.68GiB,0.68%[K
+pensive_haibt,24.41%,21.82MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.56%,92.06MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,35.14%,171.7MiB / 11.68GiB,1.44%[K
+recopilot-local-qa-redis-1,5.49%,5.121MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,73.59%,78.1MiB / 11.68GiB,0.65%[K
+recopilot-horizontal-37724-1,72.46%,81.9MiB / 11.68GiB,0.68%[K
+pensive_haibt,24.41%,21.82MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,29.87%,91.55MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,41.03%,171.1MiB / 11.68GiB,1.43%[K
+recopilot-local-qa-redis-1,5.59%,4.387MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,64.38%,78.76MiB / 11.68GiB,0.66%[K
+recopilot-horizontal-37724-1,65.56%,82.48MiB / 11.68GiB,0.69%[K
+pensive_haibt,20.70%,21.83MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,29.87%,91.55MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,41.03%,171.1MiB / 11.68GiB,1.43%[K
+recopilot-local-qa-redis-1,5.59%,4.387MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,64.38%,78.76MiB / 11.68GiB,0.66%[K
+recopilot-horizontal-37724-1,65.56%,82.48MiB / 11.68GiB,0.69%[K
+pensive_haibt,20.70%,21.83MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,40.39%,92.3MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.53%,168.2MiB / 11.68GiB,1.41%[K
+recopilot-local-qa-redis-1,5.34%,4.629MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,58.76%,79.53MiB / 11.68GiB,0.66%[K
+recopilot-horizontal-37724-1,57.68%,83.39MiB / 11.68GiB,0.70%[K
+pensive_haibt,21.70%,22MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,40.39%,92.3MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.53%,168.2MiB / 11.68GiB,1.41%[K
+recopilot-local-qa-redis-1,5.34%,4.629MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,58.76%,79.53MiB / 11.68GiB,0.66%[K
+recopilot-horizontal-37724-1,57.68%,83.39MiB / 11.68GiB,0.70%[K
+pensive_haibt,21.70%,22MiB / 11.68GiB,0.18%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,40.36%,93.05MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.91%,168.9MiB / 11.68GiB,1.41%[K
+recopilot-local-qa-redis-1,5.22%,4.621MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,69.07%,80.53MiB / 11.68GiB,0.67%[K
+recopilot-horizontal-37724-1,68.76%,83.32MiB / 11.68GiB,0.70%[K
+pensive_haibt,26.57%,26.13MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,40.36%,93.05MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.91%,168.9MiB / 11.68GiB,1.41%[K
+recopilot-local-qa-redis-1,5.22%,4.621MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,69.07%,80.53MiB / 11.68GiB,0.67%[K
+recopilot-horizontal-37724-1,68.76%,83.32MiB / 11.68GiB,0.70%[K
+pensive_haibt,26.57%,26.13MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.39%,92.95MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.36%,167.7MiB / 11.68GiB,1.40%[K
+recopilot-local-qa-redis-1,5.04%,4.859MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,56.28%,81.83MiB / 11.68GiB,0.68%[K
+recopilot-horizontal-37724-1,59.27%,85.22MiB / 11.68GiB,0.71%[K
+pensive_haibt,21.13%,26.3MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.39%,92.95MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.36%,167.7MiB / 11.68GiB,1.40%[K
+recopilot-local-qa-redis-1,5.04%,4.859MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,56.28%,81.83MiB / 11.68GiB,0.68%[K
+recopilot-horizontal-37724-1,59.27%,85.22MiB / 11.68GiB,0.71%[K
+pensive_haibt,21.13%,26.3MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,29.58%,92.68MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.17%,173.2MiB / 11.68GiB,1.45%[K
+recopilot-local-qa-redis-1,5.42%,5.098MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,56.28%,82.68MiB / 11.68GiB,0.69%[K
+recopilot-horizontal-37724-1,50.86%,85.64MiB / 11.68GiB,0.72%[K
+pensive_haibt,15.09%,26.09MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,29.58%,92.68MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.17%,173.2MiB / 11.68GiB,1.45%[K
+recopilot-local-qa-redis-1,5.42%,5.098MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,56.28%,82.68MiB / 11.68GiB,0.69%[K
+recopilot-horizontal-37724-1,50.86%,85.64MiB / 11.68GiB,0.72%[K
+pensive_haibt,15.09%,26.09MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,27.81%,93.23MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.94%,168.5MiB / 11.68GiB,1.41%[K
+recopilot-local-qa-redis-1,5.27%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,51.45%,82.33MiB / 11.68GiB,0.69%[K
+recopilot-horizontal-37724-1,54.36%,86.9MiB / 11.68GiB,0.73%[K
+pensive_haibt,18.01%,26.96MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,27.81%,93.23MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.94%,168.5MiB / 11.68GiB,1.41%[K
+recopilot-local-qa-redis-1,5.27%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,51.45%,82.33MiB / 11.68GiB,0.69%[K
+recopilot-horizontal-37724-1,54.36%,86.9MiB / 11.68GiB,0.73%[K
+pensive_haibt,18.01%,26.96MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.29%,93.25MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.99%,145.3MiB / 11.68GiB,1.22%[K
+recopilot-local-qa-redis-1,4.69%,4.141MiB / 11.68GiB,0.03%[K
+recopilot-horizontal-37724-0,49.15%,82.38MiB / 11.68GiB,0.69%[K
+recopilot-horizontal-37724-1,49.98%,86.4MiB / 11.68GiB,0.72%[K
+pensive_haibt,13.13%,26.73MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.29%,93.25MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.99%,145.3MiB / 11.68GiB,1.22%[K
+recopilot-local-qa-redis-1,4.69%,4.141MiB / 11.68GiB,0.03%[K
+recopilot-horizontal-37724-0,49.15%,82.38MiB / 11.68GiB,0.69%[K
+recopilot-horizontal-37724-1,49.98%,86.4MiB / 11.68GiB,0.72%[K
+pensive_haibt,13.13%,26.73MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,27.27%,93.5MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.68%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,5.27%,4.141MiB / 11.68GiB,0.03%[K
+recopilot-horizontal-37724-0,55.26%,84.34MiB / 11.68GiB,0.71%[K
+recopilot-horizontal-37724-1,57.62%,88.28MiB / 11.68GiB,0.74%[K
+pensive_haibt,14.65%,26.79MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,27.27%,93.5MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.68%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,5.27%,4.141MiB / 11.68GiB,0.03%[K
+recopilot-horizontal-37724-0,55.26%,84.34MiB / 11.68GiB,0.71%[K
+recopilot-horizontal-37724-1,57.62%,88.28MiB / 11.68GiB,0.74%[K
+pensive_haibt,14.65%,26.79MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,30.70%,93.81MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,36.10%,142.7MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,5.42%,4.141MiB / 11.68GiB,0.03%[K
+recopilot-horizontal-37724-0,69.75%,85.46MiB / 11.68GiB,0.71%[K
+recopilot-horizontal-37724-1,66.09%,89.39MiB / 11.68GiB,0.75%[K
+pensive_haibt,14.95%,26.79MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,30.70%,93.81MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,36.10%,142.7MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,5.42%,4.141MiB / 11.68GiB,0.03%[K
+recopilot-horizontal-37724-0,69.75%,85.46MiB / 11.68GiB,0.71%[K
+recopilot-horizontal-37724-1,66.09%,89.39MiB / 11.68GiB,0.75%[K
+pensive_haibt,14.95%,26.79MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.73%,93.68MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.11%,140.4MiB / 11.68GiB,1.17%[K
+recopilot-local-qa-redis-1,4.98%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.44%,85.62MiB / 11.68GiB,0.72%[K
+recopilot-horizontal-37724-1,51.56%,91.14MiB / 11.68GiB,0.76%[K
+pensive_haibt,13.76%,26.6MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.73%,93.68MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.11%,140.4MiB / 11.68GiB,1.17%[K
+recopilot-local-qa-redis-1,4.98%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.44%,85.62MiB / 11.68GiB,0.72%[K
+recopilot-horizontal-37724-1,51.56%,91.14MiB / 11.68GiB,0.76%[K
+pensive_haibt,13.76%,26.6MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.10%,93.93MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,33.73%,140.6MiB / 11.68GiB,1.18%[K
+recopilot-local-qa-redis-1,4.90%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.70%,85.77MiB / 11.68GiB,0.72%[K
+recopilot-horizontal-37724-1,47.88%,91.67MiB / 11.68GiB,0.77%[K
+pensive_haibt,13.52%,26.53MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.10%,93.93MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,33.73%,140.6MiB / 11.68GiB,1.18%[K
+recopilot-local-qa-redis-1,4.90%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.70%,85.77MiB / 11.68GiB,0.72%[K
+recopilot-horizontal-37724-1,47.88%,91.67MiB / 11.68GiB,0.77%[K
+pensive_haibt,13.52%,26.53MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.95%,94.18MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,38.90%,141MiB / 11.68GiB,1.18%[K
+recopilot-local-qa-redis-1,5.14%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,52.02%,85.68MiB / 11.68GiB,0.72%[K
+recopilot-horizontal-37724-1,52.45%,91.7MiB / 11.68GiB,0.77%[K
+pensive_haibt,14.30%,26.76MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.95%,94.18MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,38.90%,141MiB / 11.68GiB,1.18%[K
+recopilot-local-qa-redis-1,5.14%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,52.02%,85.68MiB / 11.68GiB,0.72%[K
+recopilot-horizontal-37724-1,52.45%,91.7MiB / 11.68GiB,0.77%[K
+pensive_haibt,14.30%,26.76MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.04%,94.22MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,32.14%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.58%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.57%,89.2MiB / 11.68GiB,0.75%[K
+recopilot-horizontal-37724-1,44.21%,91.95MiB / 11.68GiB,0.77%[K
+pensive_haibt,12.85%,27.22MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.04%,94.22MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,32.14%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.58%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.57%,89.2MiB / 11.68GiB,0.75%[K
+recopilot-horizontal-37724-1,44.21%,91.95MiB / 11.68GiB,0.77%[K
+pensive_haibt,12.85%,27.22MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.50%,94.46MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,39.57%,142.4MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.95%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.31%,89.05MiB / 11.68GiB,0.74%[K
+recopilot-horizontal-37724-1,45.98%,91.66MiB / 11.68GiB,0.77%[K
+pensive_haibt,13.98%,27.2MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.50%,94.46MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,39.57%,142.4MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.95%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.31%,89.05MiB / 11.68GiB,0.74%[K
+recopilot-horizontal-37724-1,45.98%,91.66MiB / 11.68GiB,0.77%[K
+pensive_haibt,13.98%,27.2MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.90%,94.32MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,33.94%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.89%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,56.36%,89.71MiB / 11.68GiB,0.75%[K
+recopilot-horizontal-37724-1,51.61%,92.66MiB / 11.68GiB,0.77%[K
+pensive_haibt,13.87%,27.19MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.90%,94.32MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,33.94%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.89%,4.379MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,56.36%,89.71MiB / 11.68GiB,0.75%[K
+recopilot-horizontal-37724-1,51.61%,92.66MiB / 11.68GiB,0.77%[K
+pensive_haibt,13.87%,27.19MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.88%,94.11MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,40.50%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,5.53%,5.82MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,47.10%,91.27MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,45.73%,93.96MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.33%,27.2MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.88%,94.11MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,40.50%,142.8MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,5.53%,5.82MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,47.10%,91.27MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,45.73%,93.96MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.33%,27.2MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.14%,94.55MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,32.09%,142.5MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.69%,4.734MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.49%,91.97MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.29%,94.09MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.34%,27.47MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.14%,94.55MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,32.09%,142.5MiB / 11.68GiB,1.19%[K
+recopilot-local-qa-redis-1,4.69%,4.734MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.49%,91.97MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.29%,94.09MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.34%,27.47MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.81%,93.74MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,41.07%,144.7MiB / 11.68GiB,1.21%[K
+recopilot-local-qa-redis-1,5.20%,4.863MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.37%,91.29MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,53.11%,94.27MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.89%,27.54MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.81%,93.74MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,41.07%,144.7MiB / 11.68GiB,1.21%[K
+recopilot-local-qa-redis-1,5.20%,4.863MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.37%,91.29MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,53.11%,94.27MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.89%,27.54MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.05%,94.22MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,31.58%,144.9MiB / 11.68GiB,1.21%[K
+recopilot-local-qa-redis-1,4.60%,4.863MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.66%,91.1MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,44.12%,94.3MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.34%,27.34MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,25.05%,94.22MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,31.58%,144.9MiB / 11.68GiB,1.21%[K
+recopilot-local-qa-redis-1,4.60%,4.863MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.66%,91.1MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,44.12%,94.3MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.34%,27.34MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,24.95%,94.24MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,37.41%,145.6MiB / 11.68GiB,1.22%[K
+recopilot-local-qa-redis-1,4.74%,4.961MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,41.99%,91.61MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,42.33%,93.66MiB / 11.68GiB,0.78%[K
+pensive_haibt,13.23%,27.1MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,24.95%,94.24MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,37.41%,145.6MiB / 11.68GiB,1.22%[K
+recopilot-local-qa-redis-1,4.74%,4.961MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,41.99%,91.61MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,42.33%,93.66MiB / 11.68GiB,0.78%[K
+pensive_haibt,13.23%,27.1MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,28.05%,94.07MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,34.89%,145.1MiB / 11.68GiB,1.21%[K
+recopilot-local-qa-redis-1,5.25%,5.449MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,54.36%,92.38MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,51.46%,94.2MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.51%,26.88MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,28.05%,94.07MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,34.89%,145.1MiB / 11.68GiB,1.21%[K
+recopilot-local-qa-redis-1,5.25%,5.449MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,54.36%,92.38MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,51.46%,94.2MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.51%,26.88MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.41%,93.92MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,38.52%,147.3MiB / 11.68GiB,1.23%[K
+recopilot-local-qa-redis-1,4.91%,5.938MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,45.61%,92.24MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,42.83%,94.02MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.99%,26.87MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,26.41%,93.92MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,38.52%,147.3MiB / 11.68GiB,1.23%[K
+recopilot-local-qa-redis-1,4.91%,5.938MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,45.61%,92.24MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,42.83%,94.02MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.99%,26.87MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,47.67%,94.06MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,32.57%,149MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.70%,5.207MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.34%,92.3MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.02%,94.5MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.38%,27.11MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,47.67%,94.06MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,32.57%,149MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.70%,5.207MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.34%,92.3MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.02%,94.5MiB / 11.68GiB,0.79%[K
+pensive_haibt,13.38%,27.11MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.73%,93.77MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.34%,149.3MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.92%,4.719MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,49.03%,92.53MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.02%,94.5MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.31%,27.11MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.73%,93.77MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.34%,149.3MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.92%,4.719MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,49.03%,92.53MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.34%,94.91MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.31%,27.11MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.73%,93.77MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.34%,149.3MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.92%,4.719MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,49.03%,92.53MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.34%,94.91MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.31%,27.11MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,57.20%,93.5MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,32.67%,149.2MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.67%,4.719MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.86%,92.55MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,47.21%,95.44MiB / 11.68GiB,0.80%[K
+pensive_haibt,13.46%,27.85MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,57.20%,93.5MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,32.67%,149.2MiB / 11.68GiB,1.25%[K
+recopilot-local-qa-redis-1,4.67%,4.719MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.86%,92.55MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,47.21%,95.44MiB / 11.68GiB,0.80%[K
+pensive_haibt,13.46%,27.85MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.94%,93.43MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.56%,151.6MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.76%,4.859MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.91%,92.37MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.08%,95.41MiB / 11.68GiB,0.80%[K
+pensive_haibt,13.87%,27.03MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.94%,93.43MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.56%,151.6MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.76%,4.859MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.91%,92.37MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.08%,95.41MiB / 11.68GiB,0.80%[K
+pensive_haibt,13.87%,27.03MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.69%,93.42MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,35.64%,150.6MiB / 11.68GiB,1.26%[K
+recopilot-local-qa-redis-1,4.97%,4.852MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.67%,92.6MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.14%,95.36MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.21%,27.48MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.69%,93.42MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,35.64%,150.6MiB / 11.68GiB,1.26%[K
+recopilot-local-qa-redis-1,4.97%,4.852MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.67%,92.6MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.14%,95.36MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.21%,27.48MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,89.83%,93.46MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,43.76%,151.7MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,5.81%,4.867MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,55.75%,92.29MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,52.48%,95.07MiB / 11.68GiB,0.79%[K
+pensive_haibt,16.13%,27.71MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,89.83%,93.46MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,43.76%,151.7MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,5.81%,4.867MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,55.75%,92.29MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,52.48%,95.07MiB / 11.68GiB,0.79%[K
+pensive_haibt,16.13%,27.71MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,70.74%,92.95MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.24%,151.4MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,5.07%,5.102MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,45.36%,92.18MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.26%,95.41MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.42%,27.48MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,70.74%,92.95MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.24%,151.4MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,5.07%,5.102MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,45.36%,92.18MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.26%,95.41MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.42%,27.48MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.78%,92.6MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.81%,151.7MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.92%,5.582MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,46.83%,92.34MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.81%,95.11MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.61%,27.46MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.78%,92.6MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.81%,151.7MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.92%,5.582MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,46.83%,92.34MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.81%,95.11MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.61%,27.46MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,63.65%,93.03MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.48%,151.8MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.96%,5.34MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.11%,92.87MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,45.76%,95.68MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.12%,27.48MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,63.65%,93.03MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.48%,151.8MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.96%,5.34MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.11%,92.87MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,45.76%,95.68MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.12%,27.48MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,55.01%,93.04MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.17%,151.5MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,5.08%,5.098MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.10%,92.58MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.65%,96.34MiB / 11.68GiB,0.81%[K
+pensive_haibt,13.78%,27.7MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,55.01%,93.04MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.17%,151.5MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,5.08%,5.098MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.10%,92.58MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,45.65%,96.34MiB / 11.68GiB,0.81%[K
+pensive_haibt,13.78%,27.7MiB / 11.68GiB,0.23%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,63.19%,93.27MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.43%,151.5MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.73%,5.344MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,43.86%,92.7MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,43.07%,96.88MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.36%,28.75MiB / 11.68GiB,0.24%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,63.19%,93.27MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.43%,151.5MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.73%,5.344MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,43.86%,92.7MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,43.07%,96.88MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.36%,28.75MiB / 11.68GiB,0.24%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.18%,92.33MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.10%,152.5MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.98%,5.348MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.44%,92.43MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.00%,96.28MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.60%,32.62MiB / 11.68GiB,0.27%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.18%,92.33MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,40.10%,152.5MiB / 11.68GiB,1.27%[K
+recopilot-local-qa-redis-1,4.98%,5.348MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.44%,92.43MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.00%,96.28MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.60%,32.62MiB / 11.68GiB,0.27%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,68.39%,91.82MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,35.14%,156.5MiB / 11.68GiB,1.31%[K
+recopilot-local-qa-redis-1,5.03%,4.863MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.41%,92.61MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.63%,96.59MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.03%,35.86MiB / 11.68GiB,0.30%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,68.39%,91.82MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,35.14%,156.5MiB / 11.68GiB,1.31%[K
+recopilot-local-qa-redis-1,5.03%,4.863MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.41%,92.61MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.63%,96.59MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.03%,35.86MiB / 11.68GiB,0.30%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,76.10%,92.19MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,41.57%,156.1MiB / 11.68GiB,1.31%[K
+recopilot-local-qa-redis-1,5.17%,5.348MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,47.56%,92.75MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,47.03%,95.55MiB / 11.68GiB,0.80%[K
+pensive_haibt,15.47%,36.38MiB / 11.68GiB,0.30%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,76.10%,92.19MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,41.57%,156.1MiB / 11.68GiB,1.31%[K
+recopilot-local-qa-redis-1,5.17%,5.348MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,47.56%,92.75MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,47.03%,95.55MiB / 11.68GiB,0.80%[K
+pensive_haibt,15.47%,36.38MiB / 11.68GiB,0.30%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,76.76%,92.1MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.27%,158.1MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.84%,5.344MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.04%,92.7MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,49.05%,95.89MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.41%,37.9MiB / 11.68GiB,0.32%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,76.76%,92.1MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.27%,158.1MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.84%,5.344MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.04%,92.7MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,49.05%,95.89MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.41%,37.9MiB / 11.68GiB,0.32%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,47.04%,92.62MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,38.86%,158.2MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.92%,5.105MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.33%,93.04MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,47.06%,95.89MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.31%,40.87MiB / 11.68GiB,0.34%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,47.04%,92.62MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,38.86%,158.2MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.92%,5.105MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.33%,93.04MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,47.06%,95.89MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.31%,40.87MiB / 11.68GiB,0.34%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,49.82%,92.03MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.15%,157.8MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.93%,5.344MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,43.38%,93.06MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,44.04%,95.71MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.08%,45.75MiB / 11.68GiB,0.38%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,49.82%,92.03MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.15%,157.8MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.93%,5.344MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,43.38%,93.06MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,44.04%,95.71MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.08%,45.75MiB / 11.68GiB,0.38%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.60%,92.12MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,48.75%,163.2MiB / 11.68GiB,1.36%[K
+recopilot-local-qa-redis-1,5.69%,5.102MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,52.50%,92.67MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,50.99%,95.54MiB / 11.68GiB,0.80%[K
+pensive_haibt,16.66%,50.53MiB / 11.68GiB,0.42%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.60%,92.12MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,48.75%,163.2MiB / 11.68GiB,1.36%[K
+recopilot-local-qa-redis-1,5.69%,5.102MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,52.50%,92.67MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,50.99%,95.54MiB / 11.68GiB,0.80%[K
+pensive_haibt,16.66%,50.53MiB / 11.68GiB,0.42%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,56.75%,92.37MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,35.07%,158.1MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,5.26%,5.352MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.95%,93.03MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,47.91%,96.12MiB / 11.68GiB,0.80%[K
+pensive_haibt,15.94%,56.27MiB / 11.68GiB,0.47%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,56.75%,92.37MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,35.07%,158.1MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,5.26%,5.352MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.95%,93.03MiB / 11.68GiB,0.78%[K
+recopilot-horizontal-37724-1,47.91%,96.12MiB / 11.68GiB,0.80%[K
+pensive_haibt,15.94%,56.27MiB / 11.68GiB,0.47%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,55.15%,92.82MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.56%,158.7MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,5.33%,5.109MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.47%,92.66MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,50.88%,96.51MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.88%,58.95MiB / 11.68GiB,0.49%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,55.15%,92.82MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.56%,158.7MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,5.33%,5.109MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.47%,92.66MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,50.88%,96.51MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.88%,58.95MiB / 11.68GiB,0.49%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,72.42%,92.88MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.87%,158.6MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.96%,5.105MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.24%,92.62MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,48.54%,96.56MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.03%,60.68MiB / 11.68GiB,0.51%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,72.42%,92.88MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.87%,158.6MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.96%,5.105MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.24%,92.62MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,48.54%,96.56MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.03%,60.68MiB / 11.68GiB,0.51%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,80.67%,93.45MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,43.29%,158.7MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,5.61%,5.105MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,52.10%,92.37MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,54.00%,96.66MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.18%,60.54MiB / 11.68GiB,0.51%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,80.67%,93.45MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,43.29%,158.7MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,5.61%,5.105MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,52.10%,92.37MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,54.00%,96.66MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.18%,60.54MiB / 11.68GiB,0.51%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.60%,93.54MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.69%,158.6MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.89%,4.609MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.11%,92.66MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.26%,96.54MiB / 11.68GiB,0.81%[K
+pensive_haibt,16.92%,26.55MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.60%,93.54MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.69%,158.6MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.89%,4.609MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,44.11%,92.66MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.26%,96.54MiB / 11.68GiB,0.81%[K
+pensive_haibt,16.92%,26.55MiB / 11.68GiB,0.22%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,81.72%,93.31MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,49.51%,157.9MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,5.70%,5.332MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.46%,91.48MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,51.36%,95.76MiB / 11.68GiB,0.80%[K
+pensive_haibt,19.82%,29.46MiB / 11.68GiB,0.25%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,81.72%,93.31MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,49.51%,157.9MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,5.70%,5.332MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,50.46%,91.48MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,51.36%,95.76MiB / 11.68GiB,0.80%[K
+pensive_haibt,19.82%,29.46MiB / 11.68GiB,0.25%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,90.93%,93.89MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,39.51%,157.6MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,5.03%,5.082MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.66%,91.2MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,50.66%,95.02MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.66%,31.44MiB / 11.68GiB,0.26%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,90.93%,93.89MiB / 11.68GiB,0.79%[K
+recopilot-local-qa-postgres-1,39.51%,157.6MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,5.03%,5.082MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.66%,91.2MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,50.66%,95.02MiB / 11.68GiB,0.79%[K
+pensive_haibt,14.66%,31.44MiB / 11.68GiB,0.26%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.28%,93.26MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.80%,158.2MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.66%,5.09MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,45.68%,91.69MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.65%,95.04MiB / 11.68GiB,0.79%[K
+pensive_haibt,15.20%,33.49MiB / 11.68GiB,0.28%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.28%,93.26MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.80%,158.2MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.66%,5.09MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,45.68%,91.69MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.65%,95.04MiB / 11.68GiB,0.79%[K
+pensive_haibt,15.20%,33.49MiB / 11.68GiB,0.28%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,67.54%,92.73MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.30%,158MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.89%,5.098MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.75%,91.25MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,49.48%,94.82MiB / 11.68GiB,0.79%[K
+pensive_haibt,15.75%,39.86MiB / 11.68GiB,0.33%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,67.54%,92.73MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,34.30%,158MiB / 11.68GiB,1.32%[K
+recopilot-local-qa-redis-1,4.89%,5.098MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.75%,91.25MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,49.48%,94.82MiB / 11.68GiB,0.79%[K
+pensive_haibt,15.75%,39.86MiB / 11.68GiB,0.33%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.92%,92.21MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,39.44%,158.8MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.83%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.64%,91.33MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,45.34%,96.13MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.44%,39.53MiB / 11.68GiB,0.33%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,75.92%,92.21MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,39.44%,158.8MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.83%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.64%,91.33MiB / 11.68GiB,0.76%[K
+recopilot-horizontal-37724-1,45.34%,96.13MiB / 11.68GiB,0.80%[K
+pensive_haibt,14.44%,39.53MiB / 11.68GiB,0.33%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,73.86%,92.42MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,32.31%,159MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.66%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,49.71%,91.58MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.20%,96.1MiB / 11.68GiB,0.80%[K
+pensive_haibt,13.97%,40.91MiB / 11.68GiB,0.34%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,73.86%,92.42MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,32.31%,159MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.66%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,49.71%,91.58MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.20%,96.1MiB / 11.68GiB,0.80%[K
+pensive_haibt,13.97%,40.91MiB / 11.68GiB,0.34%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,58.19%,92.9MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.57%,159.6MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.98%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.32%,91.97MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.45%,96.34MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.13%,41.26MiB / 11.68GiB,0.35%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,58.19%,92.9MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,39.57%,159.6MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.98%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,48.32%,91.97MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,44.45%,96.34MiB / 11.68GiB,0.81%[K
+pensive_haibt,14.13%,41.26MiB / 11.68GiB,0.35%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.26%,92.88MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.45%,158.7MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.86%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.81%,92.05MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,48.58%,96.99MiB / 11.68GiB,0.81%[K
+pensive_haibt,16.05%,43.83MiB / 11.68GiB,0.37%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,74.26%,92.88MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,33.45%,158.7MiB / 11.68GiB,1.33%[K
+recopilot-local-qa-redis-1,4.86%,4.855MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,46.81%,92.05MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,48.58%,96.99MiB / 11.68GiB,0.81%[K
+pensive_haibt,16.05%,43.83MiB / 11.68GiB,0.37%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.87%,92.8MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.37%,175.1MiB / 11.68GiB,1.46%[K
+recopilot-local-qa-redis-1,4.64%,5.582MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,50.34%,91.87MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.57%,96.69MiB / 11.68GiB,0.81%[K
+pensive_haibt,16.07%,48.49MiB / 11.68GiB,0.41%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,69.87%,92.8MiB / 11.68GiB,0.78%[K
+recopilot-local-qa-postgres-1,40.37%,175.1MiB / 11.68GiB,1.46%[K
+recopilot-local-qa-redis-1,4.64%,5.582MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,50.34%,91.87MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,46.57%,96.69MiB / 11.68GiB,0.81%[K
+pensive_haibt,16.07%,48.49MiB / 11.68GiB,0.41%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,77.14%,92.55MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.67%,166.8MiB / 11.68GiB,1.39%[K
+recopilot-local-qa-redis-1,4.93%,5.59MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,48.17%,92.11MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,47.00%,96.64MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.42%,54.51MiB / 11.68GiB,0.46%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,77.14%,92.55MiB / 11.68GiB,0.77%[K
+recopilot-local-qa-postgres-1,34.67%,166.8MiB / 11.68GiB,1.39%[K
+recopilot-local-qa-redis-1,4.93%,5.59MiB / 11.68GiB,0.05%[K
+recopilot-horizontal-37724-0,48.17%,92.11MiB / 11.68GiB,0.77%[K
+recopilot-horizontal-37724-1,47.00%,96.64MiB / 11.68GiB,0.81%[K
+pensive_haibt,15.42%,54.51MiB / 11.68GiB,0.46%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,57.46%,90.8MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,25.37%,173.4MiB / 11.68GiB,1.45%[K
+recopilot-local-qa-redis-1,3.43%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-0,34.50%,89.83MiB / 11.68GiB,0.75%[K
+recopilot-horizontal-37724-1,37.01%,94.37MiB / 11.68GiB,0.79%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,57.46%,90.8MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,25.37%,173.4MiB / 11.68GiB,1.45%[K
+recopilot-local-qa-redis-1,3.43%,4.383MiB / 11.68GiB,0.04%[K
+recopilot-horizontal-37724-1,37.01%,94.37MiB / 11.68GiB,0.79%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,17.80%,90.59MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,29.65%,126.9MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.40%,4.141MiB / 11.68GiB,0.03%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,17.80%,90.59MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,29.65%,126.9MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.40%,4.141MiB / 11.68GiB,0.03%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,38.74%,90.84MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,126.9MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.46%,4.141MiB / 11.68GiB,0.03%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,38.74%,90.84MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,126.9MiB / 11.68GiB,1.06%[K
+recopilot-local-qa-redis-1,0.46%,4.141MiB / 11.68GiB,0.03%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,29.29%,90.84MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.44%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.46%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,29.29%,90.84MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.44%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.46%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,32.17%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.01%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.52%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,32.17%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.01%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.52%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,14.94%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.27%,127.5MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.51%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,14.94%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.27%,127.5MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.51%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.13%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.13%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,127.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.28%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,6.11%,127.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.28%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,6.11%,127.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,127.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.52%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,127.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.52%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.07%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.20%,127.9MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.07%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.20%,127.9MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.42%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.12%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.03%,127.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.12%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.03%,127.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.09%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,6.21%,128.3MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.51%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.09%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,6.21%,128.3MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.51%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,128.3MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.45%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,128.3MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.45%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.55%,128.9MiB / 11.68GiB,1.08%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.55%,128.9MiB / 11.68GiB,1.08%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.14%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.40%,129MiB / 11.68GiB,1.08%[K
+recopilot-local-qa-redis-1,0.50%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.14%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.40%,129MiB / 11.68GiB,1.08%[K
+recopilot-local-qa-redis-1,0.50%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.15%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.43%,128.5MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.15%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.43%,128.5MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.09%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,128.5MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.09%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,128.5MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.09%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.27%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.11%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.27%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.41%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.11%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.27%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.41%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.11%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.11%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.02%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.47%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.38%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.38%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.44%,4.391MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.39%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.69%,4.402MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,0.39%,128.4MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.69%,4.402MiB / 11.68GiB,0.04%[K
+[K
+[J[Hrecopilot-local-qa-redis-rest-1,0.08%,91.09MiB / 11.68GiB,0.76%[K
+recopilot-local-qa-postgres-1,5.65%,128.6MiB / 11.68GiB,1.07%[K
+recopilot-local-qa-redis-1,0.46%,4.398MiB / 11.68GiB,0.04%[K
+[K

@@ -1,0 +1,337 @@
+{
+  "created_at": "2026-12-05T15:21:19.413Z",
+  "target": "POST /api/v1/recommendations using Docker PostgreSQL and Redis REST; same warm context; one request per offered client at each stage",
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "win32",
+    "cpu_count": 20,
+    "total_memory_bytes": 16890322944,
+    "free_memory_before_bytes": 2885738496,
+    "postgres": "Docker PostgreSQL 16",
+    "redis": "Docker Redis 7 via Serverless Redis HTTP proxy",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "docker_network": "recopilot-local-qa_default",
+    "docker_backlog_sysctl_tuned": true,
+    "k6_source_port_range": null,
+    "server_port": 3155,
+    "http_listen_backlog": 65535,
+    "postgres_pool_max": 50,
+    "recommendation_max_in_flight": 50,
+    "recommendation_max_waiting": 5000,
+    "recommendation_queue_timeout_ms": 30000,
+    "request_logging": false,
+    "diagnostic_log_interception": true,
+    "rate_limit": "600 requests/minute per API key; rotated across test-only keys",
+    "free_memory_after_bytes": 2553208832
+  },
+  "load_model": {
+    "driver": "Docker Node HTTP",
+    "server_driver": "Docker Node app on shared QA bridge network",
+    "requested_concurrency_levels": [
+      100,
+      1000,
+      5000
+    ],
+    "requests_per_level": "equal to requested concurrency; one request per offered client",
+    "client_socket_cap": 10000,
+    "client_socket_cap_reason": "Configured load-generator maxSockets=10000; levels above this are queued in the client and are not simultaneous server sockets",
+    "stage_deadline_ms": 180000,
+    "generator_rss_abort_bytes": 838860800
+  },
+  "database": {
+    "name": "recopilot_load_1796484079413",
+    "seed": {
+      "store": "loadtest-store",
+      "products": "162",
+      "events": "198",
+      "profiles": "17",
+      "model_version": "uci-v1"
+    },
+    "rows_after_stages": [
+      {
+        "concurrency": 100,
+        "recommendations": 102
+      },
+      {
+        "concurrency": 1000,
+        "recommendations": 1102
+      },
+      {
+        "concurrency": 5000,
+        "recommendations": 6102
+      }
+    ],
+    "dropped_after_test": true
+  },
+  "warmup": {
+    "first_status": 200,
+    "first_cache_hit": false,
+    "second_status": 200,
+    "second_cache_hit": true
+  },
+  "stages": [
+    {
+      "requested_concurrency": 100,
+      "requests_attempted": 100,
+      "requests_completed": 100,
+      "responses_2xx": 100,
+      "responses_4xx": 0,
+      "responses_5xx": 0,
+      "admission_rejections": 0,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "NOT_TRIGGERED",
+      "accepted_request_percent": 100,
+      "http_status_counts": {
+        "200": 100
+      },
+      "client_errors": 0,
+      "client_error_counts": {},
+      "cache_hits": null,
+      "elapsed_seconds": 0.951,
+      "throughput_rps": 105.14,
+      "successful_throughput_rps": 105.14,
+      "latency_ms": {
+        "p50": 287.79,
+        "p95": 377.55,
+        "p99": 381.05,
+        "max": 381.31
+      },
+      "successful_latency_ms": {
+        "p50": 287.79,
+        "p95": 377.55,
+        "p99": 381.05,
+        "max": 381.31
+      },
+      "peak_client_sockets": 100,
+      "client_socket_cap": null,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 68272128,
+      "free_memory_after_bytes": 2826481664,
+      "cache_mode": "warm recommendation result with bounded server-side admission queue",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "PASS",
+      "status": "PASS",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true,
+      "generator_shards": 1,
+      "generator_vus_per_shard": [
+        100
+      ],
+      "responses_200": 100,
+      "other_http_responses": 0,
+      "http_200_percentage": 100
+    },
+    {
+      "requested_concurrency": 1000,
+      "requests_attempted": 1000,
+      "requests_completed": 1000,
+      "responses_2xx": 1000,
+      "responses_4xx": 0,
+      "responses_5xx": 0,
+      "admission_rejections": 0,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "NOT_TRIGGERED",
+      "accepted_request_percent": 100,
+      "http_status_counts": {
+        "200": 1000
+      },
+      "client_errors": 0,
+      "client_error_counts": {},
+      "cache_hits": null,
+      "elapsed_seconds": 2.441,
+      "throughput_rps": 409.61,
+      "successful_throughput_rps": 409.61,
+      "latency_ms": {
+        "p50": 1087.37,
+        "p95": 1621.39,
+        "p99": 1655.44,
+        "max": 1668.77
+      },
+      "successful_latency_ms": {
+        "p50": 1087.37,
+        "p95": 1621.39,
+        "p99": 1655.44,
+        "max": 1668.77
+      },
+      "peak_client_sockets": 1000,
+      "client_socket_cap": null,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 92512256,
+      "free_memory_after_bytes": 2836844544,
+      "cache_mode": "warm recommendation result with bounded server-side admission queue",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "PASS",
+      "status": "PASS",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true,
+      "generator_shards": 1,
+      "generator_vus_per_shard": [
+        1000
+      ],
+      "responses_200": 1000,
+      "other_http_responses": 0,
+      "http_200_percentage": 100
+    },
+    {
+      "requested_concurrency": 5000,
+      "requests_attempted": 5000,
+      "requests_completed": 5000,
+      "responses_2xx": 5000,
+      "responses_4xx": 0,
+      "responses_5xx": 0,
+      "admission_rejections": 0,
+      "bad_admission_responses": 0,
+      "admission_policy_status": "NOT_TRIGGERED",
+      "accepted_request_percent": 100,
+      "http_status_counts": {
+        "200": 5000
+      },
+      "client_errors": 0,
+      "client_error_counts": {},
+      "cache_hits": null,
+      "elapsed_seconds": 6.799,
+      "throughput_rps": 735.45,
+      "successful_throughput_rps": 735.45,
+      "latency_ms": {
+        "p50": 3355.77,
+        "p95": 5482.66,
+        "p99": 5662.01,
+        "max": 5691.64
+      },
+      "successful_latency_ms": {
+        "p50": 3355.77,
+        "p95": 5482.66,
+        "p99": 5662.01,
+        "max": 5691.64
+      },
+      "peak_client_sockets": 5000,
+      "client_socket_cap": null,
+      "peak_queued_requests": 0,
+      "peak_generator_rss_bytes": 181514240,
+      "free_memory_after_bytes": 2577477632,
+      "cache_mode": "warm recommendation result with bounded server-side admission queue",
+      "true_simultaneous_socket_stage": true,
+      "offered_load_status": "PASS",
+      "status": "PASS",
+      "abort_reason": null,
+      "all_scheduled_calls_settled": true,
+      "generator_shards": 1,
+      "generator_vus_per_shard": [
+        5000
+      ],
+      "responses_200": 5000,
+      "other_http_responses": 0,
+      "http_200_percentage": 100
+    }
+  ],
+  "recovery_checks": [
+    {
+      "after_concurrency": 100,
+      "api_health": true
+    },
+    {
+      "after_concurrency": 1000,
+      "api_health": true
+    },
+    {
+      "after_concurrency": 5000,
+      "api_health": true
+    }
+  ],
+  "server_log": "load_capacity_pool50_dynamic_default_server.log",
+  "limitations": [],
+  "dependency_metrics": {
+    "postgres.pool_acquire.CONNECT": {
+      "count": 12218,
+      "total_ms": 6890.05,
+      "mean_ms": 0.564,
+      "p50_ms": 0.008,
+      "p95_ms": 0.02,
+      "p99_ms": 0.058,
+      "max_ms": 301.56,
+      "max_pool_waiting": 1
+    },
+    "postgres.client_query.CREATE": {
+      "count": 1,
+      "total_ms": 2.21,
+      "mean_ms": 2.207,
+      "p50_ms": 2.207,
+      "p95_ms": 2.207,
+      "p99_ms": 2.207,
+      "max_ms": 2.207,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.SELECT": {
+      "count": 6115,
+      "total_ms": 80386.54,
+      "mean_ms": 13.146,
+      "p50_ms": 12.036,
+      "p95_ms": 23.39,
+      "p99_ms": 45.599,
+      "max_ms": 61.722,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.INCR": {
+      "count": 6102,
+      "total_ms": 164202.9,
+      "mean_ms": 26.91,
+      "p50_ms": 25.966,
+      "p95_ms": 41.045,
+      "p99_ms": 62.423,
+      "max_ms": 190.752,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.EXPIRE": {
+      "count": 12,
+      "total_ms": 390.97,
+      "mean_ms": 32.581,
+      "p50_ms": 24.749,
+      "p95_ms": 74.399,
+      "p99_ms": 74.399,
+      "max_ms": 74.399,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.GET": {
+      "count": 1,
+      "total_ms": 2.77,
+      "mean_ms": 2.772,
+      "p50_ms": 2.772,
+      "p95_ms": 2.772,
+      "p99_ms": 2.772,
+      "max_ms": 2.772,
+      "max_pool_waiting": 0
+    },
+    "redis_rest.SET": {
+      "count": 1,
+      "total_ms": 3.26,
+      "mean_ms": 3.257,
+      "p50_ms": 3.257,
+      "p95_ms": 3.257,
+      "p99_ms": 3.257,
+      "max_ms": 3.257,
+      "max_pool_waiting": 0
+    },
+    "postgres.client_query.INSERT": {
+      "count": 6102,
+      "total_ms": 89304.9,
+      "mean_ms": 14.635,
+      "p50_ms": 14.11,
+      "p95_ms": 25.688,
+      "p99_ms": 33.7,
+      "max_ms": 62.85,
+      "max_pool_waiting": 0
+    },
+    "http_server_sockets": {
+      "accepted": 6103,
+      "closed": 6102,
+      "open": 1,
+      "peak_open": 5001
+    },
+    "postgres_pool_waiters": {
+      "peak": 2,
+      "observations": 36654
+    }
+  },
+  "dependency_metrics_source": "last_periodic_snapshot",
+  "overall": "PASS"
+}

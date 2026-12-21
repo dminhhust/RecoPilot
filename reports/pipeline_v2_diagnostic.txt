@@ -1,0 +1,1 @@
+{'popularity': 0.066435, 'content': 0.121114, 'collaborative': 0.259969, 'basket': 0.287046, 'repeat': 0.177, 'cf_content_hybrid': 0.312126, 'hybrid_balanced': 0.31019, 'hybrid_repeat': 0.31019, 'hybrid_discovery': 0.31019, 'hybrid_behavior': 0.301737, 'hybrid_content': 0.285735, 'random': 0.047598}

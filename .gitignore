@@ -1,0 +1,12 @@
+node_modules/
+.netlify/
+.env
+*.db
+*.sqlite
+*.db-shm
+*.db-wal
+__pycache__/
+.pytest_cache/
+data/raw/*.zip
+data/raw/*.xlsx
+data/processed/full_uci_seed.json

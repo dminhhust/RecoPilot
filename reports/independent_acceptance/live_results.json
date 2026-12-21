@@ -1,0 +1,1139 @@
+{
+  "checks": [
+    {
+      "criterion": "Merchant login and dashboard",
+      "status": "PASS",
+      "detail": {
+        "store_id": "uci-demo-store"
+      }
+    },
+    {
+      "criterion": "Merchant creates and switches stores in UI",
+      "status": "PASS",
+      "detail": {
+        "secondary_store_id": "4342edc8-5d67-4f01-b9a5-751941da3fe3",
+        "switch_ok": true,
+        "return_ok": true
+      }
+    },
+    {
+      "criterion": "Merchant category and product CRUD",
+      "status": "PASS",
+      "detail": {
+        "created": [
+          "audit-eligible-a",
+          "audit-eligible-b",
+          "audit-hidden",
+          "audit-oos"
+        ]
+      }
+    },
+    {
+      "criterion": "Widget and experiment setup",
+      "status": "PASS",
+      "detail": {
+        "widget_id": "a7c67dad-f376-45f1-88f8-4c3ca51ecfba",
+        "experiment_id": "8b62e82b-dc89-498a-adae-9d4d5ac14239"
+      }
+    },
+    {
+      "criterion": "Public/server API key read scope",
+      "status": "PASS",
+      "detail": {
+        "public_products_status": 403,
+        "server_products_status": 200,
+        "server_product_count": 100
+      }
+    },
+    {
+      "criterion": "Recommendation category, stock, hidden, cache invalidation, and experiment filters",
+      "status": "PASS",
+      "detail": {
+        "returned_ids": [
+          "6ad8a7b1-7e45-408e-9d2e-6c1560452dbb",
+          "8653ddb0-1379-495f-a788-8b4a2f83f8db"
+        ],
+        "allowed_ids": [
+          "6ad8a7b1-7e45-408e-9d2e-6c1560452dbb",
+          "8653ddb0-1379-495f-a788-8b4a2f83f8db"
+        ],
+        "variant_1": "B",
+        "variant_2": "B",
+        "stable": true,
+        "cache_hit_second": true,
+        "stock_change_invalidated_cache": true
+      }
+    },
+    {
+      "criterion": "Warm recommendation latency sample (30 local requests)",
+      "status": "PASS",
+      "detail": {
+        "p50_ms": 16.2,
+        "p95_ms": 17.88,
+        "max_ms": 20.61,
+        "note": "Single-process local SQLite sample; not production load testing"
+      }
+    },
+    {
+      "criterion": "Consent actor authorization",
+      "status": "PASS",
+      "detail": {
+        "owner_consent_status": 403,
+        "owner_consent_was_accepted": false
+      }
+    },
+    {
+      "criterion": "Purchase event requires trusted server or merchant actor",
+      "status": "PASS",
+      "detail": {
+        "public_purchase_without_click_status": 403,
+        "trusted_server_purchase_status": 201,
+        "public_response": {
+          "error": {
+            "message": "Server key required for purchase events",
+            "status": 403
+          }
+        },
+        "server_response": {
+          "accepted": true,
+          "click_id": null
+        }
+      }
+    },
+    {
+      "criterion": "Analytics dashboard and CSV export",
+      "status": "PASS",
+      "detail": {
+        "download": "analytics.csv"
+      }
+    },
+    {
+      "criterion": "Customer can browse without consent and tracking remains off",
+      "status": "PASS",
+      "detail": {
+        "events_before": 199,
+        "events_after": 199,
+        "details_visible": true
+      }
+    },
+    {
+      "criterion": "Customer consent, search, detail, current-product exclusion, cart, recommendation click, and checkout",
+      "status": "PASS",
+      "detail": {
+        "checkout_status": "Simulated order accepted \u00b7 21.75 GBP \u00b7 purchase attributed to a recommendation.",
+        "order_attributions": 1,
+        "detail_product": "Audit Heart Candle",
+        "recommended_click_product": "Audit Heart Mug",
+        "current_product_excluded": true
+      }
+    },
+    {
+      "criterion": "Analytics reflects the attributed browser checkout",
+      "status": "PASS",
+      "detail": {
+        "overview": {
+          "impressions": 6,
+          "clicks": 1,
+          "orders": 1,
+          "revenue": 21.75,
+          "ctr": 0.16666666666666666,
+          "conversion_rate": 1
+        },
+        "ui_contains_revenue": true,
+        "download": "analytics.csv"
+      }
+    },
+    {
+      "criterion": "Experiment results control",
+      "status": "PASS",
+      "detail": {
+        "panel_visible": true
+      }
+    },
+    {
+      "criterion": "Consent withdrawal recovers from transient API failure",
+      "status": "PASS",
+      "detail": {
+        "error_message": "Simulated transient failure",
+        "visitor_id_retained": true
+      }
+    },
+    {
+      "criterion": "Consent withdrawal copy and event retention",
+      "status": "PASS",
+      "detail": {
+        "storefront_message": "Tracking disabled. Previously saved activity remains until deleted in Customer privacy.",
+        "event_count_before_decline": 209,
+        "event_count_after_decline": 209,
+        "customer_consent_after_decline": 0,
+        "retained_activity": 10,
+        "customers_visible": 21
+      }
+    },
+    {
+      "criterion": "Customer data erasure through merchant UI",
+      "status": "PASS",
+      "detail": {
+        "profile_rows_remaining": 0,
+        "event_rows_remaining": 0,
+        "confirmation": [
+          "Confirm this operation?"
+        ]
+      }
+    },
+    {
+      "criterion": "Unattributed customer checkout wording",
+      "status": "PASS",
+      "detail": {
+        "checkout_status": "Simulated order accepted \u00b7 12.50 GBP \u00b7 purchase recorded without recommendation attribution."
+      }
+    },
+    {
+      "criterion": "Two test accounts and cross-tenant isolation",
+      "status": "PASS",
+      "detail": {
+        "register": 201,
+        "login": 200,
+        "create_store": 201,
+        "owner_one_to_two": 403,
+        "key_one_to_two": 403,
+        "owner_two_to_one": 403
+      }
+    },
+    {
+      "criterion": "Database integrity",
+      "status": "PASS",
+      "detail": {
+        "foreign_key_check": [],
+        "table_counts": {
+          "merchants": 2,
+          "users": 2,
+          "stores": 3,
+          "products": 166,
+          "customer_profiles": 21,
+          "interaction_events": 208,
+          "recommendations": 37,
+          "impressions": 6,
+          "clicks": 0,
+          "order_attributions": 0,
+          "experiments": 1
+        },
+        "event_types": [
+          [
+            "add_to_cart",
+            1
+          ],
+          [
+            "purchase",
+            200
+          ],
+          [
+            "recommendation_impression",
+            6
+          ],
+          [
+            "search",
+            1
+          ]
+        ],
+        "forged_consent_repro": false,
+        "untrusted_purchase_repro": false
+      }
+    }
+  ],
+  "api_timings": [
+    {
+      "method": "GET",
+      "path": "/stores",
+      "status": 200,
+      "duration_ms": 12.35
+    },
+    {
+      "method": "GET",
+      "path": "/categories",
+      "status": 200,
+      "duration_ms": 27.71
+    },
+    {
+      "method": "GET",
+      "path": "/products?search=Audit",
+      "status": 200,
+      "duration_ms": 7.76
+    },
+    {
+      "method": "GET",
+      "path": "/widgets",
+      "status": 200,
+      "duration_ms": 6.58
+    },
+    {
+      "method": "GET",
+      "path": "/experiments",
+      "status": 200,
+      "duration_ms": 8.08
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 403,
+      "duration_ms": 5.85
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 200,
+      "duration_ms": 6.01
+    },
+    {
+      "method": "POST",
+      "path": "/customers/consent",
+      "status": 200,
+      "duration_ms": 28.48
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 63.55
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.35
+    },
+    {
+      "method": "PATCH",
+      "path": "/products/8653ddb0-1379-495f-a788-8b4a2f83f8db",
+      "status": 200,
+      "duration_ms": 28.09
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 22.05
+    },
+    {
+      "method": "PATCH",
+      "path": "/products/8653ddb0-1379-495f-a788-8b4a2f83f8db",
+      "status": 200,
+      "duration_ms": 28.05
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 20.61
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.99
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.04
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.83
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.74
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 17.52
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.73
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.96
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.39
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.91
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.2
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.87
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.82
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.08
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 17.06
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.44
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.73
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 17.88
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.48
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.43
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.45
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.8
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.24
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.96
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.82
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.91
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 17.1
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.0
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 16.27
+    },
+    {
+      "method": "POST",
+      "path": "/recommendations",
+      "status": 200,
+      "duration_ms": 15.72
+    },
+    {
+      "method": "POST",
+      "path": "/customers/consent",
+      "status": 403,
+      "duration_ms": 4.34
+    },
+    {
+      "method": "POST",
+      "path": "/customers/consent",
+      "status": 200,
+      "duration_ms": 25.03
+    },
+    {
+      "method": "POST",
+      "path": "/events",
+      "status": 403,
+      "duration_ms": 6.45
+    },
+    {
+      "method": "POST",
+      "path": "/customers/consent",
+      "status": 200,
+      "duration_ms": 26.32
+    },
+    {
+      "method": "POST",
+      "path": "/events",
+      "status": 201,
+      "duration_ms": 17.08
+    },
+    {
+      "method": "GET",
+      "path": "/analytics",
+      "status": 200,
+      "duration_ms": 5.89
+    },
+    {
+      "method": "GET",
+      "path": "/customers",
+      "status": 200,
+      "duration_ms": 4.85
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "duration_ms": 78.02
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "duration_ms": 69.79
+    },
+    {
+      "method": "POST",
+      "path": "/stores",
+      "status": 201,
+      "duration_ms": 15.16
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 403,
+      "duration_ms": 4.12
+    },
+    {
+      "method": "GET",
+      "path": "/catalog",
+      "status": 403,
+      "duration_ms": 4.01
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 403,
+      "duration_ms": 4.16
+    }
+  ],
+  "network": [
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/auth/login",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/auth/me",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/stores",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/analytics?",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/stores",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/auth/me",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/stores",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/products",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/products",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/products",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/products",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/products?limit=50&offset=0&search=",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/categories",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/experiments",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/experiments",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/experiments",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/stores/uci-demo-store/api-keys",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/stores/uci-demo-store/api-keys",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/stores/uci-demo-store/api-keys",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/analytics?",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/analytics/export?",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/catalog?limit=50",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/recommendations",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/catalog?limit=50&search=heart",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/recommendations",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/customers/consent",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/recommendations",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/catalog?limit=50&search=heart",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/recommendations",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events/batch",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/demo/checkout",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/analytics?",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/analytics/export?",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/widgets",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/experiments",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/experiments/8b62e82b-dc89-498a-adae-9d4d5ac14239/results",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 503,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/customers/consent",
+      "expected_injected_failure": true
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/customers/consent",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/recommendations",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/customers",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "DELETE",
+      "url": "http://127.0.0.1:3129/api/v1/customers/c6733690-e4f1-47b5-8ad3-a59bc6c29c93",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/customers",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/customers/consent",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/recommendations",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "GET",
+      "url": "http://127.0.0.1:3129/api/v1/catalog?limit=50&search=heart",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/demo/checkout",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 201,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events",
+      "expected_injected_failure": false
+    },
+    {
+      "status": 200,
+      "method": "POST",
+      "url": "http://127.0.0.1:3129/api/v1/events/batch",
+      "expected_injected_failure": false
+    }
+  ],
+  "unexpected_network_errors": [],
+  "console_errors": [],
+  "expected_console_errors": [
+    "storefront: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "page_errors": [],
+  "request_failures": [],
+  "screenshots": [
+    "merchant_overview.png",
+    "merchant_stores.png",
+    "merchant_products.png",
+    "merchant_experiments.png",
+    "merchant_api_keys.png",
+    "merchant_analytics.png",
+    "customer_search_detail_cart.png",
+    "customer_checkout.png",
+    "merchant_analytics_after_checkout.png",
+    "merchant_experiment_results.png",
+    "merchant_privacy.png",
+    "customer_checkout_unattributed.png"
+  ]
+}

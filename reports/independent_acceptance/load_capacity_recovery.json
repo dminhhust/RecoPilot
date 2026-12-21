@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-05T12:41:13.2829257Z",
+  "postgres_ready": true,
+  "postgres_output": "/var/run/postgresql:5432 - accepting connections",
+  "redis_tcp_ping": "PONG",
+  "redis_rest_result": "PONG",
+  "remaining_load_databases": [],
+  "docker_services": [
+    {
+      "name": "recopilot-local-qa-postgres-1",
+      "state": "running",
+      "health": "healthy",
+      "ports": [
+        {
+          "URL": "0.0.0.0",
+          "TargetPort": 5432,
+          "PublishedPort": 55432,
+          "Protocol": "tcp"
+        },
+        {
+          "URL": "::",
+          "TargetPort": 5432,
+          "PublishedPort": 55432,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "name": "recopilot-local-qa-redis-1",
+      "state": "running",
+      "health": "",
+      "ports": [
+        {
+          "URL": "0.0.0.0",
+          "TargetPort": 6379,
+          "PublishedPort": 56379,
+          "Protocol": "tcp"
+        },
+        {
+          "URL": "::",
+          "TargetPort": 6379,
+          "PublishedPort": 56379,
+          "Protocol": "tcp"
+        }
+      ]
+    },
+    {
+      "name": "recopilot-local-qa-redis-rest-1",
+      "state": "running",
+      "health": "",
+      "ports": [
+        {
+          "URL": "0.0.0.0",
+          "TargetPort": 80,
+          "PublishedPort": 18080,
+          "Protocol": "tcp"
+        },
+        {
+          "URL": "::",
+          "TargetPort": 80,
+          "PublishedPort": 18080,
+          "Protocol": "tcp"
+        }
+      ]
+    }
+  ]
+}

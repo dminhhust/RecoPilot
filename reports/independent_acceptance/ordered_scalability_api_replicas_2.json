@@ -1,0 +1,441 @@
+{
+  "created_at": "2026-12-05T16:24:31.180Z",
+  "database": "recopilot_replicas_1796487871180",
+  "replicas": 2,
+  "shared_services": [
+    "PostgreSQL 16",
+    "Redis 7 via Redis REST"
+  ],
+  "per_replica": {
+    "PG_POOL_MAX": 25,
+    "RECOMMENDATION_MAX_IN_FLIGHT": 25,
+    "RECOMMENDATION_MAX_WAITING": 2500
+  },
+  "total_pool_budget": 50,
+  "stages": [
+    {
+      "concurrency": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 250.42,
+      "p95_ms": 275.68,
+      "p99_ms": 278.46,
+      "throughput_rps": 331.11,
+      "elapsed_seconds": 0.302,
+      "peak_client_sockets_per_replica": [
+        50,
+        50
+      ],
+      "peak_generator_rss_bytes": 68235264,
+      "free_memory_after_bytes": 11212926976,
+      "recommendation_rows": 104,
+      "replica_health": [
+        true,
+        true
+      ]
+    },
+    {
+      "concurrency": 1000,
+      "status_counts": {
+        "200": 1000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 793.52,
+      "p95_ms": 1172.21,
+      "p99_ms": 1200.72,
+      "throughput_rps": 769.53,
+      "elapsed_seconds": 1.299,
+      "peak_client_sockets_per_replica": [
+        500,
+        500
+      ],
+      "peak_generator_rss_bytes": 92983296,
+      "free_memory_after_bytes": 11079946240,
+      "recommendation_rows": 1104,
+      "replica_health": [
+        true,
+        true
+      ]
+    },
+    {
+      "concurrency": 5000,
+      "status_counts": {
+        "200": 5000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 2523.94,
+      "p95_ms": 3829.02,
+      "p99_ms": 3952.58,
+      "throughput_rps": 1149.22,
+      "elapsed_seconds": 4.351,
+      "peak_client_sockets_per_replica": [
+        2500,
+        2500
+      ],
+      "peak_generator_rss_bytes": 179544064,
+      "free_memory_after_bytes": 10755596288,
+      "recommendation_rows": 6104,
+      "replica_health": [
+        true,
+        true
+      ]
+    }
+  ],
+  "database_dropped": true,
+  "limitations": [],
+  "seed": "{\"store\":\"loadtest-store\",\"products\":\"162\",\"events\":\"198\",\"profiles\":\"17\",\"model_version\":\"uci-v1\"}",
+  "shared_rate_limit": {
+    "attempted": 601,
+    "status_counts": {
+      "200": 600,
+      "429": 1
+    },
+    "client_errors": {},
+    "passed": true
+  },
+  "ramp": {
+    "from_rps": 100,
+    "to_rps": 500,
+    "duration_seconds": 20,
+    "planned_requests": 6000,
+    "completed": 6000,
+    "status_counts": {
+      "200": 6000
+    },
+    "client_errors": {},
+    "p95_ms": 6.72,
+    "throughput_rps": 299.91,
+    "recommendation_rows": 12704,
+    "peak_sockets_per_replica": [
+      5,
+      4
+    ],
+    "peak_generator_rss_bytes": 74452992
+  },
+  "soak": {
+    "target_rps": 500,
+    "duration_seconds": 60,
+    "planned_requests": 30000,
+    "completed": 30000,
+    "status_counts": {
+      "200": 30000
+    },
+    "client_errors": {},
+    "p95_ms": 9.73,
+    "p99_ms": 28.68,
+    "throughput_rps": 499.92,
+    "recommendation_rows": 42704,
+    "peak_sockets_per_replica": [
+      15,
+      11
+    ],
+    "peak_generator_rss_bytes": 107716608,
+    "free_memory_after_bytes": 10861182976
+  },
+  "jobs": [],
+  "replica_diagnostics": [
+    {
+      "replica": 0,
+      "port": 3217,
+      "metrics": {
+        "postgres.pool_acquire.CONNECT": {
+          "count": 42808,
+          "total_ms": 2680.11,
+          "mean_ms": 0.063,
+          "p50_ms": 0.011,
+          "p95_ms": 0.02,
+          "p99_ms": 0.041,
+          "max_ms": 99.265,
+          "max_pool_waiting": 1
+        },
+        "postgres.client_query.CREATE": {
+          "count": 1,
+          "total_ms": 2.04,
+          "mean_ms": 2.044,
+          "p50_ms": 2.044,
+          "p95_ms": 2.044,
+          "p99_ms": 2.044,
+          "max_ms": 2.044,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.ALTER": {
+          "count": 2,
+          "total_ms": 3.52,
+          "mean_ms": 1.761,
+          "p50_ms": 0.939,
+          "p95_ms": 2.583,
+          "p99_ms": 2.583,
+          "max_ms": 2.583,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.SELECT": {
+          "count": 21361,
+          "total_ms": 37760.32,
+          "mean_ms": 1.768,
+          "p50_ms": 0.55,
+          "p95_ms": 8.704,
+          "p99_ms": 14.573,
+          "max_ms": 45.918,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.UPDATE": {
+          "count": 46,
+          "total_ms": 75.69,
+          "mean_ms": 1.646,
+          "p50_ms": 0.713,
+          "p95_ms": 2.837,
+          "p99_ms": 28.862,
+          "max_ms": 28.862,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.BEGIN": {
+          "count": 46,
+          "total_ms": 56.4,
+          "mean_ms": 1.226,
+          "p50_ms": 0.364,
+          "p95_ms": 2.717,
+          "p99_ms": 18.358,
+          "max_ms": 18.358,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.WITH": {
+          "count": 46,
+          "total_ms": 67.47,
+          "mean_ms": 1.467,
+          "p50_ms": 0.609,
+          "p95_ms": 4.261,
+          "p99_ms": 16.832,
+          "max_ms": 16.832,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.COMMIT": {
+          "count": 46,
+          "total_ms": 55.48,
+          "mean_ms": 1.206,
+          "p50_ms": 0.324,
+          "p95_ms": 2.868,
+          "p99_ms": 21.173,
+          "max_ms": 21.173,
+          "max_pool_waiting": 0
+        },
+        "redis_rest.EVAL": {
+          "count": 21353,
+          "total_ms": 84172.59,
+          "mean_ms": 3.942,
+          "p50_ms": 1.227,
+          "p95_ms": 19.525,
+          "p99_ms": 29.317,
+          "max_ms": 63.983,
+          "max_pool_waiting": 0
+        },
+        "redis_rest.GET": {
+          "count": 2,
+          "total_ms": 4.38,
+          "mean_ms": 2.188,
+          "p50_ms": 1.585,
+          "p95_ms": 2.792,
+          "p99_ms": 2.792,
+          "max_ms": 2.792,
+          "max_pool_waiting": 0
+        },
+        "redis_rest.SET": {
+          "count": 1,
+          "total_ms": 2.84,
+          "mean_ms": 2.841,
+          "p50_ms": 2.841,
+          "p95_ms": 2.841,
+          "p99_ms": 2.841,
+          "max_ms": 2.841,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.INSERT": {
+          "count": 21352,
+          "total_ms": 57718.99,
+          "mean_ms": 2.703,
+          "p50_ms": 1.169,
+          "p95_ms": 11.774,
+          "p99_ms": 18.007,
+          "max_ms": 40.097,
+          "max_pool_waiting": 0
+        },
+        "event_loop_delay_ms": {
+          "mean": 10.525,
+          "p50": 10.117,
+          "p95": 11.592,
+          "p99": 24.674,
+          "max": 55.64
+        },
+        "process_rss_bytes": 262422528,
+        "process_cpu_usage_us": {
+          "user": 37720772,
+          "system": 6292479
+        },
+        "http_server_sockets": {
+          "accepted": 3382,
+          "closed": 3382,
+          "open": 0,
+          "peak_open": 2501
+        },
+        "postgres_pool_waiters": {
+          "peak": 2,
+          "observations": 128424
+        }
+      },
+      "metrics_source": "LOAD_DEPENDENCY_SUMMARY"
+    },
+    {
+      "replica": 1,
+      "port": 3218,
+      "metrics": {
+        "postgres.pool_acquire.CONNECT": {
+          "count": 42805,
+          "total_ms": 2786.59,
+          "mean_ms": 0.065,
+          "p50_ms": 0.011,
+          "p95_ms": 0.02,
+          "p99_ms": 0.039,
+          "max_ms": 118.681,
+          "max_pool_waiting": 1
+        },
+        "postgres.client_query.CREATE": {
+          "count": 1,
+          "total_ms": 2.12,
+          "mean_ms": 2.12,
+          "p50_ms": 2.12,
+          "p95_ms": 2.12,
+          "p99_ms": 2.12,
+          "max_ms": 2.12,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.ALTER": {
+          "count": 2,
+          "total_ms": 2.19,
+          "mean_ms": 1.097,
+          "p50_ms": 0.945,
+          "p95_ms": 1.249,
+          "p99_ms": 1.249,
+          "max_ms": 1.249,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.SELECT": {
+          "count": 21360,
+          "total_ms": 37240.33,
+          "mean_ms": 1.743,
+          "p50_ms": 0.556,
+          "p95_ms": 8.432,
+          "p99_ms": 14.493,
+          "max_ms": 33.912,
+          "max_pool_waiting": 0
+        },
+        "redis_rest.EVAL": {
+          "count": 21352,
+          "total_ms": 84680.47,
+          "mean_ms": 3.966,
+          "p50_ms": 1.216,
+          "p95_ms": 19.827,
+          "p99_ms": 29.727,
+          "max_ms": 66.489,
+          "max_pool_waiting": 0
+        },
+        "redis_rest.GET": {
+          "count": 4,
+          "total_ms": 20.37,
+          "mean_ms": 5.093,
+          "p50_ms": 1.823,
+          "p95_ms": 14.246,
+          "p99_ms": 14.246,
+          "max_ms": 14.246,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.INSERT": {
+          "count": 21352,
+          "total_ms": 57246.29,
+          "mean_ms": 2.681,
+          "p50_ms": 1.183,
+          "p95_ms": 11.978,
+          "p99_ms": 17.637,
+          "max_ms": 37.265,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.UPDATE": {
+          "count": 45,
+          "total_ms": 104.54,
+          "mean_ms": 2.323,
+          "p50_ms": 1.564,
+          "p95_ms": 7.722,
+          "p99_ms": 23.318,
+          "max_ms": 23.318,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.BEGIN": {
+          "count": 45,
+          "total_ms": 46.96,
+          "mean_ms": 1.044,
+          "p50_ms": 0.433,
+          "p95_ms": 4.454,
+          "p99_ms": 10.802,
+          "max_ms": 10.802,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.WITH": {
+          "count": 45,
+          "total_ms": 69.56,
+          "mean_ms": 1.546,
+          "p50_ms": 1.041,
+          "p95_ms": 4.24,
+          "p99_ms": 9.405,
+          "max_ms": 9.405,
+          "max_pool_waiting": 0
+        },
+        "postgres.client_query.COMMIT": {
+          "count": 45,
+          "total_ms": 66.68,
+          "mean_ms": 1.482,
+          "p50_ms": 0.858,
+          "p95_ms": 4.734,
+          "p99_ms": 16.489,
+          "max_ms": 16.489,
+          "max_pool_waiting": 0
+        },
+        "redis_rest.SET": {
+          "count": 3,
+          "total_ms": 16.57,
+          "mean_ms": 5.524,
+          "p50_ms": 4.83,
+          "p95_ms": 6.993,
+          "p99_ms": 6.993,
+          "max_ms": 6.993,
+          "max_pool_waiting": 0
+        },
+        "event_loop_delay_ms": {
+          "mean": 10.534,
+          "p50": 10.117,
+          "p95": 11.796,
+          "p99": 24.412,
+          "max": 54.493
+        },
+        "process_rss_bytes": 236093440,
+        "process_cpu_usage_us": {
+          "user": 37065817,
+          "system": 6453607
+        },
+        "http_server_sockets": {
+          "accepted": 3372,
+          "closed": 3372,
+          "open": 0,
+          "peak_open": 2501
+        },
+        "postgres_pool_waiters": {
+          "peak": 2,
+          "observations": 128415
+        }
+      },
+      "metrics_source": "LOAD_DEPENDENCY_SUMMARY"
+    }
+  ]
+}

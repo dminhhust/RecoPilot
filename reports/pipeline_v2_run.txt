@@ -1,0 +1,6 @@
+URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+uci_web_extract.txt: DATA_GATE_FAILED
+TARGET_NOT_MET
+exit_code=2

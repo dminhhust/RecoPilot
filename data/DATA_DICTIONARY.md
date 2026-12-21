@@ -1,0 +1,3 @@
+# Data dictionary
+
+`processed/interactions.csv`: time (source invoice time, timezone not supplied; demo assumes UTC), item (StockCode), invoice (source InvoiceNo), user (SHA-256 pseudonym scoped to dataset), name (trimmed Description), price (GBP unit price), quantity (positive units). `processed/products.csv`: most recent available source name/price for each item in seed data. `splits/*.csv`: chronological disjoint timestamp blocks, no invoice crosses a split. `seed.json`: normalized products and interactions with deterministic event IDs. All imported events are historical `purchase` with source `uci-historical`. No consent to live tracking inferred; historical profiles have consent=false. Synthetic integration tests are isolated in an in-memory database.

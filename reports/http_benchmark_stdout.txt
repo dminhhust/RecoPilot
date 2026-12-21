@@ -1,0 +1,342 @@
+{
+  "created_at": "2026-12-05T09:57:48.682Z",
+  "environment": {
+    "dataset": "full UCI dedicated demo store",
+    "database": "SQLite file data/full_uci_demo.sqlite",
+    "cache": "in-memory process cache",
+    "runtime": "v24.14.0",
+    "platform": "win32",
+    "cpu_count": 20,
+    "catalog_products": 3658,
+    "context_sample_products": 200,
+    "cold_contexts_per_level": 100,
+    "historical_events": 389567,
+    "port": 3101
+  },
+  "cold_recommendations": [
+    {
+      "label": "recommendation cold context",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 62.11059999999998,
+      "p95_ms": 83.23380000000179,
+      "p99_ms": 113.00300000000425,
+      "requests_per_second": 2.13,
+      "concurrency": 1,
+      "elapsed_seconds": 47.056,
+      "cache_hits": 0
+    },
+    {
+      "label": "recommendation cold context",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 354.3325000000041,
+      "p95_ms": 643.8080999999947,
+      "p99_ms": 701.6834999999992,
+      "requests_per_second": 15.15,
+      "concurrency": 10,
+      "elapsed_seconds": 6.603,
+      "cache_hits": 0
+    },
+    {
+      "label": "recommendation cold context",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 827.3892999999953,
+      "p95_ms": 1526.1803999999975,
+      "p99_ms": 1589.1906999999992,
+      "requests_per_second": 15.86,
+      "concurrency": 25,
+      "elapsed_seconds": 6.304,
+      "cache_hits": 0
+    },
+    {
+      "label": "recommendation cold context",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 1609.3801000000021,
+      "p95_ms": 3084.648500000003,
+      "p99_ms": 3218.987700000005,
+      "requests_per_second": 15.49,
+      "concurrency": 50,
+      "elapsed_seconds": 6.457,
+      "cache_hits": 0
+    },
+    {
+      "label": "recommendation cold context",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 3235.1682,
+      "p95_ms": 6076.676300000006,
+      "p99_ms": 6341.0288,
+      "requests_per_second": 15.57,
+      "concurrency": 100,
+      "elapsed_seconds": 6.422,
+      "cache_hits": 0
+    }
+  ],
+  "warm_recommendations": [
+    {
+      "label": "recommendation warm cache",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 13.595300000000861,
+      "p95_ms": 17.64639999999781,
+      "p99_ms": 20.476500000004307,
+      "requests_per_second": 70.37,
+      "concurrency": 1,
+      "elapsed_seconds": 1.421,
+      "cache_hits": 100
+    },
+    {
+      "label": "recommendation warm cache",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 76.03429999999935,
+      "p95_ms": 133.5179000000062,
+      "p99_ms": 148.35019999998622,
+      "requests_per_second": 73.02,
+      "concurrency": 10,
+      "elapsed_seconds": 1.37,
+      "cache_hits": 100
+    },
+    {
+      "label": "recommendation warm cache",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 173.97619999999006,
+      "p95_ms": 324.69550000000163,
+      "p99_ms": 344.42519999999786,
+      "requests_per_second": 73.98,
+      "concurrency": 25,
+      "elapsed_seconds": 1.352,
+      "cache_hits": 100
+    },
+    {
+      "label": "recommendation warm cache",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 316.58520000000135,
+      "p95_ms": 589.5705999999918,
+      "p99_ms": 651.6679000000004,
+      "requests_per_second": 82.72,
+      "concurrency": 50,
+      "elapsed_seconds": 1.209,
+      "cache_hits": 100
+    },
+    {
+      "label": "recommendation warm cache",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 461.9904999999999,
+      "p95_ms": 990.2948000000033,
+      "p99_ms": 1038.9476999999897,
+      "requests_per_second": 94.24,
+      "concurrency": 100,
+      "elapsed_seconds": 1.061,
+      "cache_hits": 100
+    }
+  ],
+  "catalog_pages": [
+    {
+      "label": "catalog page",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 3.235499999995227,
+      "p95_ms": 4.1375000000116415,
+      "p99_ms": 4.423399999999674,
+      "requests_per_second": 301.64,
+      "concurrency": 1,
+      "elapsed_seconds": 0.332
+    },
+    {
+      "label": "catalog page",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 12.21140000000014,
+      "p95_ms": 22.518000000010943,
+      "p99_ms": 24.5057000000088,
+      "requests_per_second": 406.96,
+      "concurrency": 10,
+      "elapsed_seconds": 0.246
+    },
+    {
+      "label": "catalog page",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 28.373500000001513,
+      "p95_ms": 52.09729999999399,
+      "p99_ms": 54.20890000001236,
+      "requests_per_second": 433.4,
+      "concurrency": 25,
+      "elapsed_seconds": 0.231
+    },
+    {
+      "label": "catalog page",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 53.82009999999718,
+      "p95_ms": 99.68899999999849,
+      "p99_ms": 104.3345999999874,
+      "requests_per_second": 444.56,
+      "concurrency": 50,
+      "elapsed_seconds": 0.225
+    },
+    {
+      "label": "catalog page",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 106.97280000000319,
+      "p95_ms": 205.18850000000384,
+      "p99_ms": 213.04309999999532,
+      "requests_per_second": 438.12,
+      "concurrency": 100,
+      "elapsed_seconds": 0.228
+    }
+  ],
+  "event_ingestion": [
+    {
+      "label": "event ingestion",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 13.21150000000489,
+      "p95_ms": 15.801399999996647,
+      "p99_ms": 26.958299999998417,
+      "requests_per_second": 72.42,
+      "concurrency": 1,
+      "elapsed_seconds": 1.381
+    },
+    {
+      "label": "event ingestion",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 74.4426000000094,
+      "p95_ms": 133.65890000000945,
+      "p99_ms": 143.7780000000057,
+      "requests_per_second": 73.55,
+      "concurrency": 10,
+      "elapsed_seconds": 1.36
+    },
+    {
+      "label": "event ingestion",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 194.03159999998752,
+      "p95_ms": 341.7131999999983,
+      "p99_ms": 354.9918000000034,
+      "requests_per_second": 70.42,
+      "concurrency": 25,
+      "elapsed_seconds": 1.42
+    },
+    {
+      "label": "event ingestion",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 363.5963000000047,
+      "p95_ms": 659.8949000000139,
+      "p99_ms": 724.9265000000014,
+      "requests_per_second": 71.39,
+      "concurrency": 50,
+      "elapsed_seconds": 1.401
+    },
+    {
+      "label": "event ingestion",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 774.4425000000047,
+      "p95_ms": 1372.0308000000077,
+      "p99_ms": 1420.2706000000035,
+      "requests_per_second": 69.42,
+      "concurrency": 100,
+      "elapsed_seconds": 1.44
+    }
+  ],
+  "analytics_queries": [
+    {
+      "label": "analytics query",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 3.750499999994645,
+      "p95_ms": 4.677999999999884,
+      "p99_ms": 5,
+      "requests_per_second": 257.97,
+      "concurrency": 1,
+      "elapsed_seconds": 0.388
+    },
+    {
+      "label": "analytics query",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 19.806700000001,
+      "p95_ms": 35.70780000000377,
+      "p99_ms": 37.24109999999928,
+      "requests_per_second": 268.95,
+      "concurrency": 10,
+      "elapsed_seconds": 0.372
+    },
+    {
+      "label": "analytics query",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 41.61789999999746,
+      "p95_ms": 79.16119999998773,
+      "p99_ms": 83.6981999999989,
+      "requests_per_second": 293.32,
+      "concurrency": 25,
+      "elapsed_seconds": 0.341
+    },
+    {
+      "label": "analytics query",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 81.97430000000168,
+      "p95_ms": 152.78230000000622,
+      "p99_ms": 158.7771999999968,
+      "requests_per_second": 299.94,
+      "concurrency": 50,
+      "elapsed_seconds": 0.333
+    },
+    {
+      "label": "analytics query",
+      "requests": 100,
+      "successes": 100,
+      "errors": [],
+      "p50_ms": 161.79839999999967,
+      "p95_ms": 303.3099000000075,
+      "p99_ms": 315.5256000000081,
+      "requests_per_second": 302.7,
+      "concurrency": 100,
+      "elapsed_seconds": 0.33
+    }
+  ],
+  "event_data_cleanup": {
+    "before": 389567,
+    "after": 389567,
+    "verified": true
+  },
+  "target_reference": "The design target is recommendation API p95 < 500 ms; this local loopback test does not establish hosted capacity or a production SLA."
+}

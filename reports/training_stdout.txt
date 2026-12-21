@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "train": {
+      "rows": 150,
+      "customers": 13,
+      "items": 133,
+      "orders": 19,
+      "start": "2010-12-01 08:26:00",
+      "end": "2010-12-01 11:21:00"
+    },
+    "validation": {
+      "rows": 25,
+      "customers": 3,
+      "items": 25,
+      "orders": 3,
+      "start": "2010-12-01 11:29:00",
+      "end": "2010-12-01 11:33:00"
+    },
+    "test": {
+      "rows": 23,
+      "customers": 2,
+      "items": 22,
+      "orders": 2,
+      "start": "2010-12-01 11:41:00",
+      "end": "2010-12-01 11:45:00"
+    }
+  },
+  "best": {
+    "ngram": 1,
+    "neighbors": 20,
+    "decay": 0,
+    "weights": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "ndcg10": 0.3121264039336828
+  },
+  "selected": "hybrid_tuned",
+  "test_ndcg": {
+    "random": 0.0,
+    "popularity": 0.0,
+    "content": 0.0,
+    "collaborative": 0.0,
+    "hybrid_fixed": 0.0,
+    "hybrid_tuned": 0.0
+  }
+}

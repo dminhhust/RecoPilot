@@ -1,0 +1,13 @@
+Application log inspection — independent local runs
+
+Normal browser run:
+- `node scripts/server.mjs` started at http://localhost:3129 with LOG_REQUESTS=1 and a fresh SQLite database.
+- Request logs contained request IDs, methods, paths and elapsed milliseconds for login, store/catalog/widget/experiment/API-key operations, recommendation/events/checkout, analytics export, customer deletion and cross-tenant requests.
+- No unhandled server error log was observed during the final browser workflow. Browser-injected 503 was fulfilled by Playwright and did not reach the app server.
+- Representative logged service times: product/category writes 21–28 ms, local checkout 10–13 ms, analytics reads/export 1–2 ms, customer deletion 13 ms.
+
+Redis outage reproduction:
+- Before the fix, `GET /api/v1/catalog` with REDIS_REST_URL=http://127.0.0.1:1 returned 500. Server log contained `fetch failed`.
+- After the fix, `POST /api/v1/recommendations` with the same unavailable Redis configuration returned 200 with six products; server request log recorded 35 ms and no error entry.
+
+The captured Playwright page had one expected console error from its intentionally injected 503 response. No unexpected console errors, page exceptions, network failures or HTTP errors remained.

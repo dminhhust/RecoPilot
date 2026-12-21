@@ -1,0 +1,99 @@
+{
+  "created_at": "2026-12-05T12:24:10.986Z",
+  "target": "POST /api/v1/recommendations using Docker PostgreSQL and Redis REST; same warm context; one request per offered client at each stage",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "win32",
+    "cpu_count": 20,
+    "total_memory_bytes": 16890322944,
+    "free_memory_before_bytes": 3292340224,
+    "postgres": "Docker PostgreSQL 16",
+    "redis": "Docker Redis 7 via Serverless Redis HTTP proxy",
+    "server_port": 3120,
+    "rate_limit": "600 requests/minute per API key; rotated across test-only keys",
+    "free_memory_after_bytes": 3175981056
+  },
+  "load_model": {
+    "requested_concurrency_levels": [
+      100000
+    ],
+    "requests_per_level": "equal to requested concurrency; one request per offered client",
+    "client_socket_cap": 10000,
+    "client_socket_cap_reason": "Windows single-source TCP capacity and host memory protection; levels above 10,000 are offered/queued load, not 50,000 or 100,000 simultaneous server sockets",
+    "stage_deadline_ms": 60000,
+    "generator_rss_abort_bytes": 838860800
+  },
+  "database": {
+    "name": "recopilot_load_1796473450986",
+    "seed": {
+      "store": "loadtest-store",
+      "products": "162",
+      "events": "198",
+      "profiles": "17",
+      "model_version": "uci-v1"
+    },
+    "rows_after_stages": [
+      {
+        "concurrency": 100000,
+        "recommendations": 10175
+      }
+    ],
+    "dropped_after_test": true
+  },
+  "warmup": {
+    "first_status": 200,
+    "first_cache_hit": false,
+    "second_status": 200,
+    "second_cache_hit": true
+  },
+  "stages": [
+    {
+      "requested_concurrency": 100000,
+      "requests_attempted": 100000,
+      "requests_completed": 100000,
+      "responses_2xx": 10000,
+      "responses_4xx": 0,
+      "responses_5xx": 0,
+      "http_status_counts": {
+        "200": 10000
+      },
+      "client_errors": 90000,
+      "client_error_counts": {
+        "Error": 90000
+      },
+      "cache_hits": 9872,
+      "elapsed_seconds": 71.792,
+      "throughput_rps": 1392.9,
+      "successful_throughput_rps": 139.29,
+      "latency_ms": {
+        "p50": 67388.36,
+        "p95": 70383.2,
+        "p99": 70409.97,
+        "max": 70413.19
+      },
+      "successful_latency_ms": {
+        "p50": 47570.66,
+        "p95": 50849.41,
+        "p99": 51088.11,
+        "max": 51147.62
+      },
+      "peak_client_sockets": 10000,
+      "client_socket_cap": 10000,
+      "peak_queued_requests": 90000,
+      "peak_generator_rss_bytes": 604594176,
+      "free_memory_after_bytes": 2309505024,
+      "cache_mode": "warm recommendation result; each successful response also persists a recommendation row",
+      "true_simultaneous_socket_stage": false,
+      "offered_load_status": "BLOCKED",
+      "status": "BLOCKED",
+      "abort_reason": "stage deadline",
+      "all_scheduled_calls_settled": true
+    }
+  ],
+  "recovery_checks": [],
+  "server_log": "load_capacity_server.log",
+  "limitations": [
+    "Stopped higher stages after 100000 concurrency hit stage deadline."
+  ],
+  "overall": "BLOCKED"
+}

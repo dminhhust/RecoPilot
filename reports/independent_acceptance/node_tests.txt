@@ -1,0 +1,29 @@
+
+> recopilot@0.1.0 test
+> node --test tests/*.test.mjs
+
+(node:5364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ registration, login, profiles, stores and tenant separation (237.8893ms)
+✔ keys, public/server scopes, product and category CRUD (10.1032ms)
+✔ staff read-only, platform admin and session revocation (139.2667ms)
+✔ async import and retry-safe upsert (3.6569ms)
+✔ consent, event validation, all event types, idempotency (4.4778ms)
+✔ strategies, ranking filters, widget configuration, cache and stable experiment (25.5509ms)
+✔ impression, click, trusted purchase attribution and analytics (4.741ms)
+✔ withdraw consent and delete customer data (3.0334ms)
+✔ local demo checkout trusts server-calculated totals and records click attribution (5.2475ms)
+✔ revoked key denied; malformed JSON and invalid JWT rejected (1.9118ms)
+✔ model artifact loads and produces model-derived content and collaborative scores (16.0705ms)
+✔ CSV handles quotes, numeric fields and bad rows; marketplace adapters map documented fixtures (2.5697ms)
+✔ merchant product URLs accept HTTP(S) and reject executable schemes (0.4518ms)
+✔ precomputed interactions preserve popularity and sparse collaborative cosine scores (0.2888ms)
+✔ precomputed catalog token sets preserve content similarity scores (0.4828ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 619.8781

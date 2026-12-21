@@ -1,0 +1,145 @@
+{
+  "created_at": "2026-12-05T16:18:20.376Z",
+  "database": "recopilot_replicas_1796487500376",
+  "replicas": 2,
+  "shared_services": [
+    "PostgreSQL 16",
+    "Redis 7 via Redis REST"
+  ],
+  "per_replica": {
+    "PG_POOL_MAX": 25,
+    "RECOMMENDATION_MAX_IN_FLIGHT": 25,
+    "RECOMMENDATION_MAX_WAITING": 2500
+  },
+  "total_pool_budget": 50,
+  "stages": [
+    {
+      "concurrency": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 216.84,
+      "p95_ms": 243.86,
+      "p99_ms": 244.79,
+      "throughput_rps": 373.43,
+      "elapsed_seconds": 0.268,
+      "peak_client_sockets_per_replica": [
+        50,
+        50
+      ],
+      "peak_generator_rss_bytes": 68263936,
+      "free_memory_after_bytes": 11228737536,
+      "recommendation_rows": 104,
+      "replica_health": [
+        true,
+        true
+      ]
+    },
+    {
+      "concurrency": 1000,
+      "status_counts": {
+        "200": 1000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 775.3,
+      "p95_ms": 1126.29,
+      "p99_ms": 1148.29,
+      "throughput_rps": 797.11,
+      "elapsed_seconds": 1.255,
+      "peak_client_sockets_per_replica": [
+        500,
+        500
+      ],
+      "peak_generator_rss_bytes": 92114944,
+      "free_memory_after_bytes": 11103686656,
+      "recommendation_rows": 1104,
+      "replica_health": [
+        true,
+        true
+      ]
+    },
+    {
+      "concurrency": 5000,
+      "status_counts": {
+        "200": 5000
+      },
+      "client_errors": {},
+      "http_200_percentage": 100,
+      "p50_ms": 2532.86,
+      "p95_ms": 3822.38,
+      "p99_ms": 3949.55,
+      "throughput_rps": 1152.95,
+      "elapsed_seconds": 4.337,
+      "peak_client_sockets_per_replica": [
+        2500,
+        2500
+      ],
+      "peak_generator_rss_bytes": 179892224,
+      "free_memory_after_bytes": 10777661440,
+      "recommendation_rows": 6104,
+      "replica_health": [
+        true,
+        true
+      ]
+    }
+  ],
+  "database_dropped": true,
+  "limitations": [
+    "Local 2-replica run failed; inspect the saved error before treating this profile as verified."
+  ],
+  "seed": "{\"store\":\"loadtest-store\",\"products\":\"162\",\"events\":\"198\",\"profiles\":\"17\",\"model_version\":\"uci-v1\"}",
+  "shared_rate_limit": {
+    "attempted": 601,
+    "status_counts": {
+      "200": 600,
+      "429": 1
+    },
+    "client_errors": {},
+    "passed": true
+  },
+  "ramp": {
+    "from_rps": 100,
+    "to_rps": 500,
+    "duration_seconds": 20,
+    "planned_requests": 6000,
+    "completed": 6000,
+    "status_counts": {
+      "200": 6000
+    },
+    "client_errors": {},
+    "p95_ms": 6.33,
+    "throughput_rps": 299.91,
+    "recommendation_rows": 12704,
+    "peak_sockets_per_replica": [
+      3,
+      3
+    ],
+    "peak_generator_rss_bytes": 73461760
+  },
+  "soak": {
+    "target_rps": 500,
+    "duration_seconds": 60,
+    "planned_requests": 30000,
+    "completed": 30000,
+    "status_counts": {
+      "200": 29999
+    },
+    "client_errors": {
+      "ECONNRESET": 1
+    },
+    "p95_ms": 9.44,
+    "p99_ms": 28.69,
+    "throughput_rps": 499.77,
+    "recommendation_rows": 42703,
+    "peak_sockets_per_replica": [
+      11,
+      10
+    ],
+    "peak_generator_rss_bytes": 106541056,
+    "free_memory_after_bytes": 10808356864
+  },
+  "error": "Error: Soak did not complete cleanly: {\"target_rps\":500,\"duration_seconds\":60,\"planned_requests\":30000,\"completed\":30000,\"status_counts\":{\"200\":29999},\"client_errors\":{\"ECONNRESET\":1},\"p95_ms\":9.44,\"p99_ms\":28.69,\"throughput_rps\":499.77,\"recommendation_rows\":42703,\"peak_sockets_per_replica\":[11,10],\"peak_generator_rss_bytes\":106541056,\"free_memory_after_bytes\":10808356864}\n    at file:///D:/sysdes/RecoPilot_quality_pipeline_v2/recopilot/reports/independent_acceptance/local_horizontal_api_test.mjs:124:129\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}

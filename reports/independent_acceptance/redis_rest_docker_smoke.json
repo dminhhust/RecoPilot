@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "checks": [
+    "REST SET/GET across Cache instances",
+    "REST INCR/EXPIRE shared counter",
+    "rate limit rejects third request across instances"
+  ],
+  "redis_cli_verification": {
+    "raw_value": "{\"source\":\"cache-adapter\"}",
+    "rate_counter": 3,
+    "ttl_seconds": 65
+  },
+  "valueKey": "qa:recopilot:docker-smoke:value-final2",
+  "rateBucket": "rate:qa:recopilot:docker-smoke:rate-final2:29941159"
+}
