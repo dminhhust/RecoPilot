@@ -12,7 +12,7 @@ node scripts/seed.mjs
 npm start
 ```
 
-Open `http://localhost:3000` or `/storefront.html`. Local demo owner: `demo@recopilot.local` / `LocalDemo!2026`. Local-only credentials. The storefront checkout records an optional demo purchase but collects no payment.
+Open [the shop](http://127.0.0.1:3000/) for browsing, saved products, recommendations and a cart. The old storefront link redirects here. The cart and saved items stay in this browser. Tracking is optional. The separate [seller area](http://127.0.0.1:3000/seller.html) opens on Products. Local demo owner: `demo@recopilot.local` / `LocalDemo!2026`. Local-only credentials. Simulated checkout is visible only when the local API enables it. The prepared PostgreSQL demo has it disabled. There are no payments or fulfillment.
 
 Use the full-corpus seed in its dedicated DB:
 
@@ -27,6 +27,12 @@ node scripts/seed.mjs
 ```
 
 Counts: 3,658 products, 389,567 purchase events, 4,332 pseudonymous profiles. Historical profiles have consent disabled. Stock=100 and category `Uncategorized` are demo defaults. See [data sources](data/DATA_SOURCES.md).
+
+## Shop and seller tools
+
+The shop uses one public store key. It reads active recommendation settings from `GET /api/v1/catalog/settings`. The first active rule by ID is used. If there are no active rules, the shop hides the Recommended tab. If a category has no eligible products, change the selection under Recommendations in the seller area. The seller preview shows this condition. Cart changes require an explicit add action. Illustrations are placeholders for missing catalog photos.
+
+Sellers can manage products, categories, recommendations, stores and customer privacy. Developer keys, A/B experiments, staff management, profile updates and detailed analytics remain available through the API. Creating a store does not automatically add it to this single-store shop.
 
 ## UCI data
 
@@ -56,9 +62,15 @@ The independent acceptance replay, captured screenshots and trace are under [`re
 
 Install optional packages: `npm install`; `python -m pip install -r requirements.txt`; `python -m pip install playwright`; `python -m playwright install chromium`. Local HTTP benchmark results do not establish production capacity.
 
+## Local PostgreSQL and Redis
+
+With a configured, ignored `.env` and an initialized demo database, run `npm run start:local` and open [the shop](http://127.0.0.1:3000/). The separate `npm start` command uses the shell environment and defaults to SQLite. See [deployment instructions](docs/DEPLOYMENT.md) for configuration and seed variables.
+
+For Docker, `docker compose up -d postgres redis` starts the two services on ports 5432 and 6379. Verify the database connection before seeding. An existing Windows PostgreSQL service may already use 5432. The TCP Redis adapter uses `REDIS_URL`. Set `REDIS_REST_URL` and `REDIS_REST_TOKEN` only to select the HTTP adapter.
+
 ## Hosted adapters
 
-`docker compose up -d postgres` starts the documented local services when Docker is available. Configure `DATABASE_URL`, `JWT_SECRET`, `JOB_SECRET`, and optionally `REDIS_REST_URL`/`REDIS_REST_TOKEN`. The app expects REST Redis; Compose Redis is raw TCP. Docker, PostgreSQL, Redis, linked Netlify preview/deploy, and hosted load were unavailable or not configured here. `netlify build --offline` did bundle the four function entrypoints; no frontend bundle step is needed. No public or production deployment was made.
+Configure `DATABASE_URL`, `JWT_SECRET`, `JOB_SECRET`, and the selected Redis adapter through server-side environment variables. Hosted database and cache operations, linked Netlify preview and hosted load remain unverified. No public or production deployment was made.
 
 Evidence: [final report](reports/FINAL_REPORT.md), [test report](reports/TEST_REPORT.md), [live browser report](reports/LIVE_TEST_REPORT.md), [performance report](reports/PERFORMANCE_REPORT.md), [full-data ML report](reports/ML_REPORT.md), and [EDA report](reports/EDA_REPORT.md).
 

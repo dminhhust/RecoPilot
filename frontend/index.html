@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RecoPilot Merchant Studio</title><link rel="stylesheet" href="style.css"></head><body><div id="login" class="login"><div class="brand">R<span>·</span> RecoPilot</div><h1>Merchant studio</h1><p>Sign in to manage your recommendation experience.</p><form id="loginForm"><label>Email<input name="email" type="email" value="demo@recopilot.local" required></label><label>Password<input name="password" type="password" value="LocalDemo!2026" required></label><button>Sign in</button></form><button class="secondary" id="register">Create merchant account</button><a href="storefront.html">Open demo storefront ↗</a><p class="muted">Local demo credentials only. Historical source data is not live attribution.</p></div><div id="app" hidden><aside><div class="brand">R<span>·</span> RecoPilot</div><label class="storelabel">Workspace<select id="store"></select></label><nav id="nav"></nav><div class="asidebottom"><a href="storefront.html">Demo storefront ↗</a><button id="logout" class="secondary">Sign out</button></div></aside><main><header><div><p class="eyebrow">MERCHANT STUDIO</p><h1 id="heading">Overview</h1></div><button id="refresh" class="secondary">Refresh</button></header><div id="notice" role="status"></div><section id="content"></section></main></div><dialog id="dialog"><form id="editForm"><h2 id="dialogTitle"></h2><div id="fields"></div><div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button type="submit">Save</button></div></form></dialog><script type="module" src="dashboard.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RecoPilot · Gift shop</title>
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="/"><span data-icon="mark"></span>RecoPilot</a>
+    <label class="search"><span data-icon="search"></span>
+      <input type="search" id="search" aria-label="Search the catalog" placeholder="Search gifts" autocomplete="off" maxlength="100">
+    </label>
+    <a class="seller" href="seller.html"><span data-icon="store"></span>Seller area</a>
+    <button id="basket" class="primary"><span data-icon="bag"></span>Cart <span id="count">0</span></button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Gift shop</h1>
+      <button class="quiet" id="preferences"><span data-icon="sliders"></span>Personalization <span id="consent-state">Off</span></button>
+    </div>
+    <div class="tools">
+      <nav aria-label="Shop collections">
+        <button id="all" aria-pressed="true">All products</button>
+        <button id="picks" aria-pressed="false"><span data-icon="star"></span>Recommended</button>
+        <button id="saved" aria-pressed="false"><span data-icon="heart"></span>Saved</button>
+      </nav>
+      <label class="sort"><span data-icon="sort"></span>
+        <select id="sort" aria-label="Sort products">
+          <option value="">Default order</option>
+          <option value="asc">Lowest price</option>
+          <option value="desc">Highest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p id="catalog-state" role="status">Loading gifts…</p>
+    <section id="products" class="grid" aria-label="Products"></section>
+    <section id="recommendations" class="grid" aria-label="Recommendations" hidden></section>
+    <button id="more" class="secondary" hidden>Show more</button>
+    <button id="reset" class="secondary" hidden>See all products</button>
+  </main>
+  <footer class="wrap">Sample catalog · Illustrations stand in for missing photos.</footer>
+  <dialog id="product-detail" aria-labelledby="product-title">
+    <button class="close" aria-label="Close details" data-icon="close"></button>
+    <div id="detail-content"></div>
+  </dialog>
+  <dialog id="drawer" aria-labelledby="cart-heading">
+    <button class="close" aria-label="Close cart" data-icon="close"></button>
+    <h2 id="cart-heading">Your cart</h2>
+    <div id="cart"></div>
+    <div id="totals"></div>
+    <p id="checkout-info" class="subtle"></p>
+    <button class="primary" id="purchase" hidden>Complete simulated checkout</button>
+    <button id="continue" class="secondary">Continue shopping</button>
+    <p id="order-state" role="status"></p>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <button class="close" aria-label="Close preferences" data-icon="close"></button>
+    <h2 id="privacy-title">Personalization</h2>
+    <p>Allow this shop to save your searches, product views, cart activity and recommendation interactions to personalize suggestions and measure clicks. You can shop without tracking.</p>
+    <p class="subtle">Turning this off stops tracking. It does not erase previously saved activity.</p>
+    <div class="actions"><button id="allow" class="primary">Allow tracking</button><button id="deny" class="secondary">Keep off</button></div>
+    <p id="state" role="status"></p>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="recopilot.js"></script>
+  <script type="module" src="storefront.js"></script>
+</body>
+</html>

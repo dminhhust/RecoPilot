@@ -1,16 +1,232 @@
-const $=x=>document.getElementById(x);let token=sessionStorage.getItem('rp-token'),user,storeId=sessionStorage.getItem('rp-store'),page='Overview',stores=[];const pages=['Overview','Stores','Products','Categories','Widgets','Analytics','Experiments','Customers','API Keys','Staff','Settings'];
-const node=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};const btn=(t,fn,cls='secondary')=>{const b=node('button',t,cls);b.onclick=()=>Promise.resolve(fn()).catch(e=>notice(e.message,true));return b};function notice(t,err=false){$('notice').textContent=t;$('notice').className=err?'error':''}async function api(path,method='GET',body,scoped=true){const r=await fetch('/api/v1'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(scoped&&storeId?{'x-store-id':storeId}:{})},body:body===undefined?undefined:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error?.message||r.statusText);return d.data}
-function edit(title,fields,onSave){$('dialogTitle').textContent=title;$('fields').replaceChildren();for(const f of fields){const tag=f.options?'select':f.type==='textarea'?'textarea':'input',label=node('label',f.label||f.name),input=node(tag);input.name=f.name;if(f.options){for(const o of f.options){const op=node('option',typeof o==='object'?o.label:o);op.value=typeof o==='object'?o.value:o;input.append(op)}}else if(tag==='input')input.type=f.type||'text';input.value=f.value??'';if(f.required!==false)input.required=true;label.append(input);$('fields').append(label)}$('editForm').onsubmit=async e=>{e.preventDefault();try{const values=Object.fromEntries(new FormData(e.target));await onSave(values);$('dialog').close();await render()}catch(e){notice(e.message,true);alert(e.message)}};$('dialog').showModal()}
-$('cancel').onclick=()=>$('dialog').close();function panel(title){const p=node('div',null,'panel');if(title)p.append(node('h2',title));$('content').append(p);return p}function table(p,rows,columns,actions){const t=node('table'),head=node('thead'),tr=node('tr');for(const c of columns)tr.append(node('th',c[0]));if(actions)tr.append(node('th','Actions'));head.append(tr);t.append(head);const body=node('tbody');for(const r of rows){const tr=node('tr');for(const c of columns)tr.append(node('td',typeof c[1]==='function'?c[1](r):String(r[c[1]]??'—')));if(actions){const td=node('td');td.append(...actions(r));tr.append(td)}body.append(tr)}t.append(body);p.append(t);if(!rows.length)p.append(node('p','No records yet.','muted'))}const field=(name,value,options)=>({name,value,options});const confirmDelete=async(path)=>{if(confirm('Confirm this operation?')){await api(path,'DELETE');await render()}};
-async function boot(){user=await api('/auth/me','GET',undefined,false);stores=await api('/stores','GET',undefined,false);if(!stores.some(s=>s.id===storeId))storeId=stores.find(s=>s.status==='active')?.id||null;sessionStorage.setItem('rp-store',storeId||'');$('store').replaceChildren();for(const s of stores.filter(s=>s.status==='active')){const o=node('option',s.name);o.value=s.id;$('store').append(o)}$('store').value=storeId||'';$('login').hidden=true;$('app').hidden=false;await render()}
-$('loginForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/auth/login','POST',Object.fromEntries(new FormData(e.target)),false);token=d.token;sessionStorage.setItem('rp-token',token);await boot()}catch(e){alert(e.message)}};$('register').onclick=()=>edit('Create merchant account',[field('name'),field('merchant'),field('email'),{name:'password',type:'password'}],async b=>{await api('/auth/register','POST',b,false);alert('Registered. Sign in using your new credentials.')});$('logout').onclick=async()=>{try{await api('/auth/logout','POST',{},false)}finally{sessionStorage.removeItem('rp-token');location.reload()}};$('store').onchange=e=>{storeId=e.target.value;sessionStorage.setItem('rp-store',storeId);render()};$('refresh').onclick=()=>boot().catch(e=>notice(e.message,true));
-function metrics(p,d){const cards=node('div',null,'cards');for(const [label,value]of [['Impressions',d.impressions],['Clicks',d.clicks],['CTR',(d.ctr*100).toFixed(2)+'%'],['Conversion',(d.conversion_rate*100).toFixed(2)+'%'],['Attributed revenue',Number(d.revenue).toFixed(2)]]){const x=node('div',null,'metric');x.append(node('span',label,'muted'),node('strong',String(value)));cards.append(x)}p.append(cards)}
-const strategies=['popularity','content','collaborative','hybrid'];async function render(){if(!user)return;$('nav').replaceChildren();for(const name of [...pages,...(user.role==='admin'?['Platform Admin']:[])]){const b=btn(name,()=>{page=name;render()},name===page?'active':'');$('nav').append(b)}$('heading').textContent=page;$('content').replaceChildren();notice('');try{if(page==='Stores'){const p=panel('Store management');p.append(btn('New store',()=>edit('New store',[field('name'),field('domain','http://localhost:3000')],async b=>{await api('/stores','POST',b,false);await boot()}),''));table(p,stores,[['Name','name'],['Domain','domain'],['Status','status']],r=>[btn('Edit',()=>edit('Store settings',[field('name',r.name),field('domain',r.domain),field('retention_days',r.retention_days)],async b=>{b.retention_days=Number(b.retention_days);await api('/stores/'+r.id,'PATCH',b,false);await boot()})),btn('Deactivate',()=>confirmDelete('/stores/'+r.id),'danger')]);return}if(page==='Settings'){panel('Profile').append(node('p',user.email),btn('Edit profile',()=>edit('Profile',[field('name',user.name)],async b=>{user=await api('/auth/me','PATCH',b,false)})));return}if(page==='Staff'){const p=panel('Staff accounts');const rows=await api('/staff','GET',undefined,false);p.append(btn('Add staff',()=>edit('Staff',[field('name'),field('email'),{name:'password',type:'password'}],b=>api('/staff','POST',b,false)),''));table(p,rows,[['Name','name'],['Email','email'],['Role','role'],['Status','status']],r=>r.role==='staff'?[btn('Toggle status',async()=>{await api('/staff/'+r.id,'PATCH',{status:r.status==='active'?'inactive':'active'},false);await render()})]:[]);return}if(page==='Platform Admin'){const p=panel('Merchants');table(p,await api('/admin/merchants','GET',undefined,false),[['Name','name'],['Status','status']],r=>[btn('Toggle status',async()=>{await api('/admin/merchants/'+r.id,'PATCH',{status:r.status==='active'?'inactive':'active'},false);await render()})]);return}if(!storeId){panel('Create a store first').append(btn('Go to stores',()=>{page='Stores';render()}));return}
-if(page==='Overview'||page==='Analytics'){const p=panel('Recommendation performance');const bar=node('div',null,'toolbar');const from=node('input'),to=node('input'),widget=node('select');from.type=to.type='date';widget.append(new Option('All widgets',''));for(const w of await api('/widgets'))widget.append(new Option(w.name,w.id));const results=node('div');const load=async()=>{const q=new URLSearchParams();if(from.value)q.set('from',from.value+'T00:00:00.000Z');if(to.value)q.set('to',to.value+'T23:59:59.999Z');if(widget.value)q.set('widget_id',widget.value);const d=await api('/analytics?'+q);results.replaceChildren();metrics(results,d.overview);const chart=node('div',null,'chart');const max=Math.max(1,...d.timeseries.map(x=>x.impressions));for(const x of d.timeseries){const col=node('div');col.style.height=100*x.impressions/max+'%';col.title=x.day+': '+x.impressions;chart.append(col)}results.append(node('h3','Impressions by day'),chart);table(results,d.timeseries,[['Date','day'],['Impressions','impressions'],['Clicks','clicks'],['Orders','orders'],['Revenue','revenue']]);table(results,d.products,[['Product','product_id'],['Impressions','impressions'],['Clicks','clicks'],['Orders','orders']]);};bar.append(from,to,widget,btn('Apply',load),btn('Export CSV',async()=>{const q=new URLSearchParams();if(from.value)q.set('from',from.value+'T00:00:00.000Z');if(to.value)q.set('to',to.value+'T23:59:59.999Z');if(widget.value)q.set('widget_id',widget.value);const r=await fetch('/api/v1/analytics/export?'+q,{headers:{Authorization:'Bearer '+token,'x-store-id':storeId}});if(!r.ok)throw Error('Export failed');const a=node('a');a.href=URL.createObjectURL(await r.blob());a.download='analytics.csv';a.click();URL.revokeObjectURL(a.href)}));p.append(bar,results);await load();p.append(node('p','Historical purchases are excluded from recommendation attribution.','muted'));return}
-if(page==='Products'){const p=panel('Product catalog');const categories=await api('/categories');const opts=[{value:'',label:'None'},...categories.map(x=>({value:x.id,label:x.name}))];const form=r=>edit(r?'Edit product':'Create product',[field('external_id',r?.external_id),field('name',r?.name),{name:'description',value:r?.description,type:'textarea',required:false},{...field('category_id',r?.category_id,opts),required:false},{...field('brand',r?.brand),required:false},field('price',r?.price??0),field('stock',r?.stock??0),field('currency',r?.currency??'GBP'),field('status',r?.status??'active',['active','inactive']),field('hidden',String(r?.hidden??0),['0','1']),{...field('image_url',r?.image_url),required:false},{...field('product_url',r?.product_url),required:false}],b=>{b.price=Number(b.price);b.stock=Number(b.stock);b.hidden=b.hidden==='1';return api('/products'+(r?'/'+r.id:''),r?'PATCH':'POST',b)});const search=node('input');search.placeholder='Search products';const rows=node('div');let offset=0;const load=async()=>{rows.replaceChildren();table(rows,await api('/products?limit=50&offset='+offset+'&search='+encodeURIComponent(search.value)),[['Product','name'],['SKU','external_id'],['Price',r=>r.currency+' '+r.price],['Stock','stock'],['Status','status']],r=>[btn('Edit',()=>form(r)),btn('Archive',()=>confirmDelete('/products/'+r.id),'danger')])};const toolbar=node('div',null,'toolbar');toolbar.append(search,btn('Search',()=>{offset=0;return load()}),btn('New product',()=>form(null),''),btn('Import JSON',()=>edit('Catalog import',[field('adapter','generic',['generic','shopee','amazon']),{name:'rows',type:'textarea',value:'[]'}],async b=>{const j=await api('/products/import','POST',{adapter:b.adapter,rows:JSON.parse(b.rows)});alert('Import job: '+j.id)})),btn('Import CSV',()=>edit('CSV import',[{name:'csv',type:'textarea',value:'external_id,name,price,stock\n'}],async b=>{const j=await api('/products/import','POST',{csv:b.csv});alert('Import job: '+j.id)})),btn('Import status',()=>edit('Check import job',[field('job_id')],async b=>alert(JSON.stringify(await api('/imports/'+b.job_id),null,2)))));p.append(toolbar,rows,btn('Previous',()=>{offset=Math.max(0,offset-50);return load()}),btn('Next',()=>{offset+=50;return load()}));await load();return}
-if(page==='Categories'){const p=panel('Categories');const form=r=>edit('Category',[field('name',r?.name)],b=>api('/categories'+(r?'/'+r.id:''),r?'PATCH':'POST',b));p.append(btn('New category',()=>form(null),''));table(p,await api('/categories'),[['Name','name']],r=>[btn('Edit',()=>form(r)),btn('Delete',()=>confirmDelete('/categories/'+r.id),'danger')]);return}
-if(page==='Widgets'){const p=panel('Recommendation widgets');const cats=await api('/categories');const form=r=>{const c=r?JSON.parse(r.configuration):{};edit('Widget',[field('name',r?.name),field('strategy',c.strategy||'hybrid',strategies),field('limit',c.limit||10),{...field('category_id',c.category_id,[{value:'',label:'All'},...cats.map(x=>({value:x.id,label:x.name}))]),required:false},field('weights',JSON.stringify(c.weights||[.2,.35,.45])),field('title',c.title||'Recommended for you'),field('theme',c.theme||'light',['light','dark']),field('status',r?.status||'active',['active','inactive'])],b=>api('/widgets'+(r?'/'+r.id:''),r?'PATCH':'POST',{name:b.name,status:b.status,configuration:{strategy:b.strategy,limit:Number(b.limit),category_id:b.category_id,weights:JSON.parse(b.weights),title:b.title,theme:b.theme}}))};p.append(btn('New widget',()=>form(null),''));table(p,await api('/widgets'),[['Name','name'],['Strategy',r=>JSON.parse(r.configuration).strategy],['Status','status']],r=>[btn('Edit',()=>form(r)),btn('Preview',async()=>{const d=await api('/recommendations','POST',{widget_id:r.id});const preview=panel('Preview: '+r.name);table(preview,d.products,[['Name','name'],['Score',x=>x.score.toFixed(3)]])}),btn('Deactivate',()=>confirmDelete('/widgets/'+r.id),'danger')]);return}
-if(page==='Experiments'){const p=panel('A/B experiments');const widgets=await api('/widgets');const form=r=>edit('Experiment',[field('name',r?.name),field('widget_id',r?.widget_id||widgets[0]?.id,widgets.map(x=>({value:x.id,label:x.name}))),field('strategy_a',r?.strategy_a||'popularity',strategies),field('strategy_b',r?.strategy_b||'hybrid',strategies),field('allocation',r?.allocation??50),field('status',r?.status||'draft',['draft','active','paused','complete'])],b=>{b.allocation=Number(b.allocation);return api('/experiments'+(r?'/'+r.id:''),r?'PATCH':'POST',b)});p.append(btn('New experiment',()=>form(null),''));table(p,await api('/experiments'),[['Name','name'],['A','strategy_a'],['B','strategy_b'],['Status','status']],r=>[btn('Edit',()=>form(r)),btn('Results',async()=>{const d=await api('/experiments/'+r.id+'/results');const p=panel('Experiment: '+r.name);p.append(node('h3','Variant A'));metrics(p,d.A);p.append(node('h3','Variant B'));metrics(p,d.B);p.append(node('p',d.warning,'muted'))})]);return}
-if(page==='Customers'){const p=panel('Customer privacy');table(p,await api('/customers'),[['Pseudonymous ID','id'],['Consent',r=>r.consent?'Granted':'Not granted'],['Updated','updated_at']],r=>[btn('Delete data',()=>confirmDelete('/customers/'+r.id),'danger')]);p.append(node('p','Consent changes originate on the storefront. Historical source profiles do not imply live tracking consent.','muted'));return}
-if(page==='API Keys'){const p=panel('Store integration');p.append(btn('Create key',()=>edit('API key',[field('scope','public',['public','server'])],async b=>{const r=await api('/stores/'+storeId+'/api-keys','POST',b);alert('Copy this key now: '+r.key)}),''));table(p,await api('/stores/'+storeId+'/api-keys'),[['Key ID','id'],['Scope','scope'],['Status','status']],r=>[btn('Rotate',async()=>{if(confirm('Rotate this key? Existing integrations must update.')){const k=await api('/api-keys/'+r.id+'/rotate','POST',{});alert('New key: '+k.key)}}),btn('Revoke',()=>confirmDelete('/api-keys/'+r.id),'danger')]);p.append(node('pre',`<script src="${location.origin}/recopilot.js"></script>\n<script src="${location.origin}/widget.js"></script>\nconst rp = new RecoPilot({apiBase: '${location.origin}/api/v1', apiKey: 'PUBLIC_KEY'});\n// After explicit opt-in: await rp.setConsent(true);\nrenderRecoPilotWidget(rp, element, 'WIDGET_ID');`,'code'));return}}
-catch(e){notice(e.message,true)}}if(token)boot().catch(()=>{sessionStorage.removeItem('rp-token');token=null});
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem('rp-token'),storeId=sessionStorage.getItem('rp-store');
+let user,stores=[],page='Products',revision=0;
+const writable=()=>user.role!=='staff';
+
+function node(tag,text,cls){
+  const el=document.createElement(tag);
+  if(text!=null)el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+}
+function report(error){
+  const target=$('app').hidden?$('login-message'):$('notice');
+  target.textContent=error.message;
+  target.className='error';
+}
+function btn(text,run,cls='secondary'){
+  const button=node('button',text,cls);
+  button.type='button';
+  button.onclick=()=>Promise.resolve().then(run).catch(report);
+  return button;
+}
+async function api(path,method='GET',body,scoped=true){
+  const res=await fetch('/api/v1'+path,{
+    method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),
+      ...(scoped&&storeId?{'x-store-id':storeId}:{})},
+    body:body===undefined?undefined:JSON.stringify(body)
+  });
+  const result=await res.json();
+  if(!res.ok)throw Error(result.error?.message||res.statusText);
+  return result.data;
+}
+function field(name,value='',options,required=true){
+  return {name,value,options,required};
+}
+function edit(title,fields,save){
+  $('dialogTitle').textContent=title;
+  $('edit-error').textContent='';
+  $('fields').replaceChildren();
+  for(const {name,value,options,required,label,type} of fields){
+    const caption=label||name.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+    const wrap=node('label',caption);
+    const input=node(options?'select':type==='textarea'?'textarea':'input');
+    input.name=name;
+    if(options){
+      for(const row of options)input.append(new Option(row.label??row,row.value??row));
+    }else if(input.tagName==='INPUT'){
+      input.type=type||(['password','email'].includes(name)?name:'text');
+      if(type==='number'){input.min=0;input.step=name==='price'?'0.01':'1'}
+    }
+    input.value=value??'';
+    input.required=required;
+    wrap.append(input);$('fields').append(wrap);
+  }
+  const submit=$('editForm').querySelector('[type=submit]');
+  $('editForm').onsubmit=async e=>{
+    e.preventDefault();
+    submit.disabled=true;
+    try{
+      await save(Object.fromEntries(new FormData(e.target)));
+      $('dialog').close();
+      if(user)await render();
+    }catch(error){$('edit-error').textContent=error.message}
+    finally{submit.disabled=false}
+  };
+  $('dialog').showModal();
+}
+function table(root,rows,columns,actions){
+  if(!rows.length){root.append(node('p','No records yet.','muted'));return}
+  const grid=node('table'),header=grid.createTHead().insertRow(),body=grid.createTBody();
+  for(const [label] of columns)header.append(node('th',label));
+  if(actions)header.append(node('th','Actions'));
+  for(const row of rows){
+    const tr=body.insertRow();
+    for(const [,val] of columns)tr.append(node('td',typeof val==='function'?val(row):row[val]??'—'));
+    if(actions)tr.insertCell().append(...actions(row));
+  }
+  root.append(grid);
+}
+function remove(label,path){
+  return btn(label,async()=>{
+    if(confirm(label+' this item?')){await api(path,'DELETE');await render()}
+  },'danger');
+}
+async function boot(){
+  user=await api('/auth/me','GET',undefined,false);
+  stores=await api('/stores','GET',undefined,false);
+  const active=stores.filter(s=>s.status==='active');
+  if(!active.some(s=>s.id===storeId))storeId=active[0]?.id||'';
+  sessionStorage.setItem('rp-store',storeId);
+  $('store').replaceChildren(...active.map(s=>new Option(s.name,s.id)));
+  $('store').value=storeId;
+  $('store').parentElement.hidden=!active.length;
+  $('login').hidden=true;$('app').hidden=false;
+  await render();
+}
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    const result=await api('/auth/login','POST',Object.fromEntries(new FormData(e.target)),false);
+    token=result.token;sessionStorage.setItem('rp-token',token);
+    await boot();
+  }catch(error){report(error)}
+};
+$('register').onclick=()=>edit('Create seller account',[field('name'),field('merchant'),field('email'),field('password')],async data=>{
+  await api('/auth/register','POST',data,false);
+  $('loginForm').elements.email.value=data.email;
+  $('login-message').textContent='Account created. Sign in to set up your store.';
+});
+$('logout').onclick=async()=>{
+  try{await api('/auth/logout','POST',{},false)}
+  finally{sessionStorage.removeItem('rp-token');sessionStorage.removeItem('rp-store');location.reload()}
+};
+$('store').onchange=e=>{
+  storeId=e.target.value;sessionStorage.setItem('rp-store',storeId);render();
+};
+$('refresh').onclick=()=>boot().catch(report);
+$('cancel').onclick=()=>$('dialog').close();
+
+const categories=async()=>[{value:'',label:'All products'},...(await api('/categories?limit=200')).map(c=>({value:c.id,label:c.name}))];
+async function products(root){
+  const options=await categories();
+  options[0].label='None';
+  const form=p=>edit(p?'Edit product':'New product',[
+    {...field('external_id',p?.external_id),label:'SKU'},field('name',p?.name),
+    {...field('price',p?.price??0),type:'number'},field('currency',p?.currency??'GBP'),
+    {...field('stock',p?.stock??0),type:'number'},
+    {...field('category_id',p?.category_id,options,false),label:'Category'},
+    field('status',p?.status??'active',['active','inactive']),
+    {...field('hidden',String(p?.hidden??0),[{value:'0',label:'Visible'},{value:'1',label:'Hidden'}]),label:'Visibility'},
+    {...field('description',p?.description,null,false),type:'textarea'},
+    field('brand',p?.brand,null,false),field('image_url',p?.image_url,null,false),field('product_url',p?.product_url,null,false)
+  ],data=>api('/products'+(p?'/'+p.id:''),p?'PATCH':'POST',{...data,price:Number(data.price),stock:Number(data.stock),hidden:data.hidden==='1'}));
+  const search=node('input'),toolbar=node('form',null,'toolbar'),rows=node('div');
+  search.type='search';search.placeholder='Search products';search.setAttribute('aria-label',search.placeholder);
+  let offset=0,seq=0;
+  const load=async()=>{
+    const id=++seq;
+    const items=await api('/products?'+new URLSearchParams({limit:51,offset,search:search.value.trim()}));
+    if(id!==seq)return;
+    rows.replaceChildren();
+    table(rows,items.slice(0,50),[['Product','name'],['SKU','external_id'],['Price',p=>p.currency+' '+Number(p.price).toFixed(2)],
+      ['Stock','stock'],['Status',p=>p.status==='inactive'?'Inactive':p.hidden?'Hidden':p.stock?'Active':'Sold out']],
+      writable()?p=>[btn('Edit',()=>form(p)),...(p.status==='active'?[remove('Archive','/products/'+p.id)]:[])]:null);
+    back.disabled=!offset;next.disabled=items.length<=50;
+  };
+  const back=btn('Previous',()=>{offset-=50;return load()}),next=btn('Next',()=>{offset+=50;return load()});
+  const submit=node('button','Search','secondary');
+  toolbar.onsubmit=e=>{e.preventDefault();offset=0;load().catch(report)};
+  toolbar.append(search,submit);
+  if(writable())toolbar.append(btn('New product',()=>form(null),''),btn('Import CSV',()=>edit('Import products',[
+    {...field('csv','external_id,name,price,stock\n'),type:'textarea',label:'CSV rows'}
+  ],async data=>{
+    const job=await api('/products/import','POST',data);
+    for(let i=0;i<20;i++){
+      await new Promise(resolve=>setTimeout(resolve,500));
+      const result=await api('/imports/'+job.id);
+      if(result.status==='complete')return;
+      if(result.status==='failed')throw Error('Import failed. Check the CSV values.');
+    }
+    throw Error('Import is still queued. Close this window and refresh later.');
+  })));
+  const controls=node('div',null,'actions');controls.append(back,next);
+  root.append(toolbar,rows,controls);await load();
+}
+async function recommendations(root){
+  const [rules,options,stats]=await Promise.all([api('/widgets'),categories(),api('/analytics')]);
+  const form=rule=>{
+    const c=rule?JSON.parse(rule.configuration):{};
+    edit('Recommendation settings',[
+      field('name',rule?.name||'Shop picks'),
+      {...field('category_id',c.category_id,options,false),label:'Recommend from'},
+      {...field('limit',c.limit??6),label:'Number of products',type:'number'},
+      field('status',rule?.status||'active',['active','inactive'])
+    ],data=>api('/widgets'+(rule?'/'+rule.id:''),rule?'PATCH':'POST',{
+      name:data.name,status:data.status,configuration:{strategy:'hybrid',...c,category_id:data.category_id||null,limit:Number(data.limit)}
+    }));
+  };
+  const active=rules.find(r=>r.status==='active');
+  if(writable()&&!rules.length)root.append(btn('Set up recommendations',()=>form(null),''));
+  root.append(node('p',active?'Shop recommendations use “'+active.name+'”.':'Recommendations are off.'));
+  table(root,rules,[['Name','name'],['Selection',r=>options.find(o=>o.value===(JSON.parse(r.configuration).category_id||''))?.label||'Missing category'],['Status','status']],
+    writable()?r=>[btn('Edit',()=>form(r))]:null);
+  if(active){
+    const preview=await api('/recommendations','POST',{widget_id:active.id});
+    root.append(node('h2','Preview'));
+    if(!preview.products.length)root.append(node('p','No available products match this selection. Edit the rule to choose another category or all products.','muted'));
+    else table(root,preview.products,[['Product','name'],['Price',p=>p.currency+' '+Number(p.price).toFixed(2)]]);
+  }
+  const d=stats.overview;
+  root.append(node('h2','Recommendation activity'),node('p',d.impressions+' impressions · '+d.clicks+' clicks · '+d.orders+' attributed orders'));
+}
+async function render(){
+  const current=++revision;
+  const pages=['Products','Categories','Recommendations','Stores','Customers'];
+  if(user.role==='admin')pages.push('Merchants');
+  $('nav').replaceChildren(...pages.map(name=>btn(name,()=>{page=name;return render()},page===name?'active':'')));
+  $('heading').textContent=page;$('notice').textContent='';
+  const root=node('div',null,'panel');
+  $('content').replaceChildren(root);
+  try{
+    if(page==='Merchants'){
+      table(root,await api('/admin/merchants','GET',undefined,false),[['Merchant','name'],['Status','status']],r=>[btn('Toggle status',async()=>{
+        await api('/admin/merchants/'+r.id,'PATCH',{status:r.status==='active'?'inactive':'active'},false);await boot();
+      })]);return;
+    }
+    if(page==='Stores'){
+      const form=s=>edit(s?'Edit store':'New store',[field('name',s?.name),field('domain',s?.domain||location.origin)],async data=>{
+        const result=await api('/stores'+(s?'/'+s.id:''),s?'PATCH':'POST',data,false);
+        if(!s)storeId=result.id;
+        await boot();
+      });
+      if(user.role==='owner')root.append(btn('New store',()=>form(null),''));
+      table(root,stores,[['Name','name'],['Domain','domain'],['Status','status']],writable()?s=>s.status==='active'?[btn('Edit',()=>form(s))]:[]:null);
+      return;
+    }
+    if(!storeId){root.append(node('h2','Create a store first'),btn('Go to stores',()=>{page='Stores';return render()}));return}
+    if(page==='Products')await products(root);
+    if(page==='Categories'){
+      const form=c=>edit('Category',[field('name',c?.name)],data=>api('/categories'+(c?'/'+c.id:''),c?'PATCH':'POST',data));
+      if(writable())root.append(btn('New category',()=>form(null),''));
+      table(root,await api('/categories?limit=200'),[['Name','name']],writable()?c=>[btn('Edit',()=>form(c)),remove('Delete','/categories/'+c.id)]:null);
+    }
+    if(page==='Recommendations')await recommendations(root);
+    if(page==='Customers'){
+      root.append(node('h2','Customer privacy'));
+      table(root,await api('/customers'),[['Visitor ID','id'],['Tracking',r=>r.consent?'Allowed':'Off'],['Last updated','updated_at']],
+        writable()?r=>[remove('Delete data','/customers/'+r.id)]:null);
+    }
+  }catch(error){if(current===revision)report(error)}
+}
+if(token)boot().catch(()=>{sessionStorage.removeItem('rp-token');token=null});

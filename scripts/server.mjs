@@ -60,6 +60,6 @@ http.createServer(async(req,res)=>{
  }finally{
   admissionRelease?.();
  }
-}).listen(port,backlog,()=>console.log(`RecoPilot http://localhost:${port} (backlog ${backlog})`));
+}).listen({port,host:process.env.LISTEN_HOST,backlog},()=>console.log(`RecoPilot http://localhost:${port} (backlog ${backlog})`));
 
 setInterval(()=>runJobs(db).catch(console.error),2000).unref();

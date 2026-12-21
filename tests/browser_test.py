@@ -3,13 +3,13 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "reports" / "live-testing"
+EVIDENCE = ROOT / "reports" / "live-testing" / "shopping"
 BASE = "http://127.0.0.1:3099"
 
 def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        env = {**os.environ, "SQLITE_PATH": str(Path(tmp) / "browser.db"), "PORT": "3099", "DEMO_DOMAIN": "http://localhost:3099"}
+        env = {**os.environ, "DATABASE_URL": "", "REDIS_URL": "", "REDIS_REST_URL": "", "NODE_ENV": "development", "DEMO_MODE": "true", "SQLITE_PATH": str(Path(tmp) / "browser.db"), "PORT": "3099", "DEMO_DOMAIN": "http://localhost:3099"}
         subprocess.run(["node", "scripts/seed.mjs"], cwd=ROOT, env=env, check=True, capture_output=True, text=True)
         srv = subprocess.Popen(["node", "scripts/server.mjs"], cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -32,7 +32,7 @@ def main():
                 onboarding.on("pageerror", lambda e: errors.append(str(e)))
                 onboarding.on("requestfailed", lambda r: failed_requests.append({"url": r.url, "error": r.failure}))
                 onboarding.on("response", lambda r: bad_responses.append({"url": r.url, "status": r.status}) if r.status >= 400 else None)
-                onboarding.goto(BASE, wait_until="networkidle")
+                onboarding.goto(BASE + "/seller.html", wait_until="networkidle")
                 registered = onboarding.evaluate("""async () => { const r=await fetch('/api/v1/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Browser Owner',merchant:'Browser Test Merchant',email:'browser-owner@example.test',password:'BrowserTest!2026'})}); return {status:r.status,body:await r.json()}; }""")
                 assert registered["status"] == 201, registered
                 onboarding.locator("#loginForm [name=email]").fill("browser-owner@example.test")
@@ -48,14 +48,11 @@ def main():
                 onboarding.locator("[name=domain]").fill(BASE)
                 onboarding.get_by_role("button", name="Save").click()
                 expect(onboarding.get_by_role("heading", name="Stores")).to_be_visible()
-                onboarding.get_by_role("button", name="API Keys", exact=True).click()
-                onboarding.get_by_role("button", name="Create key").click()
-                expect(onboarding.locator("dialog")).to_be_visible()
+                expect(onboarding.get_by_role("cell", name="Browser Gift Store")).to_be_visible()
                 key_result = onboarding.evaluate("""async () => { const token=sessionStorage.getItem('rp-token'),store=sessionStorage.getItem('rp-store'); const r=await fetch('/api/v1/stores/'+store+'/api-keys',{method:'POST',headers:{authorization:'Bearer '+token,'x-store-id':store,'content-type':'application/json'},body:JSON.stringify({scope:'public'})}); return {status:r.status,body:await r.json()}; }""")
                 assert key_result["status"] == 201, key_result
                 public_key = key_result["body"]["data"]["key"]
-                onboarding.get_by_role("button", name="Cancel").click()
-                evidence["scenarios"]["merchant onboarding and store setup"] = {"status":"PASS","details":"Registration request in browser page context; sign-in, store creation and API key screen through dashboard UI."}
+                evidence["scenarios"]["merchant onboarding and store setup"] = {"status":"PASS","details":"Seller login and store setup in UI, integration key created through API."}
                 onboarding.get_by_role("button", name="Products", exact=True).click()
                 onboarding.get_by_role("button", name="New product").click()
                 onboarding.locator("[name=external_id]").fill("browser-journey")
@@ -68,15 +65,17 @@ def main():
                 expect(onboarding.get_by_text("Browser journey lantern", exact=True)).to_be_visible()
                 onboarding.screenshot(path=str(EVIDENCE / "catalog.png"), full_page=True)
                 evidence["scenarios"]["catalog create and search"] = {"status":"PASS","evidence":"catalog.png"}
-                onboarding.get_by_role("button", name="Widgets", exact=True).click()
-                onboarding.get_by_role("button", name="New widget").click()
+                onboarding.get_by_role("button", name="Recommendations", exact=True).click()
+                onboarding.get_by_role("button", name="Set up recommendations").click()
                 onboarding.locator("[name=name]").fill("Browser Recommendations")
                 onboarding.get_by_role("button", name="Save").click()
-                onboarding.get_by_role("button", name="Experiments", exact=True).click()
-                onboarding.get_by_role("button", name="New experiment").click()
-                onboarding.locator("[name=name]").fill("Browser A/B")
-                onboarding.locator("[name=status]").select_option("active")
-                onboarding.get_by_role("button", name="Save").click()
+                expect(onboarding.get_by_text("Preview", exact=True)).to_be_visible()
+                experiment = onboarding.evaluate("""async () => {
+                  const headers={'content-type':'application/json',authorization:'Bearer '+sessionStorage.getItem('rp-token'),'x-store-id':sessionStorage.getItem('rp-store')};
+                  const widget=(await (await fetch('/api/v1/widgets',{headers})).json()).data[0];
+                  return (await fetch('/api/v1/experiments',{method:'POST',headers,body:JSON.stringify({name:'Browser A/B',widget_id:widget.id,status:'active'})})).status;
+                }""")
+                assert experiment == 201
                 stable = onboarding.evaluate("""async (key) => {
                   const store=sessionStorage.getItem('rp-store'), token=sessionStorage.getItem('rp-token');
                   const h={'content-type':'application/json','x-api-key':key};
@@ -104,19 +103,52 @@ def main():
                 shop.on("pageerror", lambda e: errors.append(str(e)))
                 shop.on("requestfailed", lambda r: failed_requests.append({"url": r.url, "error": r.failure}))
                 shop.on("response", lambda r: bad_responses.append({"url": r.url, "status": r.status}) if r.status >= 400 else None)
-                shop.goto(BASE + "/storefront.html", wait_until="networkidle")
+                shop.goto(BASE, wait_until="networkidle")
+                expect(shop.get_by_role("heading", name="Gift shop")).to_be_visible()
+                shop.screenshot(path=str(EVIDENCE / "shop-home.png"))
+                shop.set_viewport_size({"width":375,"height":812})
+                assert shop.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                shop.screenshot(path=str(EVIDENCE / "shop-mobile.png"))
+                shop.set_viewport_size({"width":1440,"height":900})
+                shop.locator("#more").click()
+                expect(shop.locator("#products article")).to_have_count(40)
+                shop.locator("#sort").select_option("asc")
+                prices=shop.locator("#products .price").all_text_contents()
+                values=[float(x[1:].replace(",","")) for x in prices]
+                assert values == sorted(values)
+                shop.locator("#products .heart").first.click()
+                shop.locator("#saved").click()
+                expect(shop.locator("#products article")).to_have_count(1)
+                shop.locator("#products .add").click()
+                shop.reload(wait_until="networkidle")
+                expect(shop.locator("#count")).to_have_text("1")
+                shop.locator("#basket").click()
+                shop.get_by_role("button", name="Increase quantity").click()
+                expect(shop.locator("#count")).to_have_text("2")
+                shop.get_by_role("button", name="Remove", exact=True).click()
+                shop.locator("#continue").click()
+                shop.locator("#saved").click()
+                expect(shop.locator("#products article")).to_have_count(1)
+                shop.locator("#all").click()
+                evidence["scenarios"]["mobile layout, paging, sorting, saved items and cart persistence"]={"status":"PASS"}
                 shop.get_by_label("Search the catalog").fill("HEART")
                 expect(shop.locator("#products article").first).to_be_visible()
                 shop.get_by_label("Search the catalog").fill("no-such-demo-product")
                 expect(shop.get_by_text("No matching in-stock products.")).to_be_visible()
                 shop.get_by_label("Search the catalog").fill("HEART")
                 expect(shop.locator("#products article").first).to_be_visible()
+                shop.locator("#preferences").click()
                 shop.get_by_role("button", name="Allow tracking").click()
-                shop.locator("#products").get_by_role("button", name="View details").first.click()
-                expect(shop.locator("#product-detail h3")).to_be_visible()
-                shop.screenshot(path=str(EVIDENCE / "product-detail.png"), full_page=True)
-                shop.locator("#recommendations").get_by_role("button", name="View product").first.click()
-                expect(shop.locator("#cart").get_by_text("×")).to_be_visible()
+                expect(shop.locator("#consent-state")).to_have_text("On")
+                shop.locator("#products .view").first.click()
+                expect(shop.locator("#product-title")).to_be_visible()
+                shop.screenshot(path=str(EVIDENCE / "product-detail.png"))
+                shop.get_by_role("button",name="Find similar gifts").click()
+                shop.locator("#recommendations .view").first.click()
+                expect(shop.locator("#count")).to_have_text("0")
+                shop.locator("#product-detail").get_by_role("button",name="Add to cart").click()
+                expect(shop.locator("#count")).to_have_text("1")
+                shop.locator("#basket").click()
                 shop.get_by_role("button", name="Complete simulated checkout").click()
                 expect(shop.get_by_text("purchase attributed to a recommendation")).to_be_visible()
                 shop.screenshot(path=str(EVIDENCE / "simulated-checkout.png"), full_page=True)
@@ -124,15 +156,17 @@ def main():
                 metrics = shop.evaluate("""async () => { const auth=await (await fetch('/api/v1/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'demo@recopilot.local',password:'LocalDemo!2026'})})).json(); const stores=await (await fetch('/api/v1/stores',{headers:{authorization:'Bearer '+auth.data.token}})).json(); const h={authorization:'Bearer '+auth.data.token,'x-store-id':stores.data[0].id}; return {overview:(await (await fetch('/api/v1/analytics?from=0000&to=9999',{headers:h})).json()).data.overview,customers:(await (await fetch('/api/v1/customers',{headers:h})).json()).data}; }""")
                 assert metrics["overview"]["impressions"] >= 1 and metrics["overview"]["clicks"] >= 1 and metrics["overview"]["orders"] == 1
                 browser_customer = max(metrics["customers"], key=lambda c:c["updated_at"])
-                shop.get_by_role("button", name="Decline / withdraw").click()
-                expect(shop.get_by_text("Tracking disabled. Previously saved activity remains until deleted in Customer privacy.")).to_be_visible()
-
-                # Merchant dashboard reads persisted attribution.
-                shop.goto(BASE, wait_until="networkidle")
+                shop.locator("#continue").click()
+                shop.locator("#preferences").click()
+                shop.get_by_role("button", name="Turn off tracking").click()
+                expect(shop.locator("#consent-state")).to_have_text("Off")
+                shop.get_by_role("link",name="Seller area").click()
+                shop.locator("#loginForm [name=email]").fill("demo@recopilot.local")
+                shop.locator("#loginForm [name=password]").fill("LocalDemo!2026")
                 shop.get_by_role("button", name="Sign in").click()
-                expect(shop.get_by_role("heading", name="Overview")).to_be_visible()
-                shop.get_by_role("button", name="Analytics", exact=True).click()
-                expect(shop.get_by_text("Impressions by day")).to_be_visible()
+                expect(shop.get_by_role("heading", name="Products")).to_be_visible()
+                shop.get_by_role("button", name="Recommendations", exact=True).click()
+                expect(shop.get_by_text("Recommendation activity")).to_be_visible()
                 shop.screenshot(path=str(EVIDENCE / "analytics.png"), full_page=True)
                 evidence["scenarios"]["persisted analytics and dashboard"] = {"status":"PASS","analytics":metrics["overview"],"evidence":"analytics.png"}
                 shop.get_by_role("button", name="Customers", exact=True).click()

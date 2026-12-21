@@ -1,6 +1,7 @@
 node_modules/
 .netlify/
 .env
+.local/
 *.db
 *.sqlite
 *.db-shm
