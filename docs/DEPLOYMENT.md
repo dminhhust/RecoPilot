@@ -14,7 +14,7 @@ Set `SQLITE_PATH`, `SEED_PATH`, and demo values in the environment when using an
 
 ## PostgreSQL/Redis adapters
 
-For a prepared local demo, run `npm run start:local` from the repository root. It loads the ignored `.env`. Use `LISTEN_HOST=127.0.0.1` for local access and leave demo checkout disabled. The server migrates on startup. Keep this command running while using the dashboard.
+For a prepared local demo, run `npm.cmd run start:local` from the repository root. It loads the ignored `.env`. Use `LISTEN_HOST=127.0.0.1` for loopback access. Set `DEMO_MODE=true` only for local simulated checkout. Switching it off hides order controls without erasing saved orders or restoring reserved stock. The server migrates on startup. Migration 003 adds shopper accounts, store publication and links between marketplace checkouts and seller orders. It lists the original UCI demo store unless the owner has already unpublished it. Other sellers opt in through the Stores page. Migration 004 stores account shopping lists, their revision and consented visitor links. The first signed-in visit imports older browser lists. Keep this command running while using the dashboard.
 
 For an existing native PostgreSQL cluster, setting `LOCAL_PG_DATA=.local/pgdata` lets the launcher start that cluster with `pg_ctl` on the explicit loopback port in `DATABASE_URL`. It stops only the cluster it started on a normal Ctrl+C exit. The prepared Windows demo uses PostgreSQL 16 on port 55432. Keep `.local/` private because it contains database and initialization credentials. Omit `LOCAL_PG_DATA` for Compose or any separately managed database.
 

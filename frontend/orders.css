@@ -1,0 +1,17 @@
+.receipt{display:block;border:1px solid #dfe5df;border-radius:14px;padding:18px;margin:16px 0;background:white}
+.receipt>div:not(.actions){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.receipt-title{font-weight:650}
+.receipt-title span+span{font-size:13px;border-radius:18px;background:#fff0d6;color:#805419;padding:4px 10px}
+.receipt:is([data-status=ready],[data-status=completed]) .receipt-title span+span{background:#e1f4e9;color:#136047}
+.receipt[data-status=cancelled] .receipt-title span+span{background:#fae8e5;color:#912f26}
+.receipt time{display:block;color:#61756c;font-size:13px;margin:4px 0 16px}
+.receipt-line{font-size:14px;margin-top:8px}
+.receipt-line span:first-child{overflow-wrap:anywhere}
+.receipt-line span:last-child{white-space:nowrap}
+.receipt-total{border-top:1px solid #dfe5df;padding-top:10px;margin-top:12px;font-weight:650}
+#receipts{width:min(520px,94vw)}
+#receipts .secondary{width:100%}
+#order-state{padding:12px;border-radius:10px;background:#eef4ed}
+#order-state.error{background:#fbe8e2;color:#8b3020}
+#drawer #history{display:flex;margin:15px auto;font-size:14px}
+@media(max-width:390px){.receipt{padding:12px}.receipt-title span+span{font-size:12px}}

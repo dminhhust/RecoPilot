@@ -1,0 +1,13 @@
+Γ£ö checkout reserves all lines once and snapshots prices without tracking (923.4321ms)
+Γ£ö invalid carts, unavailable stock and stale prices roll back fully (12.1302ms)
+Γ£ö two buyers cannot buy the last unit, and cancellation restocks exactly once (15.7335ms)
+Γ£ö cancelling an opted-in order reverses its purchase events (22.4433ms)
+Γ£ö production disables every local order endpoint (6.943ms)
+Γä╣ tests 5
+Γä╣ suites 0
+Γä╣ pass 5
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1181.365

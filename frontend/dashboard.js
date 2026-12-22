@@ -1,3 +1,4 @@
+import {orderCard,orderNumber} from './order-card.js';
 const $=id=>document.getElementById(id);
 let token=sessionStorage.getItem('rp-token'),storeId=sessionStorage.getItem('rp-store');
 let user,stores=[],page='Products',revision=0;
@@ -190,9 +191,47 @@ async function recommendations(root){
   const d=stats.overview;
   root.append(node('h2','Recommendation activity'),node('p',d.impressions+' impressions · '+d.clicks+' clicks · '+d.orders+' attributed orders'));
 }
+async function orders(root){
+  const list=node('div'),controls=node('div',null,'actions');
+  const shop=storeId;
+  let offset=0;
+  const previous=btn('Previous',()=>{offset-=20;return load()});
+  const next=btn('Next',()=>{offset+=20;return load()});
+  controls.append(previous,next);
+  root.append(node('p','Simulated pickup orders. Cancelling an order returns its items to stock.','muted'),list,controls);
+  async function load(){
+    if(shop!==storeId||!root.isConnected)return;
+    previous.disabled=next.disabled=true;
+    const result=await api('/orders?offset='+offset);
+    list.replaceChildren();
+    if(!result.orders.length)list.append(node('p','No demo orders yet.'));
+    for(const order of result.orders){
+      const card=orderCard(order);
+      list.append(card);
+      if(!writable()||!['placed','ready'].includes(order.status))continue;
+      const actions=node('div',null,'actions');
+      const change=async status=>{
+        if(shop!==storeId||!root.isConnected)return;
+        if(status==='cancelled'&&!confirm('Cancel '+orderNumber(order.id)+' and return all items to stock?'))return;
+        actions.inert=true;
+        try{
+          await api('/orders/'+order.id,'PATCH',{status});
+          await load();
+        }finally{actions.inert=false}
+      };
+      actions.append(btn('Cancel order',()=>change('cancelled'),'danger'),
+        order.status==='placed'?btn('Mark ready',()=>change('ready'),''):btn('Mark collected',()=>change('completed'),''));
+      card.append(actions);
+    }
+    controls.hidden=!offset&&!result.more;
+    previous.disabled=!offset;next.disabled=!result.more;
+  }
+  await load();
+}
 async function render(){
   const current=++revision;
   const pages=['Products','Categories','Recommendations','Stores','Customers'];
+  if(user.demo_checkout)pages.splice(1,0,'Orders');
   if(user.role==='admin')pages.push('Merchants');
   $('nav').replaceChildren(...pages.map(name=>btn(name,()=>{page=name;return render()},page===name?'active':'')));
   $('heading').textContent=page;$('notice').textContent='';
@@ -211,11 +250,21 @@ async function render(){
         await boot();
       });
       if(user.role==='owner')root.append(btn('New store',()=>form(null),''));
+      const selected=stores.find(s=>s.id===storeId&&s.status==='active');
+      if(selected){
+        const {published}=await api('/publication');
+        root.append(node('p',selected.name+(published?' is listed in the marketplace.':' is private. Only published stores appear in the marketplace.')));
+        if(writable())root.append(btn(published?'Unpublish store':'Publish store',async()=>{
+          await api('/publication','PATCH',{published:!published});
+          await render();
+        }));
+      }
       table(root,stores,[['Name','name'],['Domain','domain'],['Status','status']],writable()?s=>s.status==='active'?[btn('Edit',()=>form(s))]:[]:null);
       return;
     }
     if(!storeId){root.append(node('h2','Create a store first'),btn('Go to stores',()=>{page='Stores';return render()}));return}
     if(page==='Products')await products(root);
+    if(page==='Orders')await orders(root);
     if(page==='Categories'){
       const form=c=>edit('Category',[field('name',c?.name)],data=>api('/categories'+(c?'/'+c.id:''),c?'PATCH':'POST',data));
       if(writable())root.append(btn('New category',()=>form(null),''));

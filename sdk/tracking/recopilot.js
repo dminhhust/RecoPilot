@@ -12,10 +12,10 @@
       if (consent) this.ready = this.setConsent(true);
     }
 
-    async request(path, data) {
+    async request(path, data, buyerToken) {
       const response = await fetch(this.api + path, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-api-key': this.key },
+        headers: { 'content-type': 'application/json', 'x-api-key': this.key, ...(buyerToken ? {authorization: 'Bearer ' + buyerToken} : {}) },
         body: JSON.stringify(data)
       });
       const result = await response.json();
@@ -95,12 +95,12 @@
       return this.request('/recommendations', { widget_id, ...context, ...(this.consent ? { visitor_id: this.visitor } : {}) });
     }
 
-    async demoCheckout(order_reference, items, attribution = null) {
-      await this.ready;
-      if (!this.consent) return null;
+    async demoCheckout(order_reference, items, attribution = null, currency, buyerToken) {
+      await this.ready.catch(() => {});
       return this.request('/demo/checkout', {
-        order_reference, items, attribution, visitor_id: this.visitor, session_id: this.session
-      });
+        order_reference, items, currency,
+        ...(this.consent ? { attribution, visitor_id: this.visitor, session_id: this.session } : {})
+      }, buyerToken);
     }
 
     view(product_id) { return this.enqueue('product_view', product_id); }

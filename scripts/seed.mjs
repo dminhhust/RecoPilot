@@ -25,6 +25,7 @@ await db.tx(async t=>{
   await t.run("INSERT INTO merchants(id,name) VALUES (?,?) ON CONFLICT(id) DO NOTHING",[merchant,"UCI historical retail demo"]);
   await t.run("INSERT INTO users(id,merchant_id,email,name,role,password_hash) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",[owner,merchant,process.env.DEMO_EMAIL||"demo@recopilot.local",process.env.DEMO_NAME||"Demo owner","owner",password(demoPassword)]);
   await t.run("INSERT INTO stores(id,merchant_id,name,domain,retention_days,model_version) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",[s,merchant,process.env.DEMO_STORE_NAME||"UK gift retailer (historical sample)",process.env.DEMO_DOMAIN||"http://localhost:3000",3650,modelVersion]);
+  await t.run('INSERT INTO marketplace_stores(store_id,published) VALUES (?,1) ON CONFLICT(store_id) DO NOTHING',[s]);
   for(const [kid,k,scope] of [["uci-demo-public",key,"public"],["uci-demo-server",serverKey,"server"]])
     await t.run("INSERT INTO api_keys(id,store_id,key_hash,scope,created_at) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING",[kid,s,hash(k),scope,now()]);
   await t.run("INSERT INTO categories(id,store_id,name) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING",["uci-uncategorized",s,"Uncategorized (source omitted category)"]);

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>RecoPilot · Gift shop</title>
   <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="orders.css">
 </head>
 <body>
   <header><div class="wrap top">
@@ -13,6 +14,7 @@
       <input type="search" id="search" aria-label="Search the catalog" placeholder="Search gifts" autocomplete="off" maxlength="100">
     </label>
     <a class="seller" href="seller.html"><span data-icon="store"></span>Seller area</a>
+    <button id="account" disabled>Sign in</button>
     <button id="basket" class="primary"><span data-icon="bag"></span>Cart <span id="count">0</span></button>
   </div></header>
   <main class="wrap">
@@ -26,6 +28,7 @@
         <button id="picks" aria-pressed="false"><span data-icon="star"></span>Recommended</button>
         <button id="saved" aria-pressed="false"><span data-icon="heart"></span>Saved</button>
       </nav>
+      <select id="seller-filter" aria-label="Filter by store" hidden><option value="">All stores</option></select>
       <label class="sort"><span data-icon="sort"></span>
         <select id="sort" aria-label="Sort products">
           <option value="">Default order</option>
@@ -34,6 +37,13 @@
           <option value="name">Name A–Z</option>
         </select>
       </label>
+    </div>
+    <div id="discovery" role="group" aria-label="Recommendation collections" hidden>
+      <button id="personal" hidden>For you</button>
+      <button id="popular">Popular</button>
+      <button id="recent" hidden>Recently viewed</button>
+      <button id="similar" hidden>Similar items</button>
+      <button id="together" hidden>Frequently bought together</button>
     </div>
     <p id="catalog-state" role="status">Loading gifts…</p>
     <section id="products" class="grid" aria-label="Products"></section>
@@ -52,15 +62,41 @@
     <div id="cart"></div>
     <div id="totals"></div>
     <p id="checkout-info" class="subtle"></p>
-    <button class="primary" id="purchase" hidden>Complete simulated checkout</button>
-    <button id="continue" class="secondary">Continue shopping</button>
     <p id="order-state" role="status"></p>
+    <button class="primary" id="purchase" hidden>Place demo order</button>
+    <button id="continue" class="secondary">Continue shopping</button>
+    <button id="history" hidden>My orders</button>
+  </dialog>
+  <dialog id="receipts" aria-labelledby="orders-heading">
+    <button class="close" aria-label="Close orders" data-icon="close"></button>
+    <h2 id="orders-heading">My orders</h2>
+    <p class="subtle"><span id="history-info">Your last 50 demo orders on this browser.</span> No payment or delivery.</p>
+    <div id="receipt-list" aria-live="polite"></div>
+    <button id="reload-orders" class="secondary">Refresh status</button>
+  </dialog>
+  <dialog id="customer" aria-labelledby="account-title">
+    <button class="close" aria-label="Close account" data-icon="close"></button>
+    <h2 id="account-title">Shopper sign in</h2>
+    <form id="customer-form">
+      <p class="subtle" id="sign-in-reason">Sign in to add products to your cart, check out and see your orders.</p>
+      <label hidden>Name<input name="name" maxlength="80" autocomplete="name" disabled required></label>
+      <label>Email<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" minlength="10" maxlength="128" autocomplete="current-password" required></label>
+      <button class="primary" id="sign-in">Sign in</button>
+      <button type="button" id="switch-mode">Create a shopping account</button>
+    </form>
+    <div id="profile" hidden>
+      <p id="identity"></p>
+      <button class="primary" id="account-orders">My orders</button>
+      <button class="secondary" id="logout">Sign out</button>
+    </div>
+    <p id="account-error" role="alert"></p>
   </dialog>
   <dialog id="privacy" aria-labelledby="privacy-title">
     <button class="close" aria-label="Close preferences" data-icon="close"></button>
     <h2 id="privacy-title">Personalization</h2>
-    <p>Allow this shop to save your searches, product views, cart activity and recommendation interactions to personalize suggestions and measure clicks. You can shop without tracking.</p>
-    <p class="subtle">Turning this off stops tracking. It does not erase previously saved activity.</p>
+    <p>Use views, saved items, cart activity and purchases to recommend products across stores. Each store records activity on its own products. Searches are shared only when browsing one store.</p>
+    <p class="subtle">When signed in, this choice applies across devices. Your cart and favorites sync even with personalization off. Turning it off stops tracking and keeps previous activity on file.</p>
     <div class="actions"><button id="allow" class="primary">Allow tracking</button><button id="deny" class="secondary">Keep off</button></div>
     <p id="state" role="status"></p>
   </dialog>

@@ -9,8 +9,9 @@ export function prepareEventSnapshot(events=[]){
   for(const e of events){
     if(!e.product_id)continue;
     const weight=eventWeights[e.event_type]||0;
+    if(!weight)continue;
     popularity.set(e.product_id,(popularity.get(e.product_id)||0)+weight);
-    if(!weight||!e.customer_id)continue;
+    if(!e.customer_id)continue;
     if(!usersByProduct.has(e.product_id))usersByProduct.set(e.product_id,new Set());
     if(!productsByUser.has(e.customer_id))productsByUser.set(e.customer_id,new Set());
     usersByProduct.get(e.product_id).add(e.customer_id);

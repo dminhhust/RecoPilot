@@ -91,3 +91,32 @@ dialog .close{border:1px solid var(--line)}
 }
 @media(max-width:390px){nav svg,#basket svg{display:none}.top{gap:10px}.quiet{font-size:12px}h1{font-size:31px}.brand{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.art svg{transition:none}}
+
+#account{font-size:14px;white-space:nowrap}
+#seller-filter{max-width:25%;margin-left:auto;text-overflow:ellipsis;font-size:14px}
+.store-name{display:block;margin-top:4px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#customer-form,#profile{display:grid;gap:16px;margin-top:18px;overflow-wrap:anywhere}
+#customer-form label{font-weight:600;font-size:14px}
+#customer-form input{display:block;width:100%;margin-top:4px;border:1px solid #b9c9c2;border-radius:10px;padding:10px}
+#account-error{color:#9b3129}
+@media(max-width:800px){
+  .tools{flex-wrap:wrap;gap:4px}
+  #seller-filter{max-width:48%;margin:0}
+  .tools:has(#seller-filter:not([hidden])) nav{width:100%}
+  .tools:has(#seller-filter:not([hidden])) .sort{position:static;margin-left:auto}
+}
+@media(max-width:540px){
+  .top{gap:10px}
+  .seller{order:5;flex:0 0 auto}
+  .search{flex:1 1 55%;min-width:0}
+  #basket{padding:9px 12px}
+}
+
+#discovery{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+#discovery button{border-radius:24px;padding:8px 14px;font-size:14px;background:#edf3ef;color:var(--green)}
+#discovery button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:680px){
+  .tools:has(#seller-filter[hidden]):has(+ #discovery:not([hidden])) .sort{position:static;margin-left:auto}
+  #discovery{margin-top:12px;gap:5px}
+  #discovery button{font-size:12px;padding:8px 10px}
+}

@@ -15,3 +15,7 @@
 | KI-11 | P2 | Docker API access was denied and port 5432 rejected the Compose credentials. | The host launcher resolved the isolated listener timeout. Desktop Chrome opened the historical sample dashboard. Native PostgreSQL 16.14 (55432) and TCP Redis 7.4.12 (6379) passed the host checks in `reports/live-testing/host-postgres-smoke.log`. | Use `npm run start:local` for this demo. Verify the Docker port mapping and credentials before switching databases. | Local demo verified, Docker mapping unverified |
 
 The arbitrary score threshold, unsafe URL scheme handling, SDK retry limits, storefront search/checkout journey, and sample-only data documentation defects found during earlier work were corrected and covered by regression or browser evidence. The independent audit also fixed owner-forged consent, public purchase-event injection, Redis outage handling, consent withdrawal retry state, and inaccurate storefront status text; evidence is in `reports/independent_acceptance/ACCEPTANCE_REPORT.md`. They are not open items.
+
+## Account shopping and discovery
+
+Account edits refresh on actions and window focus. An idle open browser does not receive live updates. Stale checkout revisions are rejected. The marketplace discovery endpoint scores the available catalog on request. Its ranking weights and latency have not been evaluated on a new holdout or under production load. Local browser and integration checks cover functional behavior only.

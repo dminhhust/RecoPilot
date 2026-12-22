@@ -1,3 +1,6 @@
+import {requireBuyer} from './services/buyers.mjs';
+import {marketplace} from './services/marketplace.mjs';
+import {checkout,guestOrders,sellerOrders,changeStatus} from './services/orders.mjs';
 import {parseCsv} from './adapters/csv.mjs';
 import {id,now,hash,text,num,integer,requireThat,HttpError,strategy,json,password} from './domain/core.mjs';import {randomBytes} from 'node:crypto';import {one} from './infrastructure/db.mjs';import {Cache} from './infrastructure/cache.mjs';import {createAdmissionControl} from './infrastructure/admission-control.mjs';import {recommendationMaxInFlight,recommendationMaxWaiting,recommendationQueueTimeoutMs} from './infrastructure/runtime-config.mjs';import {authenticate,storeScope} from './middleware/auth.mjs';import {register,login,session,publicUser} from './services/accounts.mjs';import {ScopedRepository,ProductRepository} from './repositories/index.mjs';import {productFields} from './adapters/catalog.mjs';import {bump,validateCategory,importProducts} from './services/catalog.mjs';import {consent,customer,track,removeCustomer} from './services/events.mjs';import {recommend} from './services/recommendations.mjs';import {analytics,experimentResults} from './services/analytics.mjs';import {enqueue,runJobs} from './services/jobs.mjs';
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type,x-api-key,x-store-id','Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -7,14 +10,39 @@ function domain(v){let u;try{u=new URL(text(v,500))}catch{}requireThat(u&&['http
 function widgetConfig(b){const config=b.configuration||{};const w=config.weights; if(w){requireThat(Array.isArray(w)&&w.length===3,'Invalid weights');w.forEach(x=>num(x,0,1));requireThat(w.some(x=>x>0),'Weights cannot all be zero')}return {name:text(b.name),configuration:json({strategy:strategy(config.strategy||'hybrid'),limit:integer(config.limit??10,1,50),category_id:config.category_id||null,weights:w,title:String(config.title||'Recommended for you').slice(0,100),theme:config.theme==='dark'?'dark':'light'}),status:b.status==='inactive'?'inactive':'active'}}
 function createApiInternal(db,cache=new Cache()){return async req=>{const started=Date.now();const rid=id();try{if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});const url=new URL(req.url),path=url.pathname.replace(/^\/\.netlify\/functions\/api/,'/api/v1').replace(/^\/api\/v1\/?/,'').split('/').filter(Boolean),[r,k,sub]=path,m=req.method;const q=url.searchParams;
  if(r==='health')return response({ok:!!await one(db,'SELECT 1 AS ok'),version:'0.1.0'});let b={};if(['POST','PATCH'].includes(m)){const body=await req.text();requireThat(body.length<=2_000_000,'Request too large',413);try{b=JSON.parse(body||'{}')}catch{throw new HttpError(400,'Invalid JSON')}requireThat(b&&typeof b==='object'&&!Array.isArray(b),'Expected object')}
+ if(r==='market')return response(await marketplace(db,cache,req,path,b,q,demoCheckoutEnabled()));
  if(r==='auth'&&['register','login'].includes(k)&&m==='POST'){requireThat(await cache.rate('auth:'+hash(req.headers.get('x-nf-client-connection-ip')||req.headers.get('x-forwarded-for')||'local'),20),'Rate limit',429);return response(k==='register'?await register(db,b):await login(db,b),k==='register'?201:200)}
  const a=await authenticate(db,req);requireThat(await cache.rate(a.id,600),'Rate limit',429);
- if(r==='auth'){merchant(a);if(k==='me'&&m==='GET')return response(publicUser(a));if(k==='me'&&m==='PATCH'){await db.run('UPDATE users SET name=? WHERE id=?',[text(b.name),a.id]);return response({...publicUser(a),name:b.name})}if(k==='logout'&&m==='POST'){await db.run('DELETE FROM sessions WHERE id=?',[a.sid]);return response({ok:true})}if(k==='refresh'&&m==='POST'){const s=await session(db,a);await db.run('DELETE FROM sessions WHERE id=?',[a.sid]);return response(s)}}
+ if(r==='auth'){merchant(a);if(k==='me'&&m==='GET')return response({...publicUser(a),demo_checkout:demoCheckoutEnabled()});if(k==='me'&&m==='PATCH'){await db.run('UPDATE users SET name=? WHERE id=?',[text(b.name),a.id]);return response({...publicUser(a),name:b.name})}if(k==='logout'&&m==='POST'){await db.run('DELETE FROM sessions WHERE id=?',[a.sid]);return response({ok:true})}if(k==='refresh'&&m==='POST'){const s=await session(db,a);await db.run('DELETE FROM sessions WHERE id=?',[a.sid]);return response(s)}}
  if(r==='admin'){requireThat(a.role==='admin','Admin only',403);if(k==='merchants'&&m==='GET')return response(await db.all('SELECT * FROM merchants ORDER BY name'));if(k==='merchants'&&sub&&m==='PATCH'){requireThat(['active','inactive'].includes(b.status),'Invalid status');await db.run('UPDATE merchants SET status=? WHERE id=?',[b.status,sub]);return response({ok:true})}}
  if(r==='staff'){merchant(a);owner(a);if(m==='GET')return response(await db.all('SELECT id,email,name,role,status FROM users WHERE merchant_id=?',[a.merchant_id]));if(m==='POST'){const u=id();await db.run('INSERT INTO users(id,merchant_id,email,name,role,password_hash) VALUES (?,?,?,?,?,?)',[u,a.merchant_id,text(b.email,254).toLowerCase(),text(b.name),'staff',password(b.password)]);return response({id:u},201)}if(m==='PATCH'&&k){requireThat(['active','inactive'].includes(b.status),'Invalid status');await db.run("UPDATE users SET status=? WHERE merchant_id=? AND id=? AND role='staff'",[b.status,a.merchant_id,k]);return response({ok:true})}}
  if(r==='stores'&&!sub){merchant(a);if(!k&&m==='GET')return response(a.role==='admin'?await db.all('SELECT * FROM stores'):await db.all('SELECT * FROM stores WHERE merchant_id=?',[a.merchant_id]));if(!k&&m==='POST'){owner(a);requireThat(a.merchant_id,'Merchant owner required');const s=id();await db.run('INSERT INTO stores(id,merchant_id,name,domain) VALUES (?,?,?,?)',[s,a.merchant_id,text(b.name),domain(b.domain)]);return response({id:s},201)}if(k){const s=await storeScope(db,a,k,m!=='GET');if(m==='GET')return response(s);if(m==='PATCH'){await db.run('UPDATE stores SET name=?,domain=?,retention_days=?,version=version+1 WHERE id=?',[text(b.name??s.name),domain(b.domain??s.domain),integer(b.retention_days??s.retention_days,1,3650),s.id]);return response({ok:true})}if(m==='DELETE'){await db.run("UPDATE stores SET status='inactive',version=version+1 WHERE id=?",[s.id]);return response({ok:true})}}}
  const requested=r==='stores'?k:req.headers.get('x-store-id')||q.get('store_id')||b.store_id;const write=!['GET','OPTIONS'].includes(m);const s=await storeScope(db,a,requested,false),sid=s.id;
- if(r==='demo'&&k==='checkout'&&m==='POST'){requireThat(demoCheckoutEnabled(),'Demo checkout is disabled',404);requireThat(a.role==='client'&&a.scope==='public','Public demo key required',403);requireThat(Array.isArray(b.items)&&b.items.length>0&&b.items.length<=50,'Invalid checkout items');const order=text(b.order_reference,120);const items=[];let total=0;for(const item of b.items){const p=await one(db,`SELECT id,price FROM products WHERE store_id=? AND id=? AND status='active' AND stock>0 AND hidden=0`,[sid,item.product_id]);requireThat(p,'Product unavailable',400);const quantity=integer(item.quantity,1,100);items.push({product_id:p.id,quantity});total+=num(p.price)*quantity}total=Math.round((total+Number.EPSILON)*100)/100;const at=b.attribution||null;if(at)requireThat(items.some(x=>x.product_id===at.product_id)&&typeof at.click_id==='string','Invalid attribution item');const profile=await customer(db,sid,b.visitor_id);let tracked=false;if(profile?.consent){const purchaseProduct=at?.product_id||items[items.length-1].product_id;const quantity=items.find(x=>x.product_id===purchaseProduct).quantity;await track(db,sid,{event_id:'demo-purchase-'+hash(sid+':'+order+':'+purchaseProduct+':'+b.visitor_id),visitor_id:b.visitor_id,session_id:b.session_id,product_id:purchaseProduct,event_type:'purchase',metadata:{quantity,order_reference:order,conversion_value:total,...(at?{click_id:at.click_id}:{})}},{...a,scope:'server'});tracked=true}return response({accepted:true,order_reference:order,total,items:items.length,tracked,attributed:tracked&&!!at})}
+ if(r==='demo'&&['checkout','receipts'].includes(k)&&m==='POST'&&!sub){
+  requireThat(demoCheckoutEnabled(),'Demo checkout is disabled',404);
+  requireThat(a.role==='client'&&a.scope==='public','Public demo key required',403);
+  if(k==='checkout')await requireBuyer(db,req);
+  return response(k==='checkout'?await checkout(db,sid,b):await guestOrders(db,sid,b.references));
+ }
+ if(r==='publication'&&!k){
+  merchant(a);
+  if(m==='PATCH'){
+   owner(a);
+   requireThat(typeof b.published==='boolean','Choose a publication status.');
+   await db.run('INSERT INTO marketplace_stores(store_id,published) VALUES (?,?) ON CONFLICT(store_id) DO UPDATE SET published=excluded.published',[sid,Number(b.published)]);
+  }else requireThat(m==='GET','Unknown action',404);
+  return response({published:!!(await one(db,'SELECT published FROM marketplace_stores WHERE store_id=?',[sid]))?.published});
+ }
+ if(r==='orders'){
+  merchant(a);
+  requireThat(demoCheckoutEnabled(),'Demo orders are disabled',404);
+  if(m==='GET'&&!k)return response(await sellerOrders(db,sid,integer(Number(q.get('offset')||0))));
+  if(m==='PATCH'&&k&&!sub){
+   owner(a);
+   return response(await changeStatus(db,sid,k,b.status));
+  }
+  throw new HttpError(404,'Order route not found');
+ }
  if(r==='stores'&&sub==='api-keys'||r==='api-keys'){merchant(a);owner(a);if(m==='GET')return response(await db.all('SELECT id,scope,status,created_at FROM api_keys WHERE store_id=?',[sid]));if(m==='POST'&&r==='api-keys'&&k&&sub==='rotate'){const existing=await one(db,"SELECT * FROM api_keys WHERE store_id=? AND id=? AND status='active'",[sid,k]);requireThat(existing,'Active key not found',404);const key='rp_'+randomBytes(32).toString('hex');await db.run('UPDATE api_keys SET key_hash=? WHERE store_id=? AND id=?',[hash(key),sid,k]);return response({id:k,key,scope:existing.scope})}if(m==='POST'){const key='rp_'+randomBytes(32).toString('hex'),scope=b.scope==='server'?'server':'public',kid=id();await db.run('INSERT INTO api_keys(id,store_id,key_hash,scope,created_at) VALUES (?,?,?,?,?)',[kid,sid,hash(key),scope,now()]);return response({id:kid,key,scope},201)}if(m==='DELETE'){await db.run("UPDATE api_keys SET status='revoked' WHERE store_id=? AND id=?",[sid,k]);return response({ok:true})}}
  if(r==='customers'&&k==='consent'&&m==='POST'){requireThat(a.role==='client'&&a.scope==='public','Public client key required for consent',403);return response(await consent(db,sid,b));}
  if(r==='events'&&m==='POST'){requireThat(a.role==='client'||a.role==='owner'||a.role==='admin','Event permission denied',403);if(k==='batch'){requireThat(Array.isArray(b.events)&&b.events.length<=100,'Invalid batch');const results=[];for(const e of b.events){try{results.push(await track(db,sid,e,a))}catch(x){results.push({error:x.message,status:x.status||500})}}return response(results)}return response(await track(db,sid,b,a),201)}
@@ -29,7 +57,7 @@ function createApiInternal(db,cache=new Cache()){return async req=>{const starte
   const search=(q.get('search')||'').trim().slice(0,100).toLowerCase();
   const where=search?" AND LOWER(name) LIKE ?":"";
   const args=search?[sid,'%'+search+'%',limit,offset]:[sid,limit,offset];
-  return response(await db.all("SELECT id,name,description,price,currency,image_url,product_url FROM products WHERE store_id=? AND status='active' AND stock>0 AND hidden=0"+where+" ORDER BY id LIMIT ? OFFSET ?",args))
+  return response(await db.all("SELECT id,name,description,price,currency,image_url,product_url,stock FROM products WHERE store_id=? AND status='active' AND stock>0 AND hidden=0"+where+" ORDER BY id LIMIT ? OFFSET ?",args))
  }
  if(a.role==='client'){requireThat(a.scope==='server'&&r==='products','Client scope denied',403)}else if(write)owner(a);
  if(r==='imports'&&m==='GET'){const result=await new ScopedRepository(db,'jobs',sid).get(k);requireThat(result,'Job not found',404);return response(result)}
@@ -47,7 +75,8 @@ function demoCheckoutEnabled(){
 
 export function isRecommendationRequest(method,pathname){
  const normalized=String(pathname).replace(/^\/\.netlify\/functions\/api/,'/api/v1');
- return method==='POST'&&normalized.replace(/^\/api\/v1\/?/,'').split('/').filter(Boolean)[0]==='recommendations';
+ const parts=normalized.replace(/^\/api\/v1\/?/,'').split('/').filter(Boolean);
+ return method==='POST'&&(parts[0]==='recommendations'||(parts[0]==='market'&&(parts[1]==='discover'||(parts[1]==='store'&&parts[3]==='recommendations'))));
 }
 
 export function recommendationCapacityResponse(){

@@ -13,7 +13,8 @@ if(directory){
   const status=spawnSync('pg_ctl',[...args,'status'],{windowsHide:true,stdio:'ignore'});
   if(status.error)throw status.error;
   if(status.status===3){
-    execFileSync('pg_ctl',[...args,'-l',resolve(directory,'server.log'),
+    // Windows recovery needs to open every file under PGDATA, including any logs.
+    execFileSync('pg_ctl',[...args,'-l',resolve(directory,'..','postgres-local.log'),
       '-o',`-p ${db.port} -h 127.0.0.1`,'-w','start'],options);
     process.once('exit',()=>{
       spawnSync('pg_ctl',[...args,'-m','fast','-w','stop'],options);

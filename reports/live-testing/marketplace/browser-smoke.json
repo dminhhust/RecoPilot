@@ -1,0 +1,91 @@
+{
+  "result": "PASS",
+  "scenarios": {
+    "merchant onboarding and store setup": {
+      "status": "PASS",
+      "details": "Seller login and store setup in UI, integration key created through API."
+    },
+    "catalog create and search": {
+      "status": "PASS",
+      "evidence": "catalog.png"
+    },
+    "widget setup and recommendations": {
+      "status": "PASS",
+      "widget_id": "af1da666-09ef-4c7d-936e-ca8186de680b",
+      "recommendation_count": 1
+    },
+    "experiment lifecycle and stable assignment": {
+      "status": "PASS",
+      "variant": "A",
+      "same_variant_on_repeat": true
+    },
+    "tenant isolation": {
+      "status": "PASS",
+      "result": {
+        "own": 200,
+        "foreign": 403
+      }
+    },
+    "signed-out cart prompts, cancellation and add after registration": {
+      "status": "PASS"
+    },
+    "mobile layout, paging, sorting, saved items and cart persistence": {
+      "status": "PASS"
+    },
+    "storefront search, details, click, cart and simulated checkout": {
+      "status": "PASS",
+      "evidence": "product-detail.png, simulated-checkout.png"
+    },
+    "signed-in checkout, interrupted confirmation recovery, pickup and cancellation": {
+      "status": "PASS"
+    },
+    "persisted analytics and dashboard": {
+      "status": "PASS",
+      "analytics": {
+        "impressions": 12,
+        "clicks": 1,
+        "orders": 1,
+        "revenue": 1.25,
+        "ctr": 0.08333333333333333,
+        "conversion_rate": 1
+      },
+      "evidence": "analytics.png"
+    },
+    "consent withdrawal and customer deletion": {
+      "status": "PASS",
+      "result": {
+        "customer_present": false,
+        "orders": 0
+      }
+    },
+    "failure and recovery": {
+      "status": "PASS",
+      "result": "Catalog no-match state recovered after clearing the search."
+    },
+    "expired checkout requires sign-in and fresh confirmation": {
+      "status": "PASS"
+    },
+    "publish, filter, blended recommendations and split checkout": {
+      "status": "PASS"
+    },
+    "customer registration, logout and cross-browser order history": {
+      "status": "PASS"
+    },
+    "account cart, saves and consented views across browsers": {
+      "status": "PASS"
+    }
+  },
+  "page_errors": [],
+  "failed_requests": [],
+  "http_errors": [],
+  "expected_rejections": [
+    {
+      "url": "http://127.0.0.1:3099/api/v1/products",
+      "status": 403
+    },
+    {
+      "url": "http://127.0.0.1:3099/api/v1/market/checkout",
+      "status": 401
+    }
+  ]
+}
